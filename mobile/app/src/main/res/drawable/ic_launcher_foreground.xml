@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive icon foreground (API 26+) — a simple white dumbbell mark,
+  centered within the 66dp "safe zone" of the 108dp adaptive-icon canvas
+  (system may crop/mask up to 18dp on each edge depending on launcher
+  shape). Replaces the unmodified Android Studio template default
+  (generic Android robot-adjacent glyph). Also reused as the monochrome
+  variant (see mipmap-anydpi-v26/ic_launcher.xml) since it's already a
+  flat single-color mark.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- center bar -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M36,51 L72,51 L72,57 L36,57 Z" />
+    <!-- left plate (outer) -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M31.8,40.2 L40.2,40.2 L40.2,67.8 L31.8,67.8 Z" />
+    <!-- right plate (outer) -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M67.8,40.2 L76.2,40.2 L76.2,67.8 L67.8,67.8 Z" />
+    <!-- left plate (inner accent) -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M36.24,44.4 L41.64,44.4 L41.64,63.6 L36.24,63.6 Z" />
+    <!-- right plate (inner accent) -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M66.36,44.4 L71.76,44.4 L71.76,63.6 L66.36,63.6 Z" />
+</vector>

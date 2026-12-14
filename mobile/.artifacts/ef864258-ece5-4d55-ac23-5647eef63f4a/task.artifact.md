@@ -1,0 +1,4 @@
+- [x] Remove invalid cast in `MainActivity.kt`
+- [x] Remove unnecessary import in `MainActivity.kt`
+- [x] Build and deploy the application
+- [x] Verify fix in Logcat
