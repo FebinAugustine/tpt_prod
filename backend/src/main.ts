@@ -15,23 +15,30 @@ import { Model } from 'mongoose';
 import { User, UserDocument } from './auth/schemas/user.schema';
 import * as bcrypt from 'bcryptjs';
 
-// Initial users to seed
-const INITIAL_USERS = [
-  {
-    fullName: 'Admin User',
-    email: 'supporttpt@gmail.com',
-    password: 'AdminTpt@2026',
-    role: 'admin',
-    isVerified: true,
-  },
-  {
-    fullName: 'Test User',
-    email: 'tpttest@gmail.com',
-    password: 'Tpttest@2026',
-    role: 'user',
-    isVerified: true,
-  },
-];
+// Initial users to seed. Runs only when the users collection is empty.
+// Production credentials are NEVER hardcoded: they come from SEED_* env vars,
+// and seeding is skipped in production when they are absent.
+// Dev gets fixed, easy-to-remember test credentials.
+interface SeedUser {
+  fullName: string;
+  email: string;
+  password: string;
+  role: 'admin' | 'user';
+  isVerified: boolean;
+}
+
+function resolveSeedUsers(): SeedUser[] {
+  if (process.env.NODE_ENV !== 'production') {
+    return [
+      { fullName: 'Admin User', email: 'admin@tpt.com', password: 'Password@123', role: 'admin', isVerified: true },
+      { fullName: 'Test User', email: 'user@tpt.com', password: 'Password@123', role: 'user', isVerified: true },
+    ];
+  }
+  const email = process.env.SEED_ADMIN_EMAIL;
+  const password = process.env.SEED_ADMIN_PASSWORD;
+  if (!email || !password) return [];
+  return [{ fullName: 'Admin User', email, password, role: 'admin', isVerified: true }];
+}
 
 async function seedInitialUsers(app: any, logger: any) {
   const userModel = app.get(getModelToken(User.name)) as Model<UserDocument>;
@@ -43,9 +50,15 @@ async function seedInitialUsers(app: any, logger: any) {
     return;
   }
   
+  const seedUsers = resolveSeedUsers();
+  if (seedUsers.length === 0) {
+    logger.warn('No users found and SEED_ADMIN_EMAIL/SEED_ADMIN_PASSWORD not set. Skipping seeder.');
+    return;
+  }
+
   logger.log('No users found. Seeding initial users...');
   
-  for (const userData of INITIAL_USERS) {
+  for (const userData of seedUsers) {
     try {
       const existingUser = await userModel.findOne({ email: userData.email });
       if (existingUser) {
