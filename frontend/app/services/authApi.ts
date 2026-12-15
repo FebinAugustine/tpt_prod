@@ -62,7 +62,7 @@ register: (fullName: string, email: string, password: string, phone: string) =>
     api.delete(`/addresses/${id}`),
 
   setDefaultAddress: (id: string) =>
-    api.put(`/addresses/${id}/set-default`),
+    api.put(`/addresses/${id}/default`),
 
   createAddress: (data: any) =>
     api.post('/addresses', data),

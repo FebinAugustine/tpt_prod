@@ -55,6 +55,6 @@ export const addressApi = {
   },
 
   setDefaultAddress: async (id: string): Promise<ApiResponse<Address>> => {
-    return api.put<Address>(`/addresses/${id}/set-default`);
+    return api.put<Address>(`/addresses/${id}/default`);
   },
 };
