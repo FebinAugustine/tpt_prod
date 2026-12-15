@@ -25,35 +25,32 @@ class CartRepositoryImpl @Inject constructor(
         localStore.itemsFlow.map { list -> list.map { it.toDomain() } }
 
     override suspend fun addToCart(item: CartItem, quantity: Int) {
-        val current = localStore.getItems()
-        val existing = current.find { it.id == item.id }
-        val updated = if (existing != null) {
-            current.map {
-                if (it.id == item.id) it.copy(quantity = it.quantity + quantity) else it
+        if (quantity <= 0) return
+        localStore.update { current ->
+            if (current.any { it.id == item.id }) {
+                current.map { if (it.id == item.id) it.copy(quantity = it.quantity + quantity) else it }
+            } else {
+                current + item.toDto().copy(quantity = quantity)
             }
-        } else {
-            current + item.toDto().copy(quantity = quantity)
         }
-        localStore.saveItems(updated)
     }
 
     override suspend fun removeFromCart(productId: String) {
-        val current = localStore.getItems()
-        localStore.saveItems(current.filterNot { it.id == productId })
+        localStore.update { current -> current.filterNot { it.id == productId } }
     }
 
     override suspend fun updateQuantity(productId: String, quantity: Int) {
-        val current = localStore.getItems()
-        val updated = if (quantity <= 0) {
-            current.filterNot { it.id == productId }
-        } else {
-            current.map { if (it.id == productId) it.copy(quantity = quantity) else it }
+        localStore.update { current ->
+            if (quantity <= 0) {
+                current.filterNot { it.id == productId }
+            } else {
+                current.map { if (it.id == productId) it.copy(quantity = quantity) else it }
+            }
         }
-        localStore.saveItems(updated)
     }
 
     override suspend fun clearCart() {
-        localStore.saveItems(emptyList())
+        localStore.update { emptyList() }
     }
 
     // --- CartGateway (cross-feature contract) ---

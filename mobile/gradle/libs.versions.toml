@@ -36,6 +36,13 @@ javaxInject = "1"
 # Mirrors the frontend's qrcode.react usage: no backend QR-generation
 # endpoint exists, the QR is built client-side from the merchant UPI ID.
 zxing = "3.5.4"
+# Unit-test stack (Slice 4, 2026-12-16)
+mockk = "1.14.13"
+turbine = "1.2.1"
+# Baseline profile (startup) — Slice 4
+baselineProfile = "1.5.0"
+profileinstaller = "1.4.1"
+uiautomator = "2.4.1"
 
 # kapt is NOT usable on this project: AGP 9's built-in Kotlin compilation
 # support is incompatible with the org.jetbrains.kotlin.kapt plugin outright
@@ -101,6 +108,15 @@ javax-inject = { group = "javax.inject", name = "javax.inject", version.ref = "j
 
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 
+# Unit tests (JVM): applied to every library module by AndroidLibraryConventionPlugin.
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
+mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
+androidx-profileinstaller = { group = "androidx.profileinstaller", name = "profileinstaller", version.ref = "profileinstaller" }
+androidx-benchmark-macro-junit4 = { group = "androidx.benchmark", name = "benchmark-macro-junit4", version.ref = "baselineProfile" }
+androidx-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "uiautomator" }
+okhttp-mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver3", version.ref = "okhttp" }
+
 # Plugin-artifact coordinates (NOT applied via alias() in module build.gradle.kts —
 # these are consumed as compileOnly classpath deps by build-logic/convention so the
 # convention plugins' Kotlin code can call `pluginManager.apply("...")` for each and
@@ -119,6 +135,8 @@ hilt-gradlePlugin = { group = "com.google.dagger", name = "hilt-android-gradle-p
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
+android-test = { id = "com.android.test", version.ref = "agp" }
+baselineprofile = { id = "androidx.baselineprofile", version.ref = "baselineProfile" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }

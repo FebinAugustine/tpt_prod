@@ -1,0 +1,52 @@
+name: Mobile CI
+
+# Android app: unit tests, lint, debug build. Never deploys anything
+# (mobile/ is excluded from the vps1 checkout). Release signing keys are
+# NOT available here, so release/AAB builds stay local.
+on:
+  push:
+    branches: [main]
+    paths: ["mobile/**", ".github/workflows/mobile.yml"]
+  pull_request:
+    paths: ["mobile/**", ".github/workflows/mobile.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Unit tests, lint, debug build
+        run: ./gradlew --stacktrace testDebugUnitTest :app:lintDebug :app:assembleDebug
+
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-reports
+          path: |
+            mobile/**/build/reports/tests/
+            mobile/app/build/reports/lint-results-debug.html
+          retention-days: 14

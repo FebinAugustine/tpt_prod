@@ -47,3 +47,6 @@ include(":feature:profile")
 include(":feature:addresses")
 include(":feature:content")
 include(":feature:admin")
+
+// Generates :app's startup baseline profile. Test-only module, never shipped.
+include(":baselineprofile")

@@ -1,6 +1,8 @@
 package com.thepowertrainer.mobile.feature.cart.data
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -16,31 +18,41 @@ import javax.inject.Singleton
 private val Context.cartDataStore by preferencesDataStore(name = "tpt_cart")
 
 /**
- * Client-only persistence for the cart — mirrors frontend/app/store/cartStore.ts's
- * `persist(..., storage: localStorage)` middleware. There is no backend cart
- * endpoint (see CLAUDE.md Decision #6), so this is the entire "repository":
- * a JSON-encoded list of items in a single DataStore Preferences key.
+ * DataStore-backed cart (mirrors the web's zustand `persist` to localStorage).
+ *
+ * All writes go through [update], which runs the read-modify-write inside a
+ * single DataStore `edit` transaction — DataStore serializes edits, so two
+ * quick "Add to cart" taps can't overwrite each other (they could before
+ * 2026-12-16, when the repository did `getItems()` then `saveItems()`).
  */
 @Singleton
-class CartLocalStore @Inject constructor(
-    @ApplicationContext private val context: Context,
+class CartLocalStore internal constructor(
+    private val dataStore: DataStore<Preferences>,
 ) {
+    @Inject
+    constructor(@ApplicationContext context: Context) : this(context.cartDataStore)
+
     private object Keys {
         val ITEMS_JSON = stringPreferencesKey("cart_items_json")
     }
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    val itemsFlow: Flow<List<CartItemDto>> = context.cartDataStore.data.map { prefs ->
-        val raw = prefs[Keys.ITEMS_JSON] ?: return@map emptyList()
-        runCatching { json.decodeFromString<List<CartItemDto>>(raw) }.getOrDefault(emptyList())
+    private fun decode(raw: String?): List<CartItemDto> {
+        if (raw == null) return emptyList()
+        return runCatching { json.decodeFromString<List<CartItemDto>>(raw) }.getOrDefault(emptyList())
     }
+
+    val itemsFlow: Flow<List<CartItemDto>> = dataStore.data.map { prefs -> decode(prefs[Keys.ITEMS_JSON]) }
 
     suspend fun getItems(): List<CartItemDto> = itemsFlow.first()
 
-    suspend fun saveItems(items: List<CartItemDto>) {
-        context.cartDataStore.edit { prefs ->
-            prefs[Keys.ITEMS_JSON] = json.encodeToString(items)
+    /** Atomically replaces the cart with `transform(current)`. */
+    suspend fun update(transform: (List<CartItemDto>) -> List<CartItemDto>) {
+        dataStore.edit { prefs ->
+            prefs[Keys.ITEMS_JSON] = json.encodeToString(transform(decode(prefs[Keys.ITEMS_JSON])))
         }
     }
+
+    suspend fun saveItems(items: List<CartItemDto>) = update { items }
 }

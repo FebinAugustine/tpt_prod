@@ -77,11 +77,20 @@ Play Console inputs still open: upload keystore (Febin runs keytool), AAB, listi
 ### Backlog (backend)
 - [ ] Nest cache is not actually Redis (cache-manager v6 + v5 store): per-replica product/category caches → stale reads after admin edits. Move to `@keyv/redis`.
 
-### Slice 4 — quality gates
-- [ ] Unit tests: use cases, repositories (MockWebServer), TokenAuthenticator
-- [ ] Compose UI smoke test: launch → home → product → cart
-- [ ] Baseline profile (startup)
-- [ ] CI: GitHub Actions `assembleRelease` + tests on PR (mobile not deployed to server)
+### Slice 4 — quality gates (2026-12-16)
+- [x] Template `ExampleUnitTest`/`ExampleInstrumentedTest` deleted. JVM test stack (JUnit4, coroutines-test, MockK, Turbine) added to every library module by `AndroidLibraryConventionPlugin` (`unitTests.isReturnDefaultValues = true`).
+- [x] Unit tests — 34 green (`gradlew testDebugUnitTest`):
+  - `TokenAuthenticatorTest` (9, MockWebServer): refresh + retry, `{success:false}`/401/403 → session ended, 5xx/429/garbage/network error → session kept, already-rotated token, retry-loop guard, no refresh token, 8 parallel 401s → exactly one refresh. Test seam: internal constructor takes the refresh URL + client.
+  - `CartRepositoryImplTest` (7), `CartViewModelTest` (2), `CheckoutViewModelTest` (7), `MoneyTest` (9).
+- [x] **Bugs found and fixed while writing the tests:**
+  - Cart lost updates under rapid taps (read → modify → write as separate DataStore calls). Now `CartLocalStore.update {}` = one `edit` transaction; covered by a 50-way concurrency test. Non-positive adds ignored.
+  - Checkout could place **two orders** on a double tap (`canPlaceOrder` ignored `isPlacingOrder`; flag was set inside the coroutine). Guarded + set synchronously; UPI txn id/reference sent trimmed. Covered by test.
+  - Logout no longer swallows `CancellationException`.
+- [x] Baseline profile: `:baselineprofile` module (`androidx.baselineprofile` 1.5.0, connected device), `profileinstaller` in `:app`. Regenerate with an emulator running: `gradlew :app:generateReleaseBaselineProfile` → commit `app/src/release/generated/baselineProfiles/`. Covers cold start → splash → onboarding/Login (no logged-in journey: would need review creds on the device). AGP 9 gotchas handled in `app/build.gradle.kts`: plugin's `nonMinifiedRelease` inherited `optimization.enable` (R8 obfuscated the profile) → disabled in `finalizeDsl`; helper build types debug-signed when no upload key.
+- [x] CI (`.github/workflows/`): `mobile.yml` (unit tests + lint + assembleDebug, JDK 21), `backend.yml` (Node 22, `npm ci`, build, Jest), `frontend.yml` (Node 22, `npm ci`, Vitest, `next build`). Path-filtered, `contents: read`, no secrets, no deploy. Release/AAB builds stay local (signing key never in CI).
+- [ ] Compose UI smoke test (launch → home → product → cart) — needs a logged-in test path; revisit with a fake backend
+- [ ] Migrate Login/Register password fields to `OutlinedSecureTextField` (last 6 deprecation warnings)
+- [ ] Frontend has 1 placeholder Vitest test; backend 6 Jest tests — real web coverage is separate work
 
 ### Slice 5 — Play release
 See checklist below.

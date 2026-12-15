@@ -1,6 +1,7 @@
 plugins {
     id("thepowertrainer.android.application")
     id("thepowertrainer.android.hilt")
+    alias(libs.plugins.baselineprofile)
 }
 
 /*
@@ -77,6 +78,34 @@ android {
     }
 }
 
+// Startup baseline profile: generated on demand (`:app:generateReleaseBaselineProfile`
+// with an emulator/device connected), saved to src/release/generated/baselineProfiles
+// and committed. Never regenerated automatically during a normal build.
+baselineProfile {
+    automaticGenerationDuringBuild = false
+    saveInSrc = true
+    dexLayoutOptimization = true
+}
+
+// The baseline-profile plugin's helper build types (nonMinifiedRelease,
+// benchmarkRelease) copy release's signing. When no upload key is configured
+// (CI, or before Slice 5) they'd be unsigned and uninstallable, so sign those
+// two — never `release` itself — with the debug key.
+androidComponents {
+    // AGP 9's `optimization { enable = true }` on release is copied into the
+    // plugin's nonMinifiedRelease build type, so R8 still obfuscated it and the
+    // generated profile was mostly useless obfuscated names. Profiles must be
+    // collected on unobfuscated code; R8 rewrites them for the real release.
+    finalizeDsl { extension ->
+        extension.buildTypes.findByName("nonMinifiedRelease")?.optimization?.enable = false
+    }
+    onVariants { variant ->
+        if (uploadStore == null && variant.buildType in setOf("nonMinifiedRelease", "benchmarkRelease")) {
+            variant.signingConfig.setConfig(android.signingConfigs.getByName("debug"))
+        }
+    }
+}
+
 dependencies {
     // Core (foundational, generic)
     implementation(project(":core:common"))
@@ -120,6 +149,10 @@ dependencies {
     // coil-network-okhttp is on the classpath, unlike coil2).
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+
+    // Installs the bundled baseline profile on devices that don't get it from Play.
+    implementation(libs.androidx.profileinstaller)
+    baselineProfile(project(":baselineprofile"))
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

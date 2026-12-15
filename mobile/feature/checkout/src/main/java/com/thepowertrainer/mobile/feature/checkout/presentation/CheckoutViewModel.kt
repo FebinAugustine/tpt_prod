@@ -46,7 +46,11 @@ data class CheckoutUiState(
         // previously allowed through here (and labeled "optional" in the UI)
         // which made every order with a blank reference number fail with a
         // 400 from the global ValidationPipe. Fixed 2026-07-23.
-        get() = transactionId.isNotBlank() && referenceNo.isNotBlank() && selectedAddress != null && cartItems.isNotEmpty()
+        get() = !isPlacingOrder &&
+            transactionId.isNotBlank() &&
+            referenceNo.isNotBlank() &&
+            selectedAddress != null &&
+            cartItems.isNotEmpty()
 }
 
 @HiltViewModel
@@ -137,17 +141,19 @@ class CheckoutViewModel @Inject constructor(
     fun placeOrder() {
         val state = _uiState.value
         val address = state.selectedAddress ?: return
+        // canPlaceOrder includes !isPlacingOrder: a double tap must never send
+        // a second POST /orders while the first is in flight. The flag is set
+        // synchronously, before the coroutine starts.
         if (!state.canPlaceOrder) return
+        _uiState.value = state.copy(isPlacingOrder = true, error = null)
 
         viewModelScope.launch {
-            _uiState.value = state.copy(isPlacingOrder = true, error = null)
-
             when (
                 val result = repository.placeOrder(
                     items = state.cartItems,
                     address = address,
-                    transactionId = state.transactionId,
-                    referenceNo = state.referenceNo,
+                    transactionId = state.transactionId.trim(),
+                    referenceNo = state.referenceNo.trim(),
                 )
             ) {
                 is AppResult.Success -> {

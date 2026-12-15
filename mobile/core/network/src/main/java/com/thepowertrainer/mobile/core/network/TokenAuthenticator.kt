@@ -40,13 +40,27 @@ private data class MobileRefreshResponse(
  * of relying on an httpOnly cookie, since native apps have no cookie jar.
  */
 @Singleton
-class TokenAuthenticator @Inject constructor(
+class TokenAuthenticator internal constructor(
     private val tokenStorage: TokenStorage,
     private val json: kotlinx.serialization.json.Json,
     private val sessionEvents: SessionEvents,
+    /** Absolute URL of POST /auth/refresh. Injectable so tests can point it at MockWebServer. */
+    private val refreshUrl: () -> String,
+    private val refreshClient: OkHttpClient,
 ) : Authenticator {
 
-    private val refreshClient = OkHttpClient.Builder().build()
+    @Inject
+    constructor(
+        tokenStorage: TokenStorage,
+        json: kotlinx.serialization.json.Json,
+        sessionEvents: SessionEvents,
+    ) : this(
+        tokenStorage = tokenStorage,
+        json = json,
+        sessionEvents = sessionEvents,
+        refreshUrl = { ApiConfig.BASE_URL + "auth/refresh" },
+        refreshClient = OkHttpClient.Builder().build(),
+    )
 
     /** Serializes refreshes: the backend rotates the refresh token on every use,
      * so two parallel 401s refreshing with the same token would make the second
@@ -95,7 +109,7 @@ class TokenAuthenticator @Inject constructor(
         ).toRequestBody("application/json".toMediaType())
 
         val request = Request.Builder()
-            .url(ApiConfig.BASE_URL + "auth/refresh")
+            .url(refreshUrl())
             .post(body)
             .build()
 
