@@ -42,7 +42,7 @@ Last updated: 2026-12-15. Detailed engineering log lives in `/CLAUDE.md`.
 ### Backend security fixes found during slice 2 (2026-12-15)
 - [x] `/auth/refresh` never checked the token id against the user's list → revoked (logged-out) refresh tokens still worked (confirmed on prod). Now rejected; 30 s Redis grace window after rotation so parallel web refreshes don't fail. Unit tests: `auth.controller.refresh.spec.ts`
 - [x] `/auth/profile`, login and add-user responses leaked `refreshTokens` ids and reset-password fields → `AuthService.toPublicUser()`
-- [ ] Deploy backend: first attempt (`da97b56`, Redis grace) rolled back — Nest cache is per-process, parallel web refreshes failed across the 2 replicas. Fixed with a MongoDB TTL collection; awaiting push + redeploy
+- [x] Backend deployed `9898080` (2026-12-15) after a rolled-back first attempt (`da97b56`: Nest cache is per-process, parallel web refreshes failed across the 2 replicas). Grace window now in MongoDB TTL collection `refresh_token_rotations`; verified 12/12 parallel refreshes
 
 ### Slice 3 — toolchain refresh (align with NexaVelos reference app)
 - [ ] AGP 9.3.3, Gradle 9.6.0, Kotlin 2.5.x, compose BOM 2026.12.00, core-ktx 1.19, lifecycle 2.11, activity 1.13, navigation 2.10, datastore 1.3, coroutines/serialization current, coil 3.7, okhttp 5.5; Java 17
@@ -56,6 +56,9 @@ Last updated: 2026-12-15. Detailed engineering log lives in `/CLAUDE.md`.
 ### Slice 3c — onboarding + admin view switch (2026-12-15)
 - [x] First-run onboarding (`:feature:auth` `OnboardingRoute`): 4 pages (authentic products, UPI pay, delivery, offers/trainer pricing), Skip, animated dots, "Create account" / "I already have an account"; shown once per install (`OnboardingPreferences`, DataStore `tpt_onboarding`). Splash → onboarding only when logged out and not yet seen. Verified on R8 build.
 - [x] Admin view switch: `ExtendedFloatingActionButton` in the app Scaffold for `role == "admin"` ("Admin" on store screens → Admin Dashboard; "Store view" on the dashboard → Home; back stack reset so Back exits). Hidden on auth/onboarding, product detail, cart, checkout and admin sub-screens (they have their own "+" FAB). Customer account verified: no FAB. **Admin side not yet verified on device** (no admin test login) — Febin to check.
+
+### Backlog (backend)
+- [ ] Nest cache is not actually Redis (cache-manager v6 + v5 store): per-replica product/category caches → stale reads after admin edits. Move to `@keyv/redis`.
 
 ### Slice 4 — quality gates
 - [ ] Unit tests: use cases, repositories (MockWebServer), TokenAuthenticator
