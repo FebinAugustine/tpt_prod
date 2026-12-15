@@ -1,5 +1,8 @@
 package com.thepowertrainer.mobile.navigation
 
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.LaunchedEffect
+import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -120,6 +123,22 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentTab = routeToBottomTab(backStackEntry?.destination?.route)
+
+    // Session revoked/expired server-side: send the user to Login once,
+    // clearing the whole back stack (tokens are already wiped).
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        scaffoldViewModel.sessionExpired.collect {
+            val route = navController.currentDestination?.route
+            if (route != AuthRoutes.LOGIN && route != AuthRoutes.REGISTER && route != AuthRoutes.SPLASH) {
+                Toast.makeText(context, "Your session has ended. Please log in again.", Toast.LENGTH_LONG).show()
+                navController.navigate(AuthRoutes.LOGIN) {
+                    popUpTo(navController.graph.id) { inclusive = true }
+                    launchSingleTop = true
+                }
+            }
+        }
+    }
 
     Scaffold(
         bottomBar = {

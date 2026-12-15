@@ -3,7 +3,7 @@ package com.thepowertrainer.mobile.feature.profile.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.thepowertrainer.mobile.core.common.result.AppResult
-import com.thepowertrainer.mobile.core.network.TokenStorage
+import com.thepowertrainer.mobile.core.network.SessionManager
 import com.thepowertrainer.mobile.feature.profile.domain.ChangePasswordInput
 import com.thepowertrainer.mobile.feature.profile.domain.ProfileInput
 import com.thepowertrainer.mobile.feature.profile.domain.ProfileRepository
@@ -33,7 +33,7 @@ data class ProfileUiState(
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
     private val repository: ProfileRepository,
-    private val tokenStorage: TokenStorage,
+    private val sessionManager: SessionManager,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState())
@@ -59,7 +59,7 @@ class ProfileViewModel @Inject constructor(
                     // instead of being stuck on a dead-end screen.
                     val isStaleSession = (result.cause as? HttpException)?.code() == 404
                     if (isStaleSession) {
-                        tokenStorage.clear()
+                        sessionManager.clearLocalSession()
                         _uiState.value = _uiState.value.copy(isLoading = false, loggedOut = true)
                     } else {
                         _uiState.value = _uiState.value.copy(isLoading = false, error = result.message)
@@ -117,7 +117,8 @@ class ProfileViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(isDeletingAccount = true)
             when (val result = repository.deleteAccount()) {
                 is AppResult.Success -> {
-                    tokenStorage.clear()
+                    // Server already deleted the user and all its sessions.
+                    sessionManager.clearLocalSession()
                     _uiState.value = _uiState.value.copy(isDeletingAccount = false, loggedOut = true)
                 }
                 is AppResult.Error -> _uiState.value = _uiState.value.copy(isDeletingAccount = false, error = result.message)
@@ -125,9 +126,10 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
+    /** Revokes the refresh token server-side, then clears local state. */
     fun logout() {
         viewModelScope.launch {
-            tokenStorage.clear()
+            sessionManager.logout()
             _uiState.value = _uiState.value.copy(loggedOut = true)
         }
     }

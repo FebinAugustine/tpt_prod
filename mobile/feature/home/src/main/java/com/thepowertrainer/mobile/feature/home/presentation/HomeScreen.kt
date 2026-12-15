@@ -61,6 +61,7 @@ import com.thepowertrainer.mobile.feature.home.domain.HomeCategory
 import com.thepowertrainer.mobile.feature.home.domain.HomeProduct
 import com.thepowertrainer.mobile.feature.home.domain.OfferCard
 import kotlin.math.roundToInt
+import com.thepowertrainer.mobile.core.common.format.Money
 
 /**
  * Real ecommerce home feed — banner carousel, shop-by-category, and
@@ -436,15 +437,13 @@ private fun ProductRow(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 items(products.take(10), key = { it.id }) { product ->
-                    val discountPercent = if (product.hasDiscount) {
-                        (((product.price - product.displayPrice) / product.price) * 100).roundToInt()
-                    } else 0
+                    val discountPercent = Money.discountPercent(product.price, product.displayPrice)
                     PttProductCard(
                         imageUrl = product.images.firstOrNull(),
                         title = product.name,
                         subtitle = product.company,
-                        priceLabel = "₹${product.displayPrice.toInt()}",
-                        originalPriceLabel = if (product.hasDiscount) "₹${product.price.toInt()}" else null,
+                        priceLabel = Money.format(product.displayPrice),
+                        originalPriceLabel = if (product.hasDiscount) Money.format(product.price) else null,
                         discountPercent = discountPercent,
                         inStock = product.inStock,
                         isWishlisted = wishlistedIds.contains(product.id),

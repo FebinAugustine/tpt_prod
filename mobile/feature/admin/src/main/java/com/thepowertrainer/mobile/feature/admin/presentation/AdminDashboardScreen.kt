@@ -65,6 +65,7 @@ import com.thepowertrainer.mobile.core.designsystem.theme.Rose
 import com.thepowertrainer.mobile.core.designsystem.theme.Slate400
 import com.thepowertrainer.mobile.core.designsystem.theme.Sky
 import com.thepowertrainer.mobile.feature.admin.domain.DashboardStats
+import com.thepowertrainer.mobile.core.common.format.Money
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -265,7 +266,7 @@ private fun statSpecs(stats: DashboardStats) = listOf(
     StatSpec("Users", stats.totalUsers.toString(), Icons.Filled.PersonOutline, GreenDark, Color.White),
     StatSpec("Active Users", stats.activeUsers.toString(), Icons.Filled.VerifiedUser, Green, Navy),
     StatSpec("Pending Verification", stats.pendingVerifications.toString(), Icons.Filled.HourglassEmpty, Amber, Navy),
-    StatSpec("Revenue", "₹${stats.totalRevenue}", Icons.Filled.CurrencyRupee, GreenDark, Color.White),
+    StatSpec("Revenue", Money.format(stats.totalRevenue), Icons.Filled.CurrencyRupee, GreenDark, Color.White),
     StatSpec("Categories", stats.totalCategories.toString(), Icons.Filled.Category, Green, Navy),
     StatSpec("Products", stats.totalProducts.toString(), Icons.Filled.Inventory2, GreenDark, Color.White),
     StatSpec("Orders", stats.totalOrders.toString(), Icons.Filled.Receipt, Green, Navy),

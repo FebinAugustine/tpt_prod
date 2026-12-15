@@ -36,6 +36,7 @@ import com.thepowertrainer.mobile.core.designsystem.component.PttStatusBadge
 import com.thepowertrainer.mobile.core.designsystem.theme.GreenDark
 import com.thepowertrainer.mobile.core.designsystem.theme.Sky
 import com.thepowertrainer.mobile.feature.orders.domain.Order
+import com.thepowertrainer.mobile.core.common.format.Money
 
 /**
  * Orders list + Order detail — redesigned 2026-07-22 as part of the
@@ -127,7 +128,7 @@ private fun OrderRow(order: Order, onClick: () -> Unit) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("Order #${order.shortId}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                Text("₹${order.total}", style = MaterialTheme.typography.titleSmall, color = GreenDark, fontWeight = FontWeight.Bold)
+                Text(Money.format(order.total), style = MaterialTheme.typography.titleSmall, color = GreenDark, fontWeight = FontWeight.Bold)
             }
             Row(modifier = Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PttStatusBadge(order.orderStatus.uppercase(), tone = statusTone(order.orderStatus))

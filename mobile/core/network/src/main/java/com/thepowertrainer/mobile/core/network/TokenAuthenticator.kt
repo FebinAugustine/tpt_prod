@@ -43,30 +43,52 @@ private data class MobileRefreshResponse(
 class TokenAuthenticator @Inject constructor(
     private val tokenStorage: TokenStorage,
     private val json: kotlinx.serialization.json.Json,
+    private val sessionEvents: SessionEvents,
 ) : Authenticator {
 
     private val refreshClient = OkHttpClient.Builder().build()
 
-    override fun authenticate(route: Route?, response: Response): Request? {
-        // Avoid infinite retry loops: if we've already tried once for this
-        // request chain, give up and let the 401 propagate.
-        if (responseCount(response) >= 2) return null
+    /** Serializes refreshes: the backend rotates the refresh token on every use,
+     * so two parallel 401s refreshing with the same token would make the second
+     * one fail and wrongly log the user out. */
+    private val refreshLock = Any()
 
-        val refreshToken = runBlocking { tokenStorage.getRefreshToken() } ?: return null
-
-        val newTokens = runBlocking { performRefresh(refreshToken) } ?: run {
-            // Refresh token is dead too — clear stored tokens so the app can
-            // route the user back to login instead of looping on 401s.
-            runBlocking { tokenStorage.clear() }
-            return null
-        }
-
-        return response.request.newBuilder()
-            .header("Authorization", "Bearer ${newTokens.first}")
-            .build()
+    private sealed interface RefreshResult {
+        data class Refreshed(val accessToken: String) : RefreshResult
+        /** Server rejected the refresh token: the session is over. */
+        data object Rejected : RefreshResult
+        /** Network error, 5xx, 429...: keep the session, fail this request. */
+        data object TransientFailure : RefreshResult
     }
 
-    private suspend fun performRefresh(refreshToken: String): Pair<String, String>? {
+    override fun authenticate(route: Route?, response: Response): Request? {
+        // Avoid infinite retry loops: one refresh attempt per request chain.
+        if (responseCount(response) >= 2) return null
+
+        val failedToken = response.request.header("Authorization")?.removePrefix("Bearer ")
+
+        synchronized(refreshLock) {
+            // Another request already refreshed while this one waited: just retry.
+            val current = runBlocking { tokenStorage.getAccessToken() }
+            if (current != null && current != failedToken) {
+                return response.request.withBearer(current)
+            }
+
+            val refreshToken = runBlocking { tokenStorage.getRefreshToken() } ?: return null
+
+            return when (val result = runBlocking { performRefresh(refreshToken) }) {
+                is RefreshResult.Refreshed -> response.request.withBearer(result.accessToken)
+                RefreshResult.Rejected -> {
+                    runBlocking { tokenStorage.clear() }
+                    sessionEvents.notifyExpired()
+                    null
+                }
+                RefreshResult.TransientFailure -> null
+            }
+        }
+    }
+
+    private suspend fun performRefresh(refreshToken: String): RefreshResult {
         val body = json.encodeToString(
             MobileRefreshRequest.serializer(),
             MobileRefreshRequest(refreshToken),
@@ -77,21 +99,37 @@ class TokenAuthenticator @Inject constructor(
             .post(body)
             .build()
 
-        return refreshClient.newCall(request).execute().use { httpResponse ->
-            if (!httpResponse.isSuccessful) return null
-            val raw = httpResponse.body?.string() ?: return null
-            val parsed = runCatching {
-                json.decodeFromString(MobileRefreshResponse.serializer(), raw)
-            }.getOrNull() ?: return null
+        val httpResponse = try {
+            refreshClient.newCall(request).execute()
+        } catch (e: java.io.IOException) {
+            return RefreshResult.TransientFailure
+        }
 
-            if (!parsed.success || parsed.accessToken == null || parsed.refreshToken == null) {
-                return null
+        return httpResponse.use { res ->
+            when {
+                res.code == 401 || res.code == 403 -> RefreshResult.Rejected
+                !res.isSuccessful -> RefreshResult.TransientFailure
+                else -> {
+                    val raw = res.body?.string() ?: return RefreshResult.TransientFailure
+                    val parsed = runCatching {
+                        json.decodeFromString(MobileRefreshResponse.serializer(), raw)
+                    }.getOrNull() ?: return RefreshResult.TransientFailure
+
+                    // Backend answers 200 {success:false} for a missing, invalid,
+                    // revoked or expired refresh token.
+                    if (!parsed.success || parsed.accessToken == null || parsed.refreshToken == null) {
+                        RefreshResult.Rejected
+                    } else {
+                        tokenStorage.saveTokens(parsed.accessToken, parsed.refreshToken)
+                        RefreshResult.Refreshed(parsed.accessToken)
+                    }
+                }
             }
-
-            tokenStorage.saveTokens(parsed.accessToken, parsed.refreshToken)
-            parsed.accessToken to parsed.refreshToken
         }
     }
+
+    private fun Request.withBearer(token: String): Request =
+        newBuilder().header("Authorization", "Bearer $token").build()
 
     private fun responseCount(response: Response): Int {
         var result = 1

@@ -74,6 +74,7 @@ import com.thepowertrainer.mobile.feature.admin.domain.AdminCategoryOption
 import com.thepowertrainer.mobile.feature.admin.domain.AdminProduct
 import com.thepowertrainer.mobile.feature.admin.domain.PickedImage
 import com.thepowertrainer.mobile.feature.admin.domain.ProductInput
+import com.thepowertrainer.mobile.core.common.format.Money
 
 private const val MAX_PRODUCT_IMAGES = 8
 
@@ -317,7 +318,7 @@ private fun ProductRow(product: AdminProduct, onEdit: () -> Unit, onDelete: () -
                     Text(it, style = MaterialTheme.typography.bodySmall, color = Slate400)
                 }
                 Text(
-                    "₹${product.price}",
+                    Money.format(product.price),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
                     color = GreenDark,

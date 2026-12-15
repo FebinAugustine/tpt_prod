@@ -3,7 +3,7 @@ package com.thepowertrainer.mobile.feature.admin.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.thepowertrainer.mobile.core.common.result.AppResult
-import com.thepowertrainer.mobile.core.network.TokenStorage
+import com.thepowertrainer.mobile.core.network.SessionManager
 import com.thepowertrainer.mobile.feature.admin.domain.AdminRepository
 import com.thepowertrainer.mobile.feature.admin.domain.DashboardStats
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -23,7 +23,7 @@ data class AdminDashboardUiState(
 @HiltViewModel
 class AdminDashboardViewModel @Inject constructor(
     private val repository: AdminRepository,
-    private val tokenStorage: TokenStorage,
+    private val sessionManager: SessionManager,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AdminDashboardUiState())
@@ -43,13 +43,10 @@ class AdminDashboardViewModel @Inject constructor(
         }
     }
 
-    /** Same local-only pattern as `:feature:profile`'s `ProfileViewModel.logout()`
-     * — clears the token pair from `TokenStorage` directly rather than hitting a
-     * backend `/auth/logout` endpoint (no cross-feature dependency on
-     * `:feature:auth` needed for this, per root CLAUDE.md Decision #2). */
+    /** Revokes the refresh token server-side, then clears local state. */
     fun logout() {
         viewModelScope.launch {
-            tokenStorage.clear()
+            sessionManager.logout()
             _uiState.value = _uiState.value.copy(loggedOut = true)
         }
     }

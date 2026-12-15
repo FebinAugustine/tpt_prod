@@ -35,6 +35,7 @@ import com.thepowertrainer.mobile.core.designsystem.theme.Emerald
 import com.thepowertrainer.mobile.core.designsystem.theme.GreenDark
 import com.thepowertrainer.mobile.core.designsystem.theme.Sky
 import com.thepowertrainer.mobile.feature.orders.domain.Order
+import com.thepowertrainer.mobile.core.common.format.Money
 
 @Composable
 fun OrderDetailRoute(
@@ -94,7 +95,7 @@ private fun OrderDetailContent(order: Order) {
                         Text(item.name, style = MaterialTheme.typography.bodyMedium)
                         Text("Qty: ${item.quantity}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Text("₹${item.lineTotal}", fontWeight = FontWeight.Medium)
+                    Text(Money.format(item.lineTotal), fontWeight = FontWeight.Medium)
                 }
             }
             HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
@@ -158,7 +159,7 @@ private fun SummaryRow(label: String, amount: Double, emphasize: Boolean = false
             fontWeight = if (emphasize) FontWeight.Bold else FontWeight.Normal,
         )
         Text(
-            "₹$amount",
+            Money.format(amount),
             style = if (emphasize) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,
             color = if (emphasize) GreenDark else MaterialTheme.colorScheme.onSurface,
             fontWeight = if (emphasize) FontWeight.Bold else FontWeight.Normal,

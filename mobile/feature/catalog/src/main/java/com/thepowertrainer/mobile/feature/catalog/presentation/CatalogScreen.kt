@@ -59,6 +59,7 @@ import com.thepowertrainer.mobile.core.designsystem.theme.Rose
 import com.thepowertrainer.mobile.core.designsystem.theme.Slate400
 import com.thepowertrainer.mobile.feature.catalog.domain.Product
 import kotlin.math.roundToInt
+import com.thepowertrainer.mobile.core.common.format.Money
 
 @Composable
 fun CatalogRoute(
@@ -244,9 +245,7 @@ internal fun ProductCard(
     onClick: () -> Unit,
     onWishlistToggle: () -> Unit,
 ) {
-    val discountPercent = if (product.hasDiscount) {
-        (((product.price - product.displayPrice) / product.price) * 100).roundToInt()
-    } else 0
+    val discountPercent = Money.discountPercent(product.price, product.displayPrice)
 
     Card(
         onClick = onClick,
@@ -315,14 +314,14 @@ internal fun ProductCard(
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "₹${product.displayPrice.toInt()}",
+                            Money.format(product.displayPrice),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = GreenDark,
                         )
                         if (product.hasDiscount) {
                             Text(
-                                "₹${product.price.toInt()}",
+                                Money.format(product.price),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = Slate400,
                                 textDecoration = TextDecoration.LineThrough,

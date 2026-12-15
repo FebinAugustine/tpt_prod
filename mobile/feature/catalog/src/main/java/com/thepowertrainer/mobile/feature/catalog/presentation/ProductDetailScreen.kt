@@ -55,6 +55,7 @@ import com.thepowertrainer.mobile.core.designsystem.theme.Green
 import com.thepowertrainer.mobile.core.designsystem.theme.GreenDark
 import com.thepowertrainer.mobile.core.designsystem.theme.Sky
 import com.thepowertrainer.mobile.feature.catalog.domain.Product
+import com.thepowertrainer.mobile.core.common.format.Money
 
 /**
  * Individual product page — redesigned 2026-07-22 for full parity with
@@ -202,14 +203,14 @@ private fun ProductDetailContent(
             // --- Price ---
             Row(modifier = Modifier.padding(top = 14.dp), verticalAlignment = Alignment.Bottom) {
                 Text(
-                    "₹${product.displayPrice}",
+                    Money.format(product.displayPrice),
                     style = MaterialTheme.typography.headlineMedium,
                     color = GreenDark,
                     fontWeight = FontWeight.Bold,
                 )
                 if (product.hasDiscount) {
                     Text(
-                        "₹${product.price}",
+                        Money.format(product.price),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough,
@@ -223,9 +224,10 @@ private fun ProductDetailContent(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            if (isVerified && (product.trainerPrice ?: 0.0) > 0.0) {
+            val trainerPrice = product.trainerPrice
+            if (isVerified && trainerPrice != null && trainerPrice > 0.0) {
                 Text(
-                    "Trainer Price: ₹${product.trainerPrice}",
+                    "Trainer Price: ${Money.format(trainerPrice)}",
                     style = MaterialTheme.typography.titleSmall,
                     color = Emerald,
                     fontWeight = FontWeight.SemiBold,

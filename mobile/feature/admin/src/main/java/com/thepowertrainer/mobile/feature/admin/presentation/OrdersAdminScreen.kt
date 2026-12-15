@@ -46,6 +46,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.thepowertrainer.mobile.feature.admin.domain.AdminOrder
 import com.thepowertrainer.mobile.feature.admin.domain.ORDER_STATUS_OPTIONS
 import com.thepowertrainer.mobile.feature.admin.domain.PAYMENT_STATUS_OPTIONS
+import com.thepowertrainer.mobile.core.common.format.Money
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -133,7 +134,7 @@ private fun OrderRow(order: AdminOrder, onClick: () -> Unit) {
         Column(modifier = Modifier.padding(12.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("#${order.id.takeLast(8)}", style = MaterialTheme.typography.titleSmall)
-                Text("₹${order.total}", style = MaterialTheme.typography.titleSmall)
+                Text(Money.format(order.total), style = MaterialTheme.typography.titleSmall)
             }
             order.customerName?.let {
                 Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

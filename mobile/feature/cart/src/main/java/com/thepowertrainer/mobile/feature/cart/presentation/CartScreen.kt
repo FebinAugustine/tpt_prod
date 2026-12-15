@@ -43,6 +43,7 @@ import com.thepowertrainer.mobile.core.designsystem.component.PttPrimaryButton
 import com.thepowertrainer.mobile.core.designsystem.theme.GreenDark
 import com.thepowertrainer.mobile.core.designsystem.theme.Rose
 import com.thepowertrainer.mobile.feature.cart.domain.CartItem
+import com.thepowertrainer.mobile.core.common.format.Money
 
 /**
  * Cart screen — redesigned 2026-07-22 as part of the Amazon/Flipkart-style
@@ -176,7 +177,7 @@ private fun CartItemRow(
                     )
                 }
                 Text(
-                    "₹${item.unitPrice}",
+                    Money.format(item.unitPrice),
                     style = MaterialTheme.typography.titleMedium,
                     color = GreenDark,
                     fontWeight = FontWeight.Bold,
@@ -247,7 +248,7 @@ private fun CartSummaryBar(uiState: CartUiState, onCheckout: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    "₹${uiState.totalPrice}",
+                    Money.format(uiState.totalPrice),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                 )

@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.thepowertrainer.mobile.core.common.cart.CartGateway
 import com.thepowertrainer.mobile.core.common.wishlist.WishlistGateway
+import com.thepowertrainer.mobile.core.network.SessionEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -22,7 +24,11 @@ import javax.inject.Inject
 class MainScaffoldViewModel @Inject constructor(
     cartGateway: CartGateway,
     wishlistGateway: WishlistGateway,
+    sessionEvents: SessionEvents,
 ) : ViewModel() {
+
+    /** Fires when the server rejected the refresh token; tokens are already cleared. */
+    val sessionExpired: SharedFlow<Unit> = sessionEvents.expired
 
     val cartItemCount: StateFlow<Int> = cartGateway.observeItemCount()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)

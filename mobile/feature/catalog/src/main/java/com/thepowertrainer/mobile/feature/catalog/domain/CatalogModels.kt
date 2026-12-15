@@ -1,5 +1,7 @@
 package com.thepowertrainer.mobile.feature.catalog.domain
 
+import com.thepowertrainer.mobile.core.common.format.Money
+
 data class Category(
     val id: String,
     val name: String,
@@ -35,5 +37,5 @@ data class Product(
 
     /** Matches frontend's `getDiscount()` — whole-percent markdown for the ribbon/badge. */
     val discountPercent: Int
-        get() = if (hasDiscount && price > 0) (((price - displayPrice) / price) * 100).toInt() else 0
+        get() = Money.discountPercent(price, displayPrice)
 }

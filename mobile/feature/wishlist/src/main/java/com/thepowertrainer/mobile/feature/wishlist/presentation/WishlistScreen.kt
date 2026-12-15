@@ -38,6 +38,7 @@ import com.thepowertrainer.mobile.core.designsystem.component.PttPillButton
 import com.thepowertrainer.mobile.core.designsystem.theme.GreenDark
 import com.thepowertrainer.mobile.core.designsystem.theme.Rose
 import com.thepowertrainer.mobile.feature.wishlist.domain.WishlistItem
+import com.thepowertrainer.mobile.core.common.format.Money
 
 /**
  * Wishlist screen — redesigned 2026-07-22 alongside Cart/Profile as part of
@@ -133,7 +134,7 @@ private fun WishlistItemRow(item: WishlistItem, onRemove: () -> Unit, onMoveToCa
             Column(modifier = Modifier.padding(start = 12.dp).weight(1f)) {
                 Text(item.name, style = MaterialTheme.typography.titleSmall, maxLines = 2, fontWeight = FontWeight.Medium)
                 Text(
-                    "₹${item.displayPrice}",
+                    Money.format(item.displayPrice),
                     style = MaterialTheme.typography.titleMedium,
                     color = GreenDark,
                     fontWeight = FontWeight.Bold,

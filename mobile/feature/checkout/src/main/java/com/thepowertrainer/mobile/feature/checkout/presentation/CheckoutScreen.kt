@@ -51,6 +51,7 @@ import com.thepowertrainer.mobile.core.designsystem.theme.Rose
 import com.thepowertrainer.mobile.core.designsystem.theme.Slate400
 import com.thepowertrainer.mobile.feature.checkout.domain.NewAddressInput
 import com.thepowertrainer.mobile.feature.checkout.domain.ShippingAddress
+import com.thepowertrainer.mobile.core.common.format.Money
 
 @Composable
 fun CheckoutRoute(
@@ -249,7 +250,7 @@ private fun PaymentStep(uiState: CheckoutUiState, viewModel: CheckoutViewModel) 
                         modifier = Modifier.weight(1f),
                     )
                     Text(
-                        "₹${(line.item.offerPrice ?: line.item.price) * line.quantity}",
+                        Money.format((line.item.offerPrice ?: line.item.price) * line.quantity),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -259,7 +260,7 @@ private fun PaymentStep(uiState: CheckoutUiState, viewModel: CheckoutViewModel) 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("Total", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    "₹${uiState.totalPrice}",
+                    Money.format(uiState.totalPrice),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = GreenDark,
@@ -301,7 +302,7 @@ private fun PaymentStep(uiState: CheckoutUiState, viewModel: CheckoutViewModel) 
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(top = 10.dp),
                 )
-                Text("Pay amount: ₹${uiState.totalPrice}", style = MaterialTheme.typography.bodySmall, color = Slate400)
+                Text("Pay amount: ${Money.format(uiState.totalPrice)}", style = MaterialTheme.typography.bodySmall, color = Slate400)
             } else {
                 Text(
                     "UPI payment isn't configured yet. Please contact support to complete this order.",
@@ -333,7 +334,7 @@ private fun PaymentStep(uiState: CheckoutUiState, viewModel: CheckoutViewModel) 
         }
 
         PttPrimaryButton(
-            text = if (uiState.isPlacingOrder) "Placing order..." else "Place Order (₹${uiState.totalPrice})",
+            text = if (uiState.isPlacingOrder) "Placing order..." else "Place Order (${Money.format(uiState.totalPrice)})",
             onClick = viewModel::placeOrder,
             enabled = uiState.canPlaceOrder && !uiState.isPlacingOrder,
             isLoading = uiState.isPlacingOrder,
