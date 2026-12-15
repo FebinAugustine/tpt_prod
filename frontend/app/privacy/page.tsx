@@ -18,7 +18,7 @@ export default function PrivacyPage() {
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
             Privacy Policy
           </h1>
-          <p className="text-gray-500 mb-8">Last updated: April 2026</p>
+          <p className="text-gray-500 mb-8">Last updated: December 2026</p>
 
           <div className="space-y-8 text-gray-600">
             <section>
@@ -109,9 +109,32 @@ export default function PrivacyPage() {
               </p>
             </section>
 
+            <section id="android-app">
+              <h2 className="text-xl font-semibold text-gray-900 mb-3">
+                8. Android App
+              </h2>
+              <p>
+                The Power Trainer app for Android collects your name, email address, phone number, delivery addresses, order history and the UPI transaction reference you enter at checkout. We use this data only to run your account and to process and deliver your orders.
+              </p>
+              <ul className="list-disc pl-6 space-y-2 mt-2">
+                <li>The app contains no advertising, analytics or tracking software.</li>
+                <li>It does not access your location, contacts, files or device identifiers.</li>
+                <li>Your sign-in tokens are stored encrypted on your device.</li>
+                <li>Data is sent only to our own servers, always over an encrypted (HTTPS) connection, and is never sold or shared with third parties for their own use.</li>
+                <li>Store administrators can upload product, banner and payment QR images from the app; customers are never asked for photos.</li>
+                <li>
+                  You can delete your account and data in the app (Profile &rarr; Delete Account) or on the{" "}
+                  <Link href="/delete-account" className="text-emerald-700 font-medium underline">
+                    account deletion page
+                  </Link>
+                  .
+                </li>
+              </ul>
+            </section>
+
             <section>
               <h2 className="text-xl font-semibold text-gray-900 mb-3">
-                8. Third-Party Links
+                9. Third-Party Links
               </h2>
               <p>
                 Our website may contain links to third-party sites. We are not responsible for the privacy practices or content of those sites. We encourage you to review their privacy policies.
@@ -120,7 +143,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="text-xl font-semibold text-gray-900 mb-3">
-                9. Children&apos;s Privacy
+                10. Children&apos;s Privacy
               </h2>
               <p>
                 Our services are not intended for individuals under 18 years of age. We do not knowingly collect personal information from children.
@@ -129,7 +152,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="text-xl font-semibold text-gray-900 mb-3">
-                10. Changes to This Policy
+                11. Changes to This Policy
               </h2>
               <p>
                 We may update this Privacy Policy periodically. We will notify you of any material changes by posting the new policy on this page and updating the &quot;Last updated&quot; date.
@@ -138,7 +161,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="text-xl font-semibold text-gray-900 mb-3">
-                11. Contact Us
+                12. Contact Us
               </h2>
               <p>
                 If you have any questions about this Privacy Policy, please contact us:
