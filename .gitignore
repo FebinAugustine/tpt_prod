@@ -90,3 +90,7 @@ Thumbs.db
 *.tmp
 # Local-only secrets (review/test accounts, keystore notes) - never commit
 .secrets/
+
+# IDE (Eclipse/VS Code Java) build output for build-logic
+mobile/build-logic/convention/bin/
+mobile/build-logic/.kotlin/

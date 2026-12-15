@@ -24,7 +24,7 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.CurrencyRupee
 import androidx.compose.material.icons.filled.HourglassEmpty
 import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.Logout
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.PersonOutline
 import androidx.compose.material.icons.filled.Receipt
@@ -55,7 +55,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.thepowertrainer.mobile.core.designsystem.theme.Amber
 import com.thepowertrainer.mobile.core.designsystem.theme.Emerald
 import com.thepowertrainer.mobile.core.designsystem.theme.Green
@@ -100,7 +100,7 @@ fun AdminDashboardRoute(
             },
             actions = {
                 IconButton(onClick = viewModel::logout) {
-                    Icon(Icons.Filled.Logout, contentDescription = "Log out", tint = Rose)
+                    Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = "Log out", tint = Rose)
                 }
             },
         )

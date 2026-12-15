@@ -17,7 +17,7 @@ Last updated: 2026-12-15. Detailed engineering log lives in `/CLAUDE.md`.
 | Area | State |
 |---|---|
 | Modules | `:app`, `:core:{common,network,designsystem}`, `:feature:{auth,home,catalog,cart,checkout,orders,wishlist,profile,addresses,content,admin}`; convention plugins in `build-logic/` |
-| Toolchain | AGP 9.3.1, Gradle 9.5.0, Kotlin 2.2.10, KSP 2.3.9, Hilt 2.59.2, compileSdk/targetSdk 36, minSdk 24, Java 11 |
+| Toolchain | AGP 9.3.3, Gradle 9.6.0, Kotlin 2.4.21, KSP 2.3.15, Hilt 2.61, compileSdk 37.1 / targetSdk 36, minSdk 24, Java 17 (refreshed 2026-12-16) |
 | Screens | Customer parity with web complete (home, catalog, search, product, cart, UPI checkout, orders, wishlist, addresses, profile, content/legal, contact). Admin parity complete (dashboard, users, products, orders, categories, banners, offer cards, careers, press, UPI settings, backup/export) |
 | Auth vs live API | Login returns JWT pair in body; `Authorization: Bearer`; `TokenAuthenticator` refreshes via body `refreshToken` — **live in prod since 2026-12-15 deploy** |
 | API base URL | debug `http://10.0.2.2:5000/api/v1/` (local docker), release `https://thepowertrainer.cloud/api/v1/` |
@@ -45,9 +45,12 @@ Last updated: 2026-12-15. Detailed engineering log lives in `/CLAUDE.md`.
 - [x] Backend deployed `9898080` (2026-12-15) after a rolled-back first attempt (`da97b56`: Nest cache is per-process, parallel web refreshes failed across the 2 replicas). Grace window now in MongoDB TTL collection `refresh_token_rotations`; verified 12/12 parallel refreshes
 
 ### Slice 3 — toolchain refresh (align with NexaVelos reference app)
-- [ ] AGP 9.3.3, Gradle 9.6.0, Kotlin 2.5.x, compose BOM 2026.12.00, core-ktx 1.19, lifecycle 2.11, activity 1.13, navigation 2.10, datastore 1.3, coroutines/serialization current, coil 3.7, okhttp 5.5; Java 17
-- [ ] Fix remaining deprecations (`Icons.Filled.Article` etc.)
-- [ ] `androidx.core:core-splashscreen` for the system splash (Android 12+ double-splash)
+- [x] (2026-12-16) AGP 9.3.3, Gradle 9.6.0, **Kotlin 2.4.21** (2.5.0 blocked: Hilt 2.61 only reads Kotlin metadata ≤ 2.4 — retry when a newer Hilt ships), KSP 2.3.15, Hilt 2.61, compose BOM 2026.12.00, core-ktx 1.19.1, lifecycle 2.11.1, activity 1.13.0, navigation 2.10.2, datastore 1.3.0, hilt-lifecycle-viewmodel-compose 1.4.0, coroutines 1.11.0, serialization 1.13.0, coil 3.7.0, okhttp 5.5.1, zxing 3.5.4, splashscreen 1.2.0; Java 17. All versions checked against Google Maven / Maven Central.
+  - compileSdk → **37.1** (required by the AAR metadata of Compose 1.13 / core 1.19 / Coil 3.7); targetSdk stays 36.
+  - Material3 1.5 removed `MenuAnchorType` → `ExposedDropdownMenuAnchorType` (13 sites). `hiltViewModel` import moved to `androidx.hilt.lifecycle.viewmodel.compose` (28 files). AutoMirrored `HelpOutline`/`Logout`; new `ListItem` overload; logout no longer swallows `CancellationException`.
+  - Verified: debug + benchmark (R8) + unit tests + lint green; R8 build launches on emulator (single splash → Login, no crash).
+- [ ] Remaining deprecation: password fields use `PasswordVisualTransformation` (Login/Register, 6 warnings) → migrate to `OutlinedSecureTextField` (state-based TextField) — UI change, do with Slice 4 tests
+- [x] `androidx.core:core-splashscreen` for the system splash (done in Slice 3d)
 
 ### Slice 3b — UI polish found in smoke test
 - [x] `core:common` `Money.format()` everywhere (21 call sites): `₹4,000`, `₹1,50,000`, `₹1,234.50`; 9 unit tests

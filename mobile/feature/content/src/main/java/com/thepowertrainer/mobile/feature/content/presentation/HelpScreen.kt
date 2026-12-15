@@ -52,9 +52,10 @@ fun HelpRoute(
 private fun HelpLink(title: String, subtitle: String, onClick: () -> Unit) {
     Card(onClick = onClick) {
         ListItem(
-            headlineContent = { Text(title) },
             supportingContent = { Text(subtitle) },
             trailingContent = { Icon(Icons.Filled.ChevronRight, contentDescription = null) },
-        )
+        ) {
+            Text(title)
+        }
     }
 }

@@ -5,7 +5,7 @@ import org.gradle.api.Project
 /**
  * Common `android { ... }` block shared by every module in this project —
  * lifted verbatim from what was previously duplicated in every module's
- * build.gradle.kts (compileSdk 36, minSdk 24, Java 11 compileOptions).
+ * build.gradle.kts (compileSdk 36, minSdk 24, Java 17 compileOptions — raised from 11 on 2026-12-16).
  *
  * IMPORTANT: this project's AGP (9.3.0) has built-in Kotlin compilation —
  * do NOT apply `org.jetbrains.kotlin.android` here or anywhere else in
@@ -27,11 +27,15 @@ internal fun Project.configureKotlinAndroid(
     commonExtension: CommonExtension,
 ) {
     commonExtension.apply {
-        compileSdk = 36
+        // 37.1: required by Compose BOM 2026.12 / core 1.19 / Coil 3.7 AAR
+        // metadata (2026-12-16). Compile-time only — targetSdk stays 36
+        // (AndroidApplicationConventionPlugin), so no runtime behavior change.
+        compileSdk = 37
+        compileSdkMinor = 1
 
         defaultConfig.minSdk = 24
 
-        compileOptions.sourceCompatibility = JavaVersion.VERSION_11
-        compileOptions.targetCompatibility = JavaVersion.VERSION_11
+        compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+        compileOptions.targetCompatibility = JavaVersion.VERSION_17
     }
 }

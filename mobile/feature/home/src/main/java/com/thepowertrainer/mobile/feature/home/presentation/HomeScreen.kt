@@ -46,7 +46,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.thepowertrainer.mobile.core.designsystem.component.PttImageOrPlaceholder
 import com.thepowertrainer.mobile.core.designsystem.component.PttPrimaryButton
 import com.thepowertrainer.mobile.core.designsystem.component.PttProductCard

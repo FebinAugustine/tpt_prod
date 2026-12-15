@@ -50,7 +50,13 @@ class AuthRepositoryImpl @Inject constructor(
             // Best-effort: still clear local tokens even if the network
             // call fails (e.g. offline logout should still log the user out
             // of *this device*).
-            runCatching { api.logout(RefreshRequest(refreshToken)) }
+            try {
+                api.logout(RefreshRequest(refreshToken))
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // ignored — see comment above
+            }
         }
         tokenStorage.clear()
         AppResult.Success(Unit)

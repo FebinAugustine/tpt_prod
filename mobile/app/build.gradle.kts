@@ -112,7 +112,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.navigation.compose)
-    implementation(libs.hilt.navigation.compose)
+    implementation(libs.hilt.lifecycle.viewmodel.compose)
 
     // Coil's SingletonImageLoader.Factory (wired in TptApplication) needs
     // these directly in :app — see TptApplication.kt kdoc for why this was

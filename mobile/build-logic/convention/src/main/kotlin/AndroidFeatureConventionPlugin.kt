@@ -15,7 +15,7 @@ import org.gradle.kotlin.dsl.project
  *  - `thepowertrainer.android.hilt` (Hilt + KSP)
  *  - Kotlin serialization plugin
  *  - The baseline dependency set every feature module needs: the three
- *    `:core:*` modules, navigation-compose, hilt-navigation-compose,
+ *    `:core:*` modules, navigation-compose, hilt-lifecycle-viewmodel-compose,
  *    lifecycle-runtime-ktx, activity-compose, coroutines, kotlinx-serialization,
  *    and retrofit (every feature module talks to the backend directly through
  *    its own Retrofit API interface — see root CLAUDE.md Decision #2: no
@@ -44,7 +44,7 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                 add("implementation", project(":core:designsystem"))
 
                 add("implementation", libs.findLibrary("androidx-navigation-compose").get())
-                add("implementation", libs.findLibrary("hilt-navigation-compose").get())
+                add("implementation", libs.findLibrary("hilt-lifecycle-viewmodel-compose").get())
                 add("implementation", libs.findLibrary("androidx-lifecycle-runtime-ktx").get())
                 add("implementation", libs.findLibrary("androidx-activity-compose").get())
                 add("implementation", libs.findLibrary("kotlinx-coroutines-android").get())

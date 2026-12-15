@@ -110,7 +110,7 @@ class TokenAuthenticator @Inject constructor(
                 res.code == 401 || res.code == 403 -> RefreshResult.Rejected
                 !res.isSuccessful -> RefreshResult.TransientFailure
                 else -> {
-                    val raw = res.body?.string() ?: return RefreshResult.TransientFailure
+                    val raw = res.body.string()
                     val parsed = runCatching {
                         json.decodeFromString(MobileRefreshResponse.serializer(), raw)
                     }.getOrNull() ?: return RefreshResult.TransientFailure

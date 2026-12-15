@@ -25,9 +25,9 @@ import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.HelpOutline
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Logout
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.filled.PrivacyTip
@@ -57,7 +57,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.thepowertrainer.mobile.core.designsystem.component.PttBadgeTone
 import com.thepowertrainer.mobile.core.designsystem.component.PttPrimaryButton
 import com.thepowertrainer.mobile.core.designsystem.component.PttSectionHeader
@@ -395,7 +395,7 @@ private fun MoreLinksCard(
         MoreLink("About Us", Icons.Filled.Info, onAbout),
         MoreLink("Careers", Icons.Filled.Work, onCareers),
         MoreLink("Press", Icons.Filled.Newspaper, onPress),
-        MoreLink("Help Center", Icons.Filled.HelpOutline, onHelp),
+        MoreLink("Help Center", Icons.AutoMirrored.Filled.HelpOutline, onHelp),
         MoreLink("Sitemap", Icons.Filled.Map, onSitemap),
         MoreLink("Privacy Policy", Icons.Filled.PrivacyTip, onPrivacy),
         MoreLink("Terms of Use", Icons.Filled.Description, onTerms),
@@ -452,7 +452,7 @@ private fun LogoutRow(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
-        Icon(Icons.Filled.Logout, contentDescription = null, tint = Rose, modifier = Modifier.size(18.dp))
+        Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, tint = Rose, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
         Text("Log out", color = Rose, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
     }
