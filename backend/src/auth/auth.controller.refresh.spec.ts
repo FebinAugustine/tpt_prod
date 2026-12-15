@@ -41,6 +41,10 @@ describe('AuthController.refresh', () => {
     expect(out).toEqual({ success: true, message: 'Token refreshed', accessToken: 'new-access', refreshToken: 'new-refresh' });
     expect(authService.invalidateRefreshToken).toHaveBeenCalledWith('u1', 'old');
     expect(authService.markRefreshTokenRotated).toHaveBeenCalledWith('old');
+    // grace entry must exist before the id disappears (parallel-request safety)
+    expect(authService.markRefreshTokenRotated.mock.invocationCallOrder[0]).toBeLessThan(
+      authService.invalidateRefreshToken.mock.invocationCallOrder[0],
+    );
     expect(authService.addRefreshToken).toHaveBeenCalledWith('u1', 'new');
   });
 

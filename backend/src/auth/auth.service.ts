@@ -1,13 +1,12 @@
 import {
-  Inject,
   Injectable,
+  OnModuleInit,
   ConflictException,
   NotFoundException,
   BadRequestException,
   InternalServerErrorException,
 } from '@nestjs/common';
 import { InjectModel, InjectConnection } from '@nestjs/mongoose';
-import { CACHE_MANAGER, Cache } from '@nestjs/cache-manager';
 import { Model, Connection } from 'mongoose';
 import { User, UserDocument } from './schemas/user.schema';
 import { RegisterDto } from './dto/register.dto';
@@ -23,14 +22,13 @@ import { PaginatedResponseDto } from '../common/dto/pagination-response.dto';
 import { Logger } from 'nestjs-pino';
 
 @Injectable()
-export class AuthService {
+export class AuthService implements OnModuleInit {
   constructor(
     private readonly logger: Logger,
     @InjectModel(User.name) private userModel: Model<UserDocument>,
     @InjectConnection() private connection: Connection,
     private emailService: EmailService,
     private tokenService: TokenService,
-    @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
   ) {}
 
   /**
@@ -43,17 +41,36 @@ export class AuthService {
     return rest;
   }
 
-  /** A just-rotated refresh token stays usable this long, so parallel refreshes
-   * from one client (the web app refreshes per failed request) don't fail. */
+  /**
+   * A just-rotated refresh token stays usable this long, so parallel refreshes
+   * from one client (the web app refreshes per failed request) don't fail.
+   * Stored in MongoDB, not the Nest cache: the cache is per-process memory and
+   * production runs 2 backend replicas, so a cache entry is invisible to the
+   * other replica.
+   */
   private static readonly ROTATION_GRACE_MS = 30_000;
 
-  private rotationKey(tokenId: string): string {
-    return `auth:rt-rotated:${tokenId}`;
+  private rotations() {
+    return this.connection.collection('refresh_token_rotations');
+  }
+
+  async onModuleInit(): Promise<void> {
+    try {
+      // TTL cleanup (Mongo's TTL monitor runs every ~60 s; reads also filter by time).
+      await this.rotations().createIndex({ rotatedAt: 1 }, { expireAfterSeconds: 120 });
+      await this.rotations().createIndex({ jti: 1 }, { unique: true });
+    } catch (error) {
+      this.logger.warn(`refresh_token_rotations index setup failed: ${String(error)}`);
+    }
   }
 
   async markRefreshTokenRotated(tokenId: string): Promise<void> {
     try {
-      await this.cacheManager.set(this.rotationKey(tokenId), 1, AuthService.ROTATION_GRACE_MS);
+      await this.rotations().updateOne(
+        { jti: tokenId },
+        { $set: { jti: tokenId, rotatedAt: new Date() } },
+        { upsert: true },
+      );
     } catch {
       // Non-fatal: without the grace entry a parallel refresh just fails once.
     }
@@ -61,7 +78,8 @@ export class AuthService {
 
   async wasRefreshTokenRecentlyRotated(tokenId: string): Promise<boolean> {
     try {
-      return (await this.cacheManager.get(this.rotationKey(tokenId))) != null;
+      const since = new Date(Date.now() - AuthService.ROTATION_GRACE_MS);
+      return (await this.rotations().findOne({ jti: tokenId, rotatedAt: { $gt: since } })) != null;
     } catch {
       return false;
     }
@@ -69,7 +87,7 @@ export class AuthService {
 
   async forgetRefreshTokenRotation(tokenId: string): Promise<void> {
     try {
-      await this.cacheManager.del(this.rotationKey(tokenId));
+      await this.rotations().deleteOne({ jti: tokenId });
     } catch {
       // Non-fatal.
     }

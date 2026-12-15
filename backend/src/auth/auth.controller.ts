@@ -214,8 +214,10 @@ export class AuthController {
       }
 
       if (isActive && oldTokenId) {
-        await this.authService.invalidateRefreshToken(userId, oldTokenId);
+        // Record the rotation BEFORE removing the id, so a parallel request
+        // that sees the id gone always finds the grace entry.
         await this.authService.markRefreshTokenRotated(oldTokenId);
+        await this.authService.invalidateRefreshToken(userId, oldTokenId);
       }
 
       const payload = { sub: decoded.sub, email: decoded.email, role: decoded.role };

@@ -42,7 +42,7 @@ Last updated: 2026-12-15. Detailed engineering log lives in `/CLAUDE.md`.
 ### Backend security fixes found during slice 2 (2026-12-15)
 - [x] `/auth/refresh` never checked the token id against the user's list → revoked (logged-out) refresh tokens still worked (confirmed on prod). Now rejected; 30 s Redis grace window after rotation so parallel web refreshes don't fail. Unit tests: `auth.controller.refresh.spec.ts`
 - [x] `/auth/profile`, login and add-user responses leaked `refreshTokens` ids and reset-password fields → `AuthService.toPublicUser()`
-- [ ] Deploy backend (needs Febin's yes)
+- [ ] Deploy backend: first attempt (`da97b56`, Redis grace) rolled back — Nest cache is per-process, parallel web refreshes failed across the 2 replicas. Fixed with a MongoDB TTL collection; awaiting push + redeploy
 
 ### Slice 3 — toolchain refresh (align with NexaVelos reference app)
 - [ ] AGP 9.3.3, Gradle 9.6.0, Kotlin 2.5.x, compose BOM 2026.12.00, core-ktx 1.19, lifecycle 2.11, activity 1.13, navigation 2.10, datastore 1.3, coroutines/serialization current, coil 3.7, okhttp 5.5; Java 17
