@@ -2,4 +2,14 @@
 <resources>
 
     <style name="Theme.Mobile" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Launch theme: the only splash the user sees (core-splashscreen).
+         Swapped for Theme.Mobile by installSplashScreen() in MainActivity. -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <!-- Adaptive-icon foreground (108dp, 72dp safe zone) = same 2/3
+             ratio the splash icon spec uses, so the dumbbell isn't clipped. -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Mobile</item>
+    </style>
 </resources>

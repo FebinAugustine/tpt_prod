@@ -1,6 +1,7 @@
 package com.thepowertrainer.mobile.core.designsystem.component
 
 import android.util.Log
+import com.thepowertrainer.mobile.core.designsystem.BuildConfig
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -57,7 +58,10 @@ fun PttImageOrPlaceholder(
             onError = { state ->
                 loadFailed = true
                 val t = state.result.throwable
-                Log.w("PttImageLoad", "Failed to load $imageUrl — ${t::class.simpleName}: ${t.message}", t)
+                // Debug only: URLs and exception text never reach release logcat.
+                if (BuildConfig.DEBUG) {
+                    Log.w("PttImageLoad", "Failed to load $imageUrl — ${t::class.simpleName}: ${t.message}", t)
+                }
             },
         )
     } else {

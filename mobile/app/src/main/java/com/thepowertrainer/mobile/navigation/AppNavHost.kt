@@ -142,7 +142,10 @@ private fun tabToRoute(tab: PttBottomNavTab): String = when (tab) {
 }
 
 @Composable
-fun AppNavHost(navController: NavHostController = rememberNavController()) {
+fun AppNavHost(
+    navController: NavHostController = rememberNavController(),
+    onStartupResolved: () -> Unit = {},
+) {
     val scaffoldViewModel: MainScaffoldViewModel = hiltViewModel()
     val cartItemCount by scaffoldViewModel.cartItemCount.collectAsStateWithLifecycle()
     val wishlistItemCount by scaffoldViewModel.wishlistItemCount.collectAsStateWithLifecycle()
@@ -215,28 +218,34 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
         },
     ) { innerPadding ->
         Box(modifier = Modifier.padding(innerPadding)) {
-            AppNavHostContent(navController)
+            AppNavHostContent(navController, onStartupResolved)
         }
     }
 }
 
 @Composable
-private fun AppNavHostContent(navController: NavHostController) {
+private fun AppNavHostContent(
+    navController: NavHostController,
+    onStartupResolved: () -> Unit,
+) {
     NavHost(navController = navController, startDestination = AuthRoutes.SPLASH) {
         composable(AuthRoutes.SPLASH) {
             SplashRoute(
                 onLoggedIn = { isAdmin ->
+                    onStartupResolved()
                     val destination = if (isAdmin) AdminRoutes.DASHBOARD else HomeRoutes.HOME
                     navController.navigate(destination) {
                         popUpTo(AuthRoutes.SPLASH) { inclusive = true }
                     }
                 },
                 onLoggedOut = {
+                    onStartupResolved()
                     navController.navigate(AuthRoutes.LOGIN) {
                         popUpTo(AuthRoutes.SPLASH) { inclusive = true }
                     }
                 },
                 onNeedsOnboarding = {
+                    onStartupResolved()
                     navController.navigate(AuthRoutes.ONBOARDING) {
                         popUpTo(AuthRoutes.SPLASH) { inclusive = true }
                     }

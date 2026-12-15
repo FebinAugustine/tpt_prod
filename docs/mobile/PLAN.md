@@ -59,7 +59,7 @@ Last updated: 2026-12-15. Detailed engineering log lives in `/CLAUDE.md`.
 
 ### Slice 3d — pre-release audit findings (2026-12-15)
 Already production-correct: applicationId `com.thepowertrainer.app`; R8 + line-number mapping; upload signing from `~/.gradle/gradle.properties` (no keys in repo); release API `https://thepowertrainer.cloud/api/v1/`; cleartext only in the debug manifest; HTTP logging NONE in release; Keystore-encrypted tokens; backup rules exclude token/home-cache DataStores; scoped FileProvider; edge-to-edge; targetSdk/compileSdk 36, minSdk 24; only INTERNET + ACCESS_NETWORK_STATE; account deletion in app + `/delete-account` on web; no `Log.d`.
-Fix before upload:
+Fix before upload (items 1–5 **done 2026-12-15**: launch-or-copy-to-clipboard + toast on Contact; social row removed until the client sends real URLs — web Footer/About still use placeholders; core-splashscreen 1.0.1, system splash held until the session gate resolves (max 2 s), verified on R8 build; PttImage log debug-only; AutoMirrored Article):
 1. `ContactScreen.kt` — 3 `startActivity` calls (mailto, dial, social) have no `ActivityNotFoundException` handling → crash on devices without a mail/dialer app (tablets, Chromebooks, Play pre-launch report).
 2. `ContactScreen.kt` social links are placeholders (`https://facebook.com` …) — use the client's real pages or remove the row.
 3. Android 12+ double splash (system splash, then Compose `SplashScreen`) — adopt `androidx.core:core-splashscreen` (brand icon + green background) and keep the Compose screen only as the session gate, or drop it.

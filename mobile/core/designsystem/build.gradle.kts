@@ -4,6 +4,10 @@ plugins {
 
 android {
     namespace = "com.thepowertrainer.mobile.core.designsystem"
+    // PttImage gates its load-failure log on BuildConfig.DEBUG.
+    buildFeatures {
+        buildConfig = true
+    }
 }
 
 dependencies {

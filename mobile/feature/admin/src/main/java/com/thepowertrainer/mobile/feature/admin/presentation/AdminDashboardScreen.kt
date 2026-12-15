@@ -16,7 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalanceWallet
-import androidx.compose.material.icons.filled.Article
+import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Category
@@ -121,7 +121,7 @@ fun AdminDashboardRoute(
                     AdminLinkSpec("Banners", Icons.Filled.ViewCarousel, Sky, onBanners),
                     AdminLinkSpec("Offer Cards", Icons.Filled.ShoppingBag, GreenDark, onOfferCards),
                     AdminLinkSpec("Careers", Icons.Filled.Work, Emerald, onCareers),
-                    AdminLinkSpec("Press", Icons.Filled.Article, Rose, onPress),
+                    AdminLinkSpec("Press", Icons.AutoMirrored.Filled.Article, Rose, onPress),
                     AdminLinkSpec("UPI Settings", Icons.Filled.AccountBalanceWallet, Sky, onUpiSettings),
                     AdminLinkSpec("Backup & Export", Icons.Filled.CloudDownload, GreenDark, onBackup),
                 )

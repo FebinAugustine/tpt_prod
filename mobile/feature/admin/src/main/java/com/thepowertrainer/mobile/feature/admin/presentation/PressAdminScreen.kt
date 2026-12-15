@@ -18,7 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Article
+import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -145,7 +145,7 @@ private fun PressRow(item: AdminPress, onEdit: () -> Unit, onDelete: () -> Unit)
                     .background(GreenDark.copy(alpha = 0.14f)),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.Article, contentDescription = null, tint = GreenDark, modifier = Modifier.size(18.dp))
+                Icon(Icons.AutoMirrored.Filled.Article, contentDescription = null, tint = GreenDark, modifier = Modifier.size(18.dp))
             }
             Column(modifier = Modifier.padding(start = 12.dp).weight(1f)) {
                 Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)

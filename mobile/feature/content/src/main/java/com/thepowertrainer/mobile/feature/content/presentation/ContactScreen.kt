@@ -1,7 +1,12 @@
 package com.thepowertrainer.mobile.feature.content.presentation
 
+import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,7 +26,6 @@ import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Facebook
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,7 +43,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.thepowertrainer.mobile.core.designsystem.theme.Emerald
-import com.thepowertrainer.mobile.core.designsystem.theme.Green
 import com.thepowertrainer.mobile.core.designsystem.theme.GreenDark
 import com.thepowertrainer.mobile.core.designsystem.theme.Sky
 
@@ -48,22 +51,31 @@ private const val CONTACT_PHONE_DISPLAY = "+91 9447540035"
 private const val CONTACT_PHONE_DIAL = "+919447540035"
 private const val CONTACT_HOURS = "Mon-Sat, 9AM-6PM"
 
-private data class SocialLink(val label: String, val url: String)
-
-private val socialLinks = listOf(
-    SocialLink("Facebook", "https://facebook.com"),
-    SocialLink("Twitter", "https://twitter.com"),
-    SocialLink("Instagram", "https://instagram.com"),
-    SocialLink("YouTube", "https://youtube.com"),
-)
+/**
+ * Starts [intent]; if no app can handle it (tablets/Chromebooks without a
+ * mail or dialer app, Play pre-launch devices) copies [fallbackText] to the
+ * clipboard and tells the user, instead of failing silently.
+ */
+private fun Context.launchOrCopy(intent: Intent, fallbackText: String, what: String) {
+    try {
+        startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+        clipboard?.setPrimaryClip(ClipData.newPlainText(what, fallbackText))
+        Toast.makeText(this, "No app found for $what — copied to clipboard", Toast.LENGTH_SHORT).show()
+    } catch (_: SecurityException) {
+        Toast.makeText(this, "Couldn't open $what", Toast.LENGTH_SHORT).show()
+    }
+}
 
 /**
  * Mobile equivalent of the frontend's site-wide `Footer.tsx` contact block —
  * reachable from Profile's "More" list. Mirrors the exact contact details
- * and social links coded there (see root CLAUDE.md task notes), styled as a
+ * coded there (see root CLAUDE.md task notes), styled as a
  * proper screen instead of a text footer since mobile has no persistent
  * footer real estate. Also ends with the same brand + copyright line the
- * web footer shows.
+ * web footer shows. Social links are intentionally omitted until the client
+ * provides real page URLs (the web footer still has placeholders).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -103,11 +115,11 @@ fun ContactRoute(onBack: () -> Unit) {
                 label = "Email",
                 value = CONTACT_EMAIL,
                 onClick = {
-                    runCatching {
-                        context.startActivity(
-                            Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$CONTACT_EMAIL")),
-                        )
-                    }
+                    context.launchOrCopy(
+                        Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$CONTACT_EMAIL")),
+                        fallbackText = CONTACT_EMAIL,
+                        what = "email",
+                    )
                 },
             )
             ContactRow(
@@ -116,11 +128,11 @@ fun ContactRoute(onBack: () -> Unit) {
                 label = "Phone",
                 value = CONTACT_PHONE_DISPLAY,
                 onClick = {
-                    runCatching {
-                        context.startActivity(
-                            Intent(Intent.ACTION_DIAL, Uri.parse("tel:$CONTACT_PHONE_DIAL")),
-                        )
-                    }
+                    context.launchOrCopy(
+                        Intent(Intent.ACTION_DIAL, Uri.parse("tel:$CONTACT_PHONE_DIAL")),
+                        fallbackText = CONTACT_PHONE_DIAL,
+                        what = "phone",
+                    )
                 },
             )
             ContactRow(
@@ -130,21 +142,6 @@ fun ContactRoute(onBack: () -> Unit) {
                 value = CONTACT_HOURS,
                 onClick = null,
             )
-
-            Spacer(Modifier.height(24.dp))
-            Text("Follow Us", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Row(
-                modifier = Modifier.padding(top = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                socialLinks.forEach { social ->
-                    SocialIcon(social = social, onClick = {
-                        runCatching {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(social.url)))
-                        }
-                    })
-                }
-            }
 
             Spacer(Modifier.height(32.dp))
             BrandFooter()
@@ -185,21 +182,6 @@ private fun ContactRow(
                 Text(value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
             }
         }
-    }
-}
-
-@Composable
-private fun SocialIcon(social: SocialLink, onClick: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .size(44.dp)
-            .clip(RoundedCornerShape(50))
-            .background(Green.copy(alpha = 0.12f))
-            .clickable(onClick = onClick),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(Icons.Filled.Facebook, contentDescription = social.label, tint = GreenDark, modifier = Modifier.size(20.dp))
     }
 }
 
