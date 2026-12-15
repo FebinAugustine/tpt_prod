@@ -209,7 +209,7 @@ export default function CategoryProductsPage() {
       <Navbar />
       
       <div className="flex-1 w-full">
-        <div className="w-full px-4 md:px-6 lg:px-8 py-6">
+        <div className="container mx-auto px-4 xl:px-12 2xl:px-16 md:px-6 lg:px-8 xl:px-12 2xl:px-16 py-6">
           {/* Breadcrumb */}
           <div className="mb-4 text-sm text-gray-500">
             <button 

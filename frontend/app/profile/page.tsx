@@ -434,7 +434,7 @@ const UserProfile = () => {
     <div className="min-h-screen bg-gray-100 flex flex-col">
       <Navbar />
 
-      <main className="flex-1 container mx-auto px-4 py-8">
+      <main className="flex-1 container mx-auto px-4 xl:px-12 2xl:px-16 py-8">
         {/* Page Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}

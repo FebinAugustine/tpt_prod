@@ -45,7 +45,7 @@ export default async function CareersPage() {
     <div className="min-h-screen bg-gray-50">
       <Navbar />
       
-      <main className="container mx-auto px-4 py-12 max-w-4xl">
+      <main className="container mx-auto px-4 xl:px-12 2xl:px-16 py-12 max-w-4xl">
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 md:p-12">
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
             Join Our Team

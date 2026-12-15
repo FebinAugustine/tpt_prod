@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { authApi } from "../services/authApi";
 import { useRouter } from "next/navigation";
+import { useHorizontalScroll } from "../hooks/useHorizontalScroll";
 import WishlistButton from "./WishlistButton";
 import CartButton from "./CartButton";
 
@@ -42,12 +43,11 @@ interface PopularProductsSectionProps {
 
 export default function PopularProductsSection({ isVerified, className = "" }: PopularProductsSectionProps) {
   const router = useRouter();
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [products, setProducts] = useState<Product[]>([]);
+  const { ref: scrollContainerRef, canScrollLeft, canScrollRight, scrollByPage } =
+    useHorizontalScroll<HTMLDivElement>(products.length);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
 
   // Fetch products from API
   const fetchProducts = useCallback(async () => {
@@ -77,28 +77,6 @@ export default function PopularProductsSection({ isVerified, className = "" }: P
     fetchProducts();
   }, [fetchProducts]);
 
-  // Check scroll position
-  const checkScrollPosition = () => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    setCanScrollLeft(container.scrollLeft > 0);
-    setCanScrollRight(
-      container.scrollLeft < container.scrollWidth - container.clientWidth - 10
-    );
-  };
-
-  // Scroll handlers
-  const scroll = (direction: 'left' | 'right') => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    const scrollAmount = container.clientWidth * 0.7;
-    container.scrollBy({
-      left: direction === 'left' ? -scrollAmount : scrollAmount,
-      behavior: 'smooth',
-    });
-  };
 
   // Format price
   const formatPrice = (price: number): string => {
@@ -186,7 +164,7 @@ export default function PopularProductsSection({ isVerified, className = "" }: P
         {products.length > 3 && (
           <div className="hidden md:flex gap-2">
             <button
-              onClick={() => scroll('left')}
+              onClick={() => scrollByPage('left')}
               disabled={!canScrollLeft}
               className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${
                 canScrollLeft
@@ -200,7 +178,7 @@ export default function PopularProductsSection({ isVerified, className = "" }: P
               </svg>
             </button>
             <button
-              onClick={() => scroll('right')}
+              onClick={() => scrollByPage('right')}
               disabled={!canScrollRight}
               className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${
                 canScrollRight
@@ -221,7 +199,6 @@ export default function PopularProductsSection({ isVerified, className = "" }: P
       <div
         ref={scrollContainerRef}
         className="flex gap-3 md:gap-4 overflow-x-auto scrollbar-hide pb-2 -mx-1 px-1"
-        onScroll={checkScrollPosition}
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {products.map((product, index) => (

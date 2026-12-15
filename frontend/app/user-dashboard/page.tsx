@@ -43,27 +43,27 @@ export default function UserDashboard() {
       {/* Main Content */}
       <main className="flex-1">
         {/* Hero Section - Banner Slider */}
-        <section className="container mx-auto px-4 py-6">
+        <section className="container mx-auto px-4 xl:px-12 2xl:px-16 py-6">
           <BannerSlider />
         </section>
 
         {/* Categories Section */}
-        <section className="container mx-auto px-4 py-6">
+        <section className="container mx-auto px-4 xl:px-12 2xl:px-16 py-6">
           <CategoriesSection />
         </section>
 
         {/* Popular Products Section */}
-        <section className="container mx-auto px-4 py-6">
+        <section className="container mx-auto px-4 xl:px-12 2xl:px-16 py-6">
           <PopularProductsSection isVerified={user.isVerified} />
         </section>
 
         {/* Offer Cards Section */}
-        <section className="container mx-auto px-4 py-6">
+        <section className="container mx-auto px-4 xl:px-12 2xl:px-16 py-6">
           <OfferCardsSection />
         </section>
 
         {/* Trending Products Section */}
-        <section className="container mx-auto px-4 py-6">
+        <section className="container mx-auto px-4 xl:px-12 2xl:px-16 py-6">
           <TrendingProductsSection isVerified={user.isVerified} />
         </section>
       </main>

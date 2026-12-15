@@ -62,7 +62,6 @@ export function useProductSearch() {
     setIsOpen(true);
 
     try {
-      console.log('Fetching search for:', searchQuery);
       const response = await fetch(
         `${API_BASE_URL}/products/search?q=${encodeURIComponent(searchQuery.trim())}&limit=10`,
         {
@@ -70,14 +69,12 @@ export function useProductSearch() {
         }
       );
 
-      console.log('Response status:', response.status);
 
       if (!response.ok) {
         throw new Error("Search failed");
       }
 
       const data = await response.json();
-      console.log('Search results:', data);
 
       const result: SearchResult = {
         products: data || [],
@@ -89,7 +86,6 @@ export function useProductSearch() {
       setResults(data || []);
     } catch (err: unknown) {
       if (err instanceof Error && err.name !== "AbortError") {
-        console.error('Search error:', err);
         setError("Failed to search products");
         setResults([]);
       }

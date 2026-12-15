@@ -1,297 +1,217 @@
 "use client";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
-import { Suspense } from "react";
-import { useAuthStore } from "../store/authStore";
-import { useRouter } from "next/navigation";
-import { useSearchParams } from "next/navigation";
-import { productApi } from "../services/productApi";
-import { motion } from "framer-motion";
-import { toast } from "sonner";
-import { Product } from "../services/types";
+import { Suspense, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
+import { toast } from "sonner";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import ProductSearchBox from "../components/ProductSearchBox";
+import { useAuthStore } from "../store/authStore";
+import { useCartStore } from "../store/cartStore";
+import { productApi } from "../services/productApi";
+import { Product } from "../services/types";
 
-function SearchResults({ query }: { query: string }) {
+const formatPrice = (price: number) =>
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(price);
+
+const categoryName = (category: Product["category"]) =>
+  typeof category === "object" && category ? category.name : undefined;
+
+function ResultCard({ product, isVerified }: { product: Product; isVerified: boolean }) {
   const router = useRouter();
+  const addToCart = useCartStore((s) => s.addToCart);
 
-  const {
-    data: products = [],
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["searchProducts", query],
-    queryFn: async () => {
-      if (!query || !query.trim()) {
-        return [];
-      }
-      const response = await productApi.searchProducts(query.trim(), 20);
-      if (response.success && response.data) {
-        return response.data;
-      }
-      throw new Error(response.error || "Failed to search products");
-    },
-    enabled: !!query && !!query.trim(),
-    staleTime: 1000 * 60 * 5,
-    gcTime: 1000 * 60 * 10,
-  });
-
-  const hashCode = (str: string): number => {
-    let hash = 0;
-    for (let i = 0; i < str.length; i++) {
-      const char = str.charCodeAt(i);
-      hash = (hash << 5) - hash + char;
-      hash = hash & hash;
-    }
-    return hash;
-  };
-
-  if (!query) {
-    return null;
-  }
-
-  const errorMessage = error instanceof Error ? error.message : "An error occurred while searching";
+  const hasOffer = !!product.offerPrice && product.offerPrice > 0 && product.offerPrice < product.price;
+  const sellingPrice = hasOffer ? (product.offerPrice as number) : product.price;
+  const showTrainer = isVerified && !!product.trainerPrice && product.trainerPrice > 0;
+  const cartPrice = showTrainer ? (product.trainerPrice as number) : sellingPrice;
+  const discount = hasOffer ? Math.round(((product.price - sellingPrice) / product.price) * 100) : 0;
+  const outOfStock = product.inStock === false;
 
   return (
-    <section className="container mx-auto px-4 py-8">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-[#111]">
-          Search Results for "{query}"
-        </h1>
-        <p className="text-gray-500 mt-1">
-          {products.length} products found
+    <article className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow flex flex-col">
+      <button
+        type="button"
+        onClick={() => router.push(`/product/${product._id}`)}
+        className="relative aspect-square bg-gray-100 overflow-hidden"
+        aria-label={`View ${product.name}`}
+      >
+        {product.images?.[0] ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
+        ) : (
+          <span className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm">No image</span>
+        )}
+        {discount > 0 && (
+          <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-md">
+            {discount}% OFF
+          </span>
+        )}
+        {outOfStock && (
+          <span className="absolute inset-x-0 bottom-0 bg-gray-900/75 text-white text-xs font-semibold py-1.5 text-center">
+            Out of stock
+          </span>
+        )}
+      </button>
+
+      <div className="p-4 flex flex-col flex-1">
+        <p className="text-xs text-gray-500 truncate">
+          {[product.company, categoryName(product.category)].filter(Boolean).join(" · ")}
         </p>
+        <h2 className="mt-1 text-sm font-semibold text-gray-900 line-clamp-2 min-h-10">{product.name}</h2>
+
+        <div className="mt-2 flex items-baseline gap-2">
+          <span className="text-lg font-bold text-gray-900">{formatPrice(sellingPrice)}</span>
+          {hasOffer && <span className="text-sm text-gray-400 line-through">{formatPrice(product.price)}</span>}
+        </div>
+        {showTrainer && (
+          <p className="text-xs font-semibold text-emerald-600">Trainer price: {formatPrice(product.trainerPrice as number)}</p>
+        )}
+
+        <div className="mt-auto pt-4 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => router.push(`/product/${product._id}`)}
+            className="px-3 py-2 rounded-lg text-sm font-medium text-gray-800 border border-gray-300 hover:bg-gray-50"
+          >
+            View
+          </button>
+          <button
+            type="button"
+            disabled={outOfStock}
+            onClick={() => {
+              addToCart(
+                {
+                  _id: product._id,
+                  name: product.name,
+                  price: cartPrice,
+                  images: product.images,
+                  inStock: product.inStock,
+                  weight: product.weight,
+                  flavour: product.flavour,
+                },
+                1,
+              );
+              toast.success(`${product.name} added to cart`);
+            }}
+            className="px-3 py-2 rounded-lg text-sm font-semibold text-white bg-orange-500 hover:bg-orange-600 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
+          >
+            Add to cart
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function SearchResults({ query }: { query: string }) {
+  const user = useAuthStore((s) => s.user);
+  const { data: products = [], isLoading, error } = useQuery({
+    queryKey: ["searchProducts", query],
+    queryFn: async () => {
+      const response = await productApi.searchProducts(query, 48);
+      if (response.success && response.data) return response.data;
+      throw new Error(response.error || "Failed to search products");
+    },
+    enabled: query.length > 0,
+    staleTime: 60_000,
+  });
+
+  if (!query) {
+    return <p className="text-gray-500 py-12 text-center">Type a product, brand or flavour to search.</p>;
+  }
+
+  return (
+    <>
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold text-gray-900">Results for &ldquo;{query}&rdquo;</h1>
+        {!isLoading && !error && (
+          <p className="text-gray-500 mt-1">
+            {products.length} {products.length === 1 ? "product" : "products"} found
+          </p>
+        )}
       </div>
 
       {isLoading ? (
-        <div className="text-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-400 mx-auto mb-4"></div>
-          <p className="text-gray-500">Searching...</p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          {Array.from({ length: 10 }).map((_, i) => (
+            <div key={i} className="bg-white border border-gray-200 rounded-xl overflow-hidden animate-pulse">
+              <div className="aspect-square bg-gray-200" />
+              <div className="p-4 space-y-2">
+                <div className="h-3 bg-gray-200 rounded w-1/2" />
+                <div className="h-4 bg-gray-200 rounded" />
+                <div className="h-5 bg-gray-200 rounded w-1/3" />
+              </div>
+            </div>
+          ))}
         </div>
       ) : error ? (
-        <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
-          <p className="text-red-600">{errorMessage}</p>
+        <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center text-red-600">
+          {error instanceof Error ? error.message : "Something went wrong while searching."}
         </div>
       ) : products.length === 0 ? (
-        <div className="text-center py-12">
-          <p className="text-gray-500">
-            No products found for "{query}". Try a different search.
-          </p>
+        <div className="bg-white border border-gray-200 rounded-xl p-10 text-center">
+          <p className="text-gray-900 font-medium">No products match &ldquo;{query}&rdquo;</p>
+          <p className="text-gray-500 text-sm mt-1">Try a brand (e.g. &ldquo;Optimum&rdquo;), a type (&ldquo;whey&rdquo;, &ldquo;isolate&rdquo;) or a flavour.</p>
         </div>
       ) : (
-        <div className="grid gap-6">
-          <div className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((product) => (
-              <motion.div
-                key={product._id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: hashCode(product._id) * 0.01 }}
-                className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow"
-              >
-                {product.images && product.images.length > 0 ? (
-                  <div className="relative h-48">
-                    <img
-                      src={product.images[0]}
-                      alt={product.name}
-                      className="w-full h-full object-cover"
-                    />
-                    {product.isTrending && (
-                      <span className="absolute top-2 right-2 bg-red-500/20 text-red-500 px-2 py-1 text-xs rounded">
-                        Trending
-                      </span>
-                    )}
-                    {product.isPopular && (
-                      <span className="absolute top-2 left-2 bg-green-500/20 text-green-500 px-2 py-1 text-xs rounded">
-                        Popular
-                      </span>
-                    )}
-                  </div>
-                ) : (
-                  <div className="h-48 bg-gray-100 flex items-center justify-center">
-                    <svg
-                      className="h-12 w-12 text-gray-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 12h6m2 0a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
-                  </div>
-                )}
-
-                <div className="p-4">
-                  <h3 className="text-lg font-semibold text-[#111] mb-2 line-clamp-2">
-                    {product.name}
-                  </h3>
-                  {product.description && (
-                    <p className="text-gray-500 text-sm mb-3 line-clamp-3">
-                      {product.description}
-                    </p>
-                  )}
-
-                  <div className="space-y-2">
-                    {product.price > 0 && (
-                      <div className="flex items-center space-x-2">
-                        <span className="text-gray-500 text-sm">Price:</span>
-                        <span className="font-medium text-[#111]">
-                          ₹{product.price.toFixed(2)}
-                        </span>
-                      </div>
-                    )}
-                    {product.offerPrice !== undefined && product.offerPrice > 0 && product.offerPrice < product.price && (
-                      <div className="flex items-center space-x-2">
-                        <span className="text-gray-500 text-sm line-through">Offer Price:</span>
-                        <span className="font-medium text-red-500">
-                          ₹{product.offerPrice.toFixed(2)}
-                        </span>
-                      </div>
-                    )}
-                    {product.trainerPrice !== undefined && product.trainerPrice > 0 && (
-                      <div className="flex items-center space-x-2">
-                        <span className="text-gray-500 text-sm">Trainer Price:</span>
-                        <span className="font-medium text-yellow-500">
-                          ₹{product.trainerPrice.toFixed(2)}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <button
-                      onClick={() => router.push(`/product/${product._id}`)}
-                      className="flex-1 flex items-center justify-center px-3 py-2 bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 border border-blue-200 rounded-lg text-sm font-medium transition-colors"
-                    >
-                      View Details
-                    </button>
-                    <button
-                      onClick={() => {
-                        toast.success("Added to cart!");
-                      }}
-                      className="flex-1 flex items-center justify-center px-3 py-2 bg-green-500/10 hover:bg-green-500/20 text-green-600 border border-green-200 rounded-lg text-sm font-medium transition-colors"
-                    >
-                      Add to Cart
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          {products.map((p) => (
+            <ResultCard key={p._id} product={p} isVerified={!!user?.isVerified} />
+          ))}
         </div>
       )}
-    </section>
+    </>
   );
 }
 
 function SearchPageContent() {
-  const searchParams = useSearchParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { isAuthenticated, isHydrated } = useAuthStore();
+  const query = (searchParams?.get("query") || "").trim();
+
+  // Redirect only once the persisted auth state has loaded.
+  useEffect(() => {
+    if (isHydrated && !isAuthenticated) {
+      router.replace(`/login`);
+    }
+  }, [isHydrated, isAuthenticated, router]);
 
   if (!isHydrated || !isAuthenticated) {
-    router.push("/login");
-    return null;
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500" />
+      </div>
+    );
   }
-
-  const query = searchParams?.get("query") || "";
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col">
-      <nav className="bg-gray-900/95 backdrop-blur-lg border-b border-gray-700 sticky top-0 z-50">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-16">
-            <button
-              onClick={() => router.push("/user-dashboard")}
-              className="flex items-center gap-2 p-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200"
-            >
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-              <span>Back</span>
-            </button>
-
-            <div className="flex-1 max-w-2xl mx-8 relative">
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg
-                    className="h-5 w-5 text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                    />
-                  </svg>
-                </div>
-                <input
-                  type="text"
-                  placeholder="Search products..."
-                  defaultValue={query}
-                  onKeyPress={(e: React.KeyboardEvent<HTMLInputElement>) => {
-                    if (e.key === "Enter") {
-                      router.push(`/search?query=${encodeURIComponent((e.currentTarget as HTMLInputElement).value)}`);
-                    }
-                  }}
-                  className="block w-full pl-10 pr-3 py-2.5 bg-white/10 border border-white/20 rounded-full text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                />
-                <button
-                  onClick={() => {
-                    const input = document.querySelector('input[placeholder="Search products..."]') as HTMLInputElement | null;
-                    if (input) {
-                      router.push(`/search?query=${encodeURIComponent(input.value)}`);
-                    }
-                  }}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none"
-                >
-                  <svg
-                    className="h-5 w-5 text-gray-400 hover:text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
+      <Navbar />
+      <main className="flex-1 container mx-auto px-4 xl:px-12 2xl:px-16 py-8">
+        <div className="md:hidden mb-6 bg-gray-900 rounded-2xl p-3">
+          <ProductSearchBox key={query} initialQuery={query} />
         </div>
-      </nav>
-
-      <main className="flex-1">
         <SearchResults query={query} />
       </main>
+      <Footer />
     </div>
   );
 }
 
 export default function SearchPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-gray-100 flex items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-400"></div></div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500" />
+        </div>
+      }
+    >
       <SearchPageContent />
     </Suspense>
   );

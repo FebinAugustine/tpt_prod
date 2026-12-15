@@ -189,7 +189,7 @@ function OrdersContent() {
   return (
     <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black">
       <AdminNavbar />
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 xl:px-12 2xl:px-16 py-8">
         <h1 className="text-3xl font-bold text-white mb-8">All Orders</h1>
 
         {/* Search and Status Filter */}

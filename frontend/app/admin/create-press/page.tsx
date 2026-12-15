@@ -118,7 +118,7 @@ export default function CreatePressPage() {
   return (
     <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black">
       <AdminNavbar />
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 xl:px-12 2xl:px-16 py-8">
         <div className="max-w-2xl mx-auto">
           <div className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-6">
             <h1 className="text-2xl font-bold text-white mb-2">Create Press</h1>

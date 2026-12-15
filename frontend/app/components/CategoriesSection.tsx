@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { authApi } from "../services/authApi";
 import { useRouter } from "next/navigation";
+import { useHorizontalScroll } from "../hooks/useHorizontalScroll";
 
 // Category interface matching the backend schema
 export interface Category {
@@ -73,12 +74,11 @@ const getCategoryIcon = (name: string): string => {
 
 export default function CategoriesSection({ className = "" }: CategoriesSectionProps) {
   const router = useRouter();
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [categories, setCategories] = useState<Category[]>([]);
+  const { ref: scrollContainerRef, canScrollLeft, canScrollRight, scrollByPage } =
+    useHorizontalScroll<HTMLDivElement>(categories.length);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
 
   // Fetch categories from API
   const fetchCategories = useCallback(async () => {
@@ -107,26 +107,6 @@ export default function CategoriesSection({ className = "" }: CategoriesSectionP
     fetchCategories();
   }, [fetchCategories]);
 
-  // Check scroll position
-  const checkScrollPosition = () => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-    setCanScrollLeft(container.scrollLeft > 0);
-    setCanScrollRight(
-      container.scrollLeft < container.scrollWidth - container.clientWidth - 10
-    );
-  };
-
-  // Scroll handlers
-  const scroll = (direction: "left" | "right") => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-    const scrollAmount = container.clientWidth * 0.7;
-    container.scrollBy({
-      left: direction === "left" ? -scrollAmount : scrollAmount,
-      behavior: "smooth",
-    });
-  };
 
   // Handle category click
   const handleCategoryClick = (category: Category) => {
@@ -197,7 +177,7 @@ export default function CategoriesSection({ className = "" }: CategoriesSectionP
         {categories.length > 4 && (
           <div className="flex gap-1.5">
             <button
-              onClick={() => scroll("left")}
+              onClick={() => scrollByPage("left")}
               disabled={!canScrollLeft}
               className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-150 ${
                 canScrollLeft
@@ -221,7 +201,7 @@ export default function CategoriesSection({ className = "" }: CategoriesSectionP
               </svg>
             </button>
             <button
-              onClick={() => scroll("right")}
+              onClick={() => scrollByPage("right")}
               disabled={!canScrollRight}
               className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-150 ${
                 canScrollRight
@@ -252,7 +232,6 @@ export default function CategoriesSection({ className = "" }: CategoriesSectionP
       <div
         ref={scrollContainerRef}
         className="flex gap-1.5 md:gap-2 overflow-x-auto scrollbar-hide pb-2 px-0.5"
-        onScroll={checkScrollPosition}
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {categories.map((category, index) => (

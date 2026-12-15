@@ -8,6 +8,10 @@ import { ConfigurationException } from '../common/exceptions/ConfigurationExcept
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Product, ProductDocument } from './schemas/product.schema';
+import {
+  Category,
+  CategoryDocument,
+} from '../categories/schemas/category.schema';
 import { AddProductDto } from './dto/add-product.dto';
 import { ConfigService } from '@nestjs/config';
 import * as cloudinary from 'cloudinary';
@@ -17,6 +21,7 @@ import { UploadApiResponse, UploadApiErrorResponse } from 'cloudinary';
 export class ProductsService {
   constructor(
     @InjectModel(Product.name) private productModel: Model<ProductDocument>,
+    @InjectModel(Category.name) private categoryModel: Model<CategoryDocument>,
     private configService: ConfigService,
   ) {
     const cloudName = this.configService.get<string>('CLOUDINARY_CLOUD_NAME');
@@ -389,31 +394,83 @@ export class ProductsService {
     return this.productModel.countDocuments({ inStock: false });
   }
 
+  /**
+   * Customer product search (web navbar, /search page, mobile app).
+   *
+   * - Splits the query into words; "pre workout" and "pre-workout" are equal.
+   * - Every word must match the start of a word in the name, brand, flavour,
+   *   manufacturer, description or the product's category name
+   *   ("ar" matches "AR TRI Whey" but not "Caramel").
+   * - Only active products; out-of-stock ones are included but ranked last.
+   * - Ranking: name starts with the query, then name contains every word,
+   *   then other matches; ties by name.
+   */
   async searchProducts(query: string, limit: number = 10): Promise<Product[]> {
-    if (!query || query.trim().length === 0) {
+    const tokens = (query ?? '')
+      .toLowerCase()
+      .split(/[\s\-_/,.]+/)
+      .map((t) => t.trim())
+      .filter(Boolean)
+      .slice(0, 6);
+    if (tokens.length === 0) {
       return [];
     }
 
-    const searchTerm = query.trim();
-    const escapedTerm = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const escape = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // Word-start match: beginning of the field or after any non-alphanumeric char.
+    const wordStart = (t: string) => new RegExp(`(^|[^a-z0-9])${escape(t)}`, 'i');
 
-    // Match against name, company, flavour, and manufacturer
-    const products = await this.productModel
-      .find({
-        $or: [
-          { name: { $regex: escapedTerm, $options: 'i' } },
-          { company: { $regex: escapedTerm, $options: 'i' } },
-          { flavour: { $regex: escapedTerm, $options: 'i' } },
-          { manufacturer: { $regex: escapedTerm, $options: 'i' } },
-        ],
-        inStock: true,
-      })
-      .populate('category')
-      .select('name images price offerPrice flavour company weight category')
-      .sort({ name: 1 })
-      .limit(limit)
+    const perToken = await Promise.all(
+      tokens.map(async (token) => {
+        const re = wordStart(token);
+        const categoryIds = await this.categoryModel
+          .find({ name: re })
+          .select('_id')
+          .lean()
+          .exec();
+        return {
+          $or: [
+            { name: re },
+            { company: re },
+            { flavour: re },
+            { manufacturer: re },
+            { description: re },
+            ...(categoryIds.length
+              ? // Schema path is ObjectId; Mongoose casts these id strings.
+                [{ category: { $in: categoryIds.map((c) => String(c._id)) } }]
+              : []),
+          ],
+        };
+      }),
+    );
+
+    const candidates = await this.productModel
+      .find({ isActive: true, $and: perToken })
+      .populate('category', 'name')
+      .select(
+        'name images price offerPrice trainerPrice flavour company weight category inStock isActive',
+      )
+      .limit(200)
+      .lean()
       .exec();
 
-    return products;
+    const phrase = tokens.join(' ');
+    const normalise = (s: string) =>
+      s.toLowerCase().replace(/[\s\-_/,.]+/g, ' ').trim();
+    const rank = (p: { name?: string; inStock?: boolean }) => {
+      const name = normalise(p.name ?? '');
+      const nameScore = name.startsWith(phrase)
+        ? 0
+        : tokens.every((t) => wordStart(t).test(name))
+          ? 1
+          : 2;
+      return nameScore * 2 + (p.inStock === false ? 1 : 0);
+    };
+
+    return candidates
+      .map((p) => ({ p, r: rank(p) }))
+      .sort((a, b) => a.r - b.r || (a.p.name ?? '').localeCompare(b.p.name ?? ''))
+      .slice(0, limit)
+      .map(({ p }) => p) as unknown as Product[];
   }
 }

@@ -7,6 +7,7 @@ import { useWishlistStore } from "../store/wishlistStore";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import ProductSearchBox from "./ProductSearchBox";
 
 export default function Navbar() {
   const router = useRouter();
@@ -17,9 +18,7 @@ export default function Navbar() {
 
   // State
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
 
   // Calculate cart total items count
   const cartTotalItems = cartItems.reduce((total, item) => total + item.quantity, 0);
@@ -44,15 +43,9 @@ export default function Navbar() {
     setIsMobileMenuOpen(false);
   };
 
-  const performSearch = (query: string) => {
-    if (query.trim()) {
-      router.push(`/search?query=${encodeURIComponent(query.trim())}`);
-    }
-  };
-
   return (
     <nav className="bg-gray-900/95 backdrop-blur-lg border-b border-gray-700 sticky top-0 z-50">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 xl:px-12 2xl:px-16">
         <div className="flex items-center justify-between h-16">
           {/* Company Name */}
           <div 
@@ -69,42 +62,10 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Desktop Search Input - Only show when authenticated */}
+          {/* Desktop Search - Only show when authenticated */}
           {isAuthenticated && (
-            <div className="hidden md:flex flex-1 max-w-md mx-8 px-3 py-2">
-              <div className="relative">
-                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                  <svg 
-                    className="h-5 w-5 text-gray-400"
-                    fill="none" 
-                    stroke="currentColor" 
-                    viewBox="0 0 24 24"
-                  >
-                    <path 
-                      strokeLinecap="round" 
-                      strokeLinejoin="round" 
-                      strokeWidth={2} 
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" 
-                    />
-                  </svg>
-                </div>
-                <input
-                  type="text"
-                  placeholder="Search products, recipes, or workouts..."
-                  value={searchQuery}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                    setSearchQuery(e.target.value);
-                  }}
-                  onKeyPress={(e: React.KeyboardEvent<HTMLInputElement>) => {
-                    if (e.key === 'Enter') {
-                      performSearch(searchQuery);
-                    }
-                  }}
-                  onFocus={() => setIsSearchFocused(true)}
-                  onBlur={() => setIsSearchFocused(false)}
-                  className="block w-full pl-3 pr-10 py-2.5 bg-white/10 border border-white/20 rounded-full text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                />
-              </div>
+            <div className="hidden md:flex flex-1 max-w-md mx-8">
+              <ProductSearchBox />
             </div>
           )}
 
@@ -368,40 +329,10 @@ export default function Navbar() {
               className="md:hidden overflow-hidden"
             >
                <div className="px-2 pt-2 pb-3 space-y-1 bg-white/5 rounded-lg">
-                 {/* Mobile Search Input - Only show when authenticated */}
+                 {/* Mobile Search - Only show when authenticated */}
                  {isAuthenticated && (
                    <div className="px-3 py-2">
-                     <div className="relative">
-                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                         <svg 
-                           className="h-5 w-5 text-gray-400"
-                           fill="none" 
-                           stroke="currentColor" 
-                           viewBox="0 0 24 24"
-                         >
-                           <path 
-                             strokeLinecap="round" 
-                             strokeLinejoin="round" 
-                             strokeWidth={2} 
-                             d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" 
-                           />
-                         </svg>
-                       </div>
-                        <input
-                          type="text"
-                          placeholder="Search products, recipes, or workouts..."
-                          value={searchQuery}
-                          onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                            setSearchQuery(e.target.value);
-                          }}
-                            onKeyPress={(e: React.KeyboardEvent<HTMLInputElement>) => {
-                              if (e.key === 'Enter') {
-                                performSearch(searchQuery);
-                              }
-                            }}
-                          className="block w-full pl-10 pr-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        />
-                     </div>
+                     <ProductSearchBox onNavigate={() => setIsMobileMenuOpen(false)} />
                    </div>
                  )}
 

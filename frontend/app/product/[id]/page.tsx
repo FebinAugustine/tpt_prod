@@ -179,7 +179,7 @@ export default function ProductDetailPage() {
       <Navbar />
       
       <div className="flex-1 w-full">
-        <div className="w-full px-4 md:px-6 lg:px-8 py-6">
+        <div className="container mx-auto px-4 xl:px-12 2xl:px-16 md:px-6 lg:px-8 xl:px-12 2xl:px-16 py-6">
           {/* Breadcrumb */}
           <div className="mb-4 text-sm text-gray-500">
             <button 
@@ -363,17 +363,28 @@ export default function ProductDetailPage() {
                   {/* Quantity Selector */}
                   <div className="flex items-center gap-4">
                     <span className="text-gray-700 font-medium">Quantity:</span>
-                    <div className="flex items-center border border-gray-300 rounded-lg">
+                    <div className="flex items-center border border-gray-300 rounded-lg bg-white text-gray-900">
                       <button
+                        type="button"
                         onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                        className="px-3 py-2 hover:bg-gray-100 rounded-l-lg"
+                        disabled={quantity <= 1}
+                        aria-label="Decrease quantity"
+                        className="w-10 h-10 flex items-center justify-center text-lg font-semibold text-gray-800 hover:bg-gray-100 rounded-l-lg disabled:text-gray-300 disabled:hover:bg-transparent disabled:cursor-not-allowed"
                       >
-                        -
+                        &minus;
                       </button>
-                      <span className="px-4 py-2 border-x border-gray-300">{quantity}</span>
+                      <span
+                        className="min-w-12 h-10 px-3 flex items-center justify-center border-x border-gray-300 font-semibold text-gray-900"
+                        aria-live="polite"
+                        aria-label={`Quantity ${quantity}`}
+                      >
+                        {quantity}
+                      </span>
                       <button
+                        type="button"
                         onClick={() => setQuantity(quantity + 1)}
-                        className="px-3 py-2 hover:bg-gray-100 rounded-r-lg"
+                        aria-label="Increase quantity"
+                        className="w-10 h-10 flex items-center justify-center text-lg font-semibold text-gray-800 hover:bg-gray-100 rounded-r-lg"
                       >
                         +
                       </button>
