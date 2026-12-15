@@ -1,4 +1,5 @@
 import {
+  Inject,
   Injectable,
   ConflictException,
   NotFoundException,
@@ -6,6 +7,7 @@ import {
   InternalServerErrorException,
 } from '@nestjs/common';
 import { InjectModel, InjectConnection } from '@nestjs/mongoose';
+import { CACHE_MANAGER, Cache } from '@nestjs/cache-manager';
 import { Model, Connection } from 'mongoose';
 import { User, UserDocument } from './schemas/user.schema';
 import { RegisterDto } from './dto/register.dto';
@@ -28,7 +30,50 @@ export class AuthService {
     @InjectConnection() private connection: Connection,
     private emailService: EmailService,
     private tokenService: TokenService,
+    @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
   ) {}
+
+  /**
+   * Fields that must never leave the server in an API response:
+   * credentials, password-reset secrets and the refresh-token id list.
+   */
+  static toPublicUser<T extends Record<string, any>>(user: T): Omit<T, 'password' | 'refreshTokens' | 'resetPasswordToken' | 'resetPasswordExpires' | '__v'> {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { password, refreshTokens, resetPasswordToken, resetPasswordExpires, __v, ...rest } = user;
+    return rest;
+  }
+
+  /** A just-rotated refresh token stays usable this long, so parallel refreshes
+   * from one client (the web app refreshes per failed request) don't fail. */
+  private static readonly ROTATION_GRACE_MS = 30_000;
+
+  private rotationKey(tokenId: string): string {
+    return `auth:rt-rotated:${tokenId}`;
+  }
+
+  async markRefreshTokenRotated(tokenId: string): Promise<void> {
+    try {
+      await this.cacheManager.set(this.rotationKey(tokenId), 1, AuthService.ROTATION_GRACE_MS);
+    } catch {
+      // Non-fatal: without the grace entry a parallel refresh just fails once.
+    }
+  }
+
+  async wasRefreshTokenRecentlyRotated(tokenId: string): Promise<boolean> {
+    try {
+      return (await this.cacheManager.get(this.rotationKey(tokenId))) != null;
+    } catch {
+      return false;
+    }
+  }
+
+  async forgetRefreshTokenRotation(tokenId: string): Promise<void> {
+    try {
+      await this.cacheManager.del(this.rotationKey(tokenId));
+    } catch {
+      // Non-fatal.
+    }
+  }
 
   async register(registerDto: RegisterDto): Promise<{ message: string }> {
     const { fullName, email, password, phone } = registerDto;
@@ -73,7 +118,7 @@ export class AuthService {
       throw new BadRequestException('Invalid email or password');
     }
 
-    const { password: _, ...userWithoutPassword } = user.toObject();
+    const userWithoutPassword = AuthService.toPublicUser(user.toObject());
 
     const payload = { sub: user._id, email: user.email, role: user.role };
     const accessToken = await this.tokenService.generateAccessToken(payload);
@@ -285,6 +330,7 @@ export class AuthService {
           password: 0,
           resetPasswordToken: 0,
           resetPasswordExpires: 0,
+          refreshTokens: 0,
         })
         .sort({ createdAt: -1 })
         .skip(skip)
@@ -328,7 +374,7 @@ export class AuthService {
     });
 
     // Return user without password
-    const { password: _, ...userWithoutPassword } = newUser.toObject();
+    const userWithoutPassword = AuthService.toPublicUser(newUser.toObject());
 
     return {
       message: 'User added successfully',
@@ -394,7 +440,7 @@ export class AuthService {
     }
     
     // Return user without sensitive fields
-    const { password, resetPasswordToken, resetPasswordExpires, __v, ...userWithoutPassword } = freshUser;
+    const userWithoutPassword = AuthService.toPublicUser(freshUser);
     
     return userWithoutPassword;
   }

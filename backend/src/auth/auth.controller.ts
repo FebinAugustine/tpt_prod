@@ -115,6 +115,7 @@ export class AuthController {
         const tokenId = decoded.jti;
         if (tokenId) {
           await this.authService.invalidateRefreshToken(userId, tokenId);
+          await this.authService.forgetRefreshTokenRotation(tokenId);
         }
       } catch {
         // Token invalid, continue logout
@@ -196,8 +197,25 @@ export class AuthController {
         return { success: false, error: 'Invalid refresh token' };
       }
 
-      if (oldTokenId) {
+      // Reject refresh tokens that were revoked (logout, password reset,
+      // account changes) or already used. A token rotated in the last few
+      // seconds is still accepted so parallel refreshes from one client work.
+      const isActive = oldTokenId
+        ? await this.authService.isRefreshTokenValid(userId, oldTokenId)
+        : false;
+      const inGrace =
+        !isActive && oldTokenId
+          ? await this.authService.wasRefreshTokenRecentlyRotated(oldTokenId)
+          : false;
+      if (!isActive && !inGrace) {
+        res.clearCookie('accessToken', { path: '/' });
+        res.clearCookie('refreshToken', { path: '/' });
+        return { success: false, error: 'Invalid refresh token' };
+      }
+
+      if (isActive && oldTokenId) {
         await this.authService.invalidateRefreshToken(userId, oldTokenId);
+        await this.authService.markRefreshTokenRotated(oldTokenId);
       }
 
       const payload = { sub: decoded.sub, email: decoded.email, role: decoded.role };
@@ -259,8 +277,7 @@ export class AuthController {
     if (!user) {
       throw new NotFoundException('User not found');
     }
-    const { password, ...userWithoutPassword } = user.toObject();
-    return userWithoutPassword;
+    return AuthService.toPublicUser(user.toObject());
   }
 
   @Put('profile')
