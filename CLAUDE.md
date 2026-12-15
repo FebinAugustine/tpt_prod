@@ -43,7 +43,7 @@ Act as a seasoned tech lead. Be pragmatic, focus heavily on trade-offs (scalabil
 
 Last updated: 2026-12-15 — **repo ↔ production alignment session** (see "Production & repo alignment (2026-12-15)" section below — read it first). Prior session (2026-07-24) was the Admin Dashboard UI polish, detail kept below.
 
-**Immediate next step when resuming**: check the "Production & repo alignment" section's *Pending approvals* list — the realigned `main` may not be pushed/deployed yet. Then continue Phase 3 (Android: audit → plan doc → Play release). Emulator black screen on launch → cold-boot the AVD first (proven fix, see 2026-07-23 entry).
+**Immediate next step when resuming**: alignment + deploy are DONE (see "Production & repo alignment"). Continue Phase 3 (Android: audit → plan doc → Play release). Emulator black screen on launch → cold-boot the AVD first (proven fix, see 2026-07-23 entry).
 
 **2026-07-24 session — Admin Dashboard UI polish (iterative, all confirmed by Febin as "much better" partway through).** Fixed one real bug and did a full visual pass on `AdminDashboardScreen.kt` (`:feature:admin`), all in response to live feedback after each change:
 - **Bug: only ~2 of 10 "Manage" links were visible/reachable.** Root cause — the screen's body was a plain, non-scrolling `Column` holding the stats grid (itself a `LazyVerticalGrid`) plus 10 `AdminLink` cards; combined content exceeded one screen's height and nothing scrolled, so everything past the first couple of links was clipped off and permanently unreachable (Febin: "i can see only two buttons"). Fixed by restructuring the whole body into a single `LazyColumn` — stat cards render as 2-per-row items (not a nested lazy grid, which Compose doesn't support unbounded inside a lazy column), Manage links as list items, everything scrolls together.
@@ -81,7 +81,8 @@ Prior update, 2026-07-23 (first round): Fixed 4 real bugs reported after running
 
 **Deferred (not done, by choice):** move mongodb/redis off the `web` network (recreates DB containers → do in a maintenance window); CSP header; off-site backup copy (rclone to S3/R2/B2); CI.
 
-**Pending approvals (Febin):** push realigned `main` to tpt_prod → deploy on vps1 (`git pull --ff-only` + `GIT_SHA=… docker compose up -d --build backend frontend`, rolling, DB/Traefik untouched) → install backup timer.
+**Deployed 2026-12-15 (14:33 UTC), approved by Febin:** pushed `e531128` to tpt_prod; vps1 `git pull --ff-only` → `GIT_SHA=e531128 docker compose build backend frontend` → `docker compose up -d --no-deps --no-build backend frontend` (DB/Redis/Traefik untouched, ~1 min restart window). Verified externally: all public pages + API 200, set-default route now 401-unauth (was 404), refresh returns no tokens to web callers, security headers present, robots.txt + sitemap.xml (34 URLs) live. Rollback images kept: `tpt_prod-{backend,frontend}:rollback-25c9808` (`docker tag … :latest` + `up -d --no-deps --no-build backend frontend`). Backup timer active; first backup `tptappdb-20261215T142534Z.archive.gz`.
+**vps1 gotcha:** root's stored Docker Hub token is EXPIRED → builds fail with `401 … personal access token is expired`. Build with `DOCKER_CONFIG=$(mktemp -d) docker compose build …` (anonymous pulls) or have Febin re-login / `docker logout` on vps1.
 
 ## What this project is
 
