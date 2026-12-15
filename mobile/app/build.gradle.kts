@@ -19,8 +19,9 @@ android {
     namespace = "com.thepowertrainer.mobile"
 
     defaultConfig {
-        applicationId = "com.thepowertrainer.mobile"
-        // applicationId is PERMANENT once the first build is uploaded to Play.
+        // PERMANENT once uploaded to Play (decided by Febin 2026-12-15). The Kotlin
+        // namespace (com.thepowertrainer.mobile) is internal and independent of this.
+        applicationId = "com.thepowertrainer.app"
         versionCode = 1
         versionName = "1.0.0"
 

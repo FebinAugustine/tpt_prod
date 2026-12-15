@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
@@ -87,7 +88,13 @@ export default function PrivacyPage() {
               <ul className="list-disc pl-6 space-y-2 mt-2">
                 <li>Access and review your personal data</li>
                 <li>Request correction of inaccurate data</li>
-                <li>Request deletion of your account and data</li>
+                <li>
+                  Request deletion of your account and data &mdash; see{" "}
+                  <Link href="/delete-account" className="text-emerald-700 font-medium underline">
+                    how to delete your account
+                  </Link>{" "}
+                  (website, Android app, or email)
+                </li>
                 <li>Opt-out of marketing communications</li>
                 <li>Request data portability</li>
               </ul>

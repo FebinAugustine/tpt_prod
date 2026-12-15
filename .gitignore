@@ -88,3 +88,5 @@ Thumbs.db
 *.swp
 *.swo
 *.tmp
+# Local-only secrets (review/test accounts, keystore notes) - never commit
+.secrets/

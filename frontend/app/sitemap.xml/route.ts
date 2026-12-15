@@ -19,6 +19,7 @@ const STATIC_ROUTES = [
   "/help/cancellation",
   "/help/payments",
   "/privacy",
+  "/delete-account",
   "/terms",
   "/sitemap",
 ];

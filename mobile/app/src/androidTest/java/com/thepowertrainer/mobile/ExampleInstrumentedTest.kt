@@ -19,6 +19,7 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.thepowertrainer.mobile", appContext.packageName)
+        // Debug/benchmark builds append a suffix (.debug / .benchmark).
+        assertTrue(appContext.packageName.startsWith("com.thepowertrainer.app"))
     }
 }
