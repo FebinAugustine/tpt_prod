@@ -35,9 +35,14 @@ Last updated: 2026-12-15. Detailed engineering log lives in `/CLAUDE.md`.
 - [x] Logged-in smoke test on R8 build with the review account: home feed, product detail, profile render; no crashes (2026-12-15)
 
 ### Slice 2 — security & session hygiene
-- [ ] Encrypt tokens at rest (Android Keystore AES-GCM wrapper around DataStore; avoid deprecated security-crypto)
-- [ ] Logout / delete-account call backend `/auth/logout` (revoke refresh token server-side) before clearing local tokens
-- [ ] Handle `{success:false}` refresh responses → forced logout to Login
+- [x] Tokens encrypted at rest: `TokenCipher` (Android Keystore AES-256-GCM, `v1:` prefix) inside `TokenStorage`; legacy plaintext migrated on first read. Verified: session survives cold restart. Upgrade-from-plaintext path not reproduced on device (only affects pre-release dev installs; worst case one re-login)
+- [x] `SessionManager.logout()` revokes the refresh token via `/auth/logout`, then clears local state (Profile + Admin). Verified on prod: user's refresh-token count 3 → 2 on logout. Delete-account clears locally (server already deleted everything)
+- [x] `TokenAuthenticator`: refreshes serialized (parallel 401s no longer race the rotating token and log the user out); only a real rejection (401/403 or `{success:false}`) ends the session → `SessionEvents.expired` → nav host sends user to Login with a toast; network errors/5xx/429 keep the session
+
+### Backend security fixes found during slice 2 (2026-12-15)
+- [x] `/auth/refresh` never checked the token id against the user's list → revoked (logged-out) refresh tokens still worked (confirmed on prod). Now rejected; 30 s Redis grace window after rotation so parallel web refreshes don't fail. Unit tests: `auth.controller.refresh.spec.ts`
+- [x] `/auth/profile`, login and add-user responses leaked `refreshTokens` ids and reset-password fields → `AuthService.toPublicUser()`
+- [ ] Deploy backend (needs Febin's yes)
 
 ### Slice 3 — toolchain refresh (align with NexaVelos reference app)
 - [ ] AGP 9.3.3, Gradle 9.6.0, Kotlin 2.5.x, compose BOM 2026.12.00, core-ktx 1.19, lifecycle 2.11, activity 1.13, navigation 2.10, datastore 1.3, coroutines/serialization current, coil 3.7, okhttp 5.5; Java 17
@@ -45,8 +50,8 @@ Last updated: 2026-12-15. Detailed engineering log lives in `/CLAUDE.md`.
 - [ ] `androidx.core:core-splashscreen` for the system splash (Android 12+ double-splash)
 
 ### Slice 3b — UI polish found in smoke test
-- [ ] Product detail price shows `₹4000.0` (cards show `₹4000`) → one shared INR formatter (`₹4,000`, en-IN grouping)
-- [ ] Discount badge rounding differs (detail 55% vs card 56% for ₹4000/₹9000 = 55.6%) → one shared rounding rule
+- [x] `core:common` `Money.format()` everywhere (21 call sites): `₹4,000`, `₹1,50,000`, `₹1,234.50`; 9 unit tests
+- [x] `Money.discountPercent()` = website's `Math.round` rule; card and detail both show 56%
 
 ### Slice 4 — quality gates
 - [ ] Unit tests: use cases, repositories (MockWebServer), TokenAuthenticator
