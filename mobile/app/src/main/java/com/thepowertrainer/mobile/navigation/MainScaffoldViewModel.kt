@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.thepowertrainer.mobile.core.common.cart.CartGateway
 import com.thepowertrainer.mobile.core.common.wishlist.WishlistGateway
 import com.thepowertrainer.mobile.core.network.SessionEvents
+import com.thepowertrainer.mobile.core.network.TokenStorage
+import kotlinx.coroutines.flow.map
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -25,7 +27,13 @@ class MainScaffoldViewModel @Inject constructor(
     cartGateway: CartGateway,
     wishlistGateway: WishlistGateway,
     sessionEvents: SessionEvents,
+    tokenStorage: TokenStorage,
 ) : ViewModel() {
+
+    /** Drives the admin view-switch FAB. UX only: the server enforces roles. */
+    val isAdmin: StateFlow<Boolean> = tokenStorage.roleFlow
+        .map { it == "admin" }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     /** Fires when the server rejected the refresh token; tokens are already cleared. */
     val sessionExpired: SharedFlow<Unit> = sessionEvents.expired

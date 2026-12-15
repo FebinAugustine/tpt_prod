@@ -7,6 +7,7 @@ package com.thepowertrainer.mobile.feature.auth.navigation
  */
 object AuthRoutes {
     const val SPLASH = "auth/splash"
+    const val ONBOARDING = "auth/onboarding"
     const val LOGIN = "auth/login"
     const val REGISTER = "auth/register"
 }

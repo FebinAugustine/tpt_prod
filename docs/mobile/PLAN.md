@@ -53,6 +53,10 @@ Last updated: 2026-12-15. Detailed engineering log lives in `/CLAUDE.md`.
 - [x] `core:common` `Money.format()` everywhere (21 call sites): `₹4,000`, `₹1,50,000`, `₹1,234.50`; 9 unit tests
 - [x] `Money.discountPercent()` = website's `Math.round` rule; card and detail both show 56%
 
+### Slice 3c — onboarding + admin view switch (2026-12-15)
+- [x] First-run onboarding (`:feature:auth` `OnboardingRoute`): 4 pages (authentic products, UPI pay, delivery, offers/trainer pricing), Skip, animated dots, "Create account" / "I already have an account"; shown once per install (`OnboardingPreferences`, DataStore `tpt_onboarding`). Splash → onboarding only when logged out and not yet seen. Verified on R8 build.
+- [x] Admin view switch: `ExtendedFloatingActionButton` in the app Scaffold for `role == "admin"` ("Admin" on store screens → Admin Dashboard; "Store view" on the dashboard → Home; back stack reset so Back exits). Hidden on auth/onboarding, product detail, cart, checkout and admin sub-screens (they have their own "+" FAB). Customer account verified: no FAB. **Admin side not yet verified on device** (no admin test login) — Febin to check.
+
 ### Slice 4 — quality gates
 - [ ] Unit tests: use cases, repositories (MockWebServer), TokenAuthenticator
 - [ ] Compose UI smoke test: launch → home → product → cart

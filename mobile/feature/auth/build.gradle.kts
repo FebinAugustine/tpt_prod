@@ -12,4 +12,6 @@ dependencies {
     // pulled in transitively by material3, so this needs to be explicit, same as
     // every other feature module that references Icons.Filled.*.
     implementation(libs.androidx.compose.material.icons.extended)
+    // OnboardingPreferences (first-run flag).
+    implementation(libs.androidx.datastore.preferences)
 }

@@ -45,6 +45,7 @@ private val SplashGreenDark = Color(0xFF0B4A22)
 fun SplashRoute(
     onLoggedIn: (isAdmin: Boolean) -> Unit,
     onLoggedOut: () -> Unit,
+    onNeedsOnboarding: () -> Unit,
     viewModel: SessionViewModel = hiltViewModel(),
 ) {
     val sessionState by viewModel.sessionState.collectAsState()
@@ -54,6 +55,7 @@ fun SplashRoute(
         when (sessionState) {
             SessionState.LOGGED_IN -> onLoggedIn(isAdmin)
             SessionState.LOGGED_OUT -> onLoggedOut()
+            SessionState.NEEDS_ONBOARDING -> onNeedsOnboarding()
             SessionState.LOADING -> Unit
         }
     }

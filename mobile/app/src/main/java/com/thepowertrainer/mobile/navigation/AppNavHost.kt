@@ -5,7 +5,15 @@ import androidx.compose.runtime.LaunchedEffect
 import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AdminPanelSettings
+import androidx.compose.material.icons.filled.Storefront
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Color
+import com.thepowertrainer.mobile.core.designsystem.theme.Navy
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -37,6 +45,7 @@ import com.thepowertrainer.mobile.feature.admin.presentation.SettingsAdminRoute
 import com.thepowertrainer.mobile.feature.admin.presentation.UsersRoute
 import com.thepowertrainer.mobile.feature.auth.navigation.AuthRoutes
 import com.thepowertrainer.mobile.feature.auth.presentation.LoginRoute
+import com.thepowertrainer.mobile.feature.auth.presentation.OnboardingRoute
 import com.thepowertrainer.mobile.feature.auth.presentation.RegisterRoute
 import com.thepowertrainer.mobile.feature.auth.presentation.SplashRoute
 import com.thepowertrainer.mobile.feature.cart.navigation.CartRoutes
@@ -107,6 +116,23 @@ private fun routeToBottomTab(route: String?): PttBottomNavTab? = when (route) {
     else -> null
 }
 
+/** Routes that never show the admin view-switch FAB: pre-login screens, screens
+ * with their own bottom call-to-action, and admin sub-screens (they have
+ * their own "+" FAB). */
+private val fabHiddenRoutes = setOf(
+    CatalogRoutes.PRODUCT_DETAIL,
+    CartRoutes.CART,
+    CheckoutRoutes.CHECKOUT,
+)
+
+private fun showsAdminSwitch(route: String?): Boolean = when {
+    route == null -> false
+    route.startsWith("auth/") -> false
+    route == AdminRoutes.DASHBOARD -> true
+    route.startsWith("admin/") -> false
+    else -> route !in fabHiddenRoutes
+}
+
 private fun tabToRoute(tab: PttBottomNavTab): String = when (tab) {
     PttBottomNavTab.HOME -> HomeRoutes.HOME
     PttBottomNavTab.SHOP -> CatalogRoutes.PRODUCT_LIST
@@ -120,6 +146,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
     val scaffoldViewModel: MainScaffoldViewModel = hiltViewModel()
     val cartItemCount by scaffoldViewModel.cartItemCount.collectAsStateWithLifecycle()
     val wishlistItemCount by scaffoldViewModel.wishlistItemCount.collectAsStateWithLifecycle()
+    val isAdmin by scaffoldViewModel.isAdmin.collectAsStateWithLifecycle()
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentTab = routeToBottomTab(backStackEntry?.destination?.route)
@@ -130,7 +157,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
     LaunchedEffect(Unit) {
         scaffoldViewModel.sessionExpired.collect {
             val route = navController.currentDestination?.route
-            if (route != AuthRoutes.LOGIN && route != AuthRoutes.REGISTER && route != AuthRoutes.SPLASH) {
+            if (route?.startsWith("auth/") != true) {
                 Toast.makeText(context, "Your session has ended. Please log in again.", Toast.LENGTH_LONG).show()
                 navController.navigate(AuthRoutes.LOGIN) {
                     popUpTo(navController.graph.id) { inclusive = true }
@@ -140,7 +167,34 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
         }
     }
 
+    val currentRoute = backStackEntry?.destination?.route
+    val inAdminView = currentRoute?.startsWith("admin/") == true
+
     Scaffold(
+        floatingActionButton = {
+            if (isAdmin && showsAdminSwitch(currentRoute)) {
+                ExtendedFloatingActionButton(
+                    onClick = {
+                        // A view switch, not a drill-down: reset the back stack
+                        // so Back from either side exits instead of ping-ponging.
+                        val target = if (inAdminView) HomeRoutes.HOME else AdminRoutes.DASHBOARD
+                        navController.navigate(target) {
+                            popUpTo(navController.graph.id) { inclusive = false }
+                            launchSingleTop = true
+                        }
+                    },
+                    icon = {
+                        Icon(
+                            if (inAdminView) Icons.Filled.Storefront else Icons.Filled.AdminPanelSettings,
+                            contentDescription = null,
+                        )
+                    },
+                    text = { Text(if (inAdminView) "Store view" else "Admin") },
+                    containerColor = Navy,
+                    contentColor = Color.White,
+                )
+            }
+        },
         bottomBar = {
             if (currentTab != null) {
                 PttBottomNavBar(
@@ -180,6 +234,27 @@ private fun AppNavHostContent(navController: NavHostController) {
                 onLoggedOut = {
                     navController.navigate(AuthRoutes.LOGIN) {
                         popUpTo(AuthRoutes.SPLASH) { inclusive = true }
+                    }
+                },
+                onNeedsOnboarding = {
+                    navController.navigate(AuthRoutes.ONBOARDING) {
+                        popUpTo(AuthRoutes.SPLASH) { inclusive = true }
+                    }
+                },
+            )
+        }
+        composable(AuthRoutes.ONBOARDING) {
+            OnboardingRoute(
+                onCreateAccount = {
+                    // Login stays underneath so Back from Register lands on Login.
+                    navController.navigate(AuthRoutes.LOGIN) {
+                        popUpTo(AuthRoutes.ONBOARDING) { inclusive = true }
+                    }
+                    navController.navigate(AuthRoutes.REGISTER)
+                },
+                onLogIn = {
+                    navController.navigate(AuthRoutes.LOGIN) {
+                        popUpTo(AuthRoutes.ONBOARDING) { inclusive = true }
                     }
                 },
             )
@@ -281,7 +356,7 @@ private fun AppNavHostContent(navController: NavHostController) {
             ProfileRoute(
                 onLoggedOut = {
                     navController.navigate(AuthRoutes.LOGIN) {
-                        popUpTo(HomeRoutes.HOME) { inclusive = true }
+                        popUpTo(navController.graph.id) { inclusive = true }
                     }
                 },
                 onOrders = { navController.navigate(OrdersRoutes.ORDERS) },

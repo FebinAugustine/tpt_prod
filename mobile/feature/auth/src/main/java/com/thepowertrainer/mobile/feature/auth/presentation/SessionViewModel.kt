@@ -3,6 +3,7 @@ package com.thepowertrainer.mobile.feature.auth.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.thepowertrainer.mobile.core.network.TokenStorage
+import com.thepowertrainer.mobile.feature.auth.data.OnboardingPreferences
 import com.thepowertrainer.mobile.feature.auth.domain.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,12 +13,13 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** Resolved once at app start so the nav host can pick Home vs. Login as the real destination. */
-enum class SessionState { LOADING, LOGGED_IN, LOGGED_OUT }
+enum class SessionState { LOADING, LOGGED_IN, LOGGED_OUT, NEEDS_ONBOARDING }
 
 @HiltViewModel
 class SessionViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val tokenStorage: TokenStorage,
+    private val onboardingPreferences: OnboardingPreferences,
 ) : ViewModel() {
 
     private val _sessionState = MutableStateFlow(SessionState.LOADING)
@@ -34,6 +36,9 @@ class SessionViewModel @Inject constructor(
             if (authRepository.isLoggedIn()) {
                 _isAdmin.value = tokenStorage.getRole() == "admin"
                 _sessionState.value = SessionState.LOGGED_IN
+            } else if (!onboardingPreferences.isCompleted()) {
+                // First run on this install: show onboarding once.
+                _sessionState.value = SessionState.NEEDS_ONBOARDING
             } else {
                 _sessionState.value = SessionState.LOGGED_OUT
             }
