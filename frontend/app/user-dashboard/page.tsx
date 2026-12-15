@@ -24,14 +24,14 @@ export default function UserDashboard() {
       return;
     }
 
-    if (!user.isVerified) {
+    if (!user.isVerified && user.role !== 'admin') {
       router.push("/not-verified");
       return;
     }
   }, [isHydrated, isAuthenticated, user, router]);
 
   // Don't render dashboard if redirecting
-  if (!isAuthenticated || !user || !user.isVerified) {
+  if (!isAuthenticated || !user || (!user.isVerified && user.role !== 'admin')) {
     return null;
   }
 
