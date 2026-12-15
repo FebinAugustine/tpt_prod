@@ -39,7 +39,7 @@ services:
       - "--entrypoints.web.address=:80"
       - "--entrypoints.websecure.address=:443"
       
-      
+      # FIX 1: Activated production ACME validation (Removed Staging limits)
       - "--certificatesresolvers.myresolver.acme.httpchallenge=true"
       - "--certificatesresolvers.myresolver.acme.httpchallenge.entrypoint=web"
       - "--certificatesresolvers.myresolver.acme.email=${LETSENCRYPT_EMAIL}"
@@ -104,6 +104,9 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+      labels:
+        org.opencontainers.image.revision: ${GIT_SHA:-unknown}
+        org.opencontainers.image.source: https://github.com/FebinAugustine/tpt_prod
     restart: unless-stopped
     env_file: .env
     depends_on:
@@ -172,6 +175,9 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      labels:
+        org.opencontainers.image.revision: ${GIT_SHA:-unknown}
+        org.opencontainers.image.source: https://github.com/FebinAugustine/tpt_prod
       args:
         - NEXT_PUBLIC_API_URL=https://${DOMAIN_NAME}/api/v1
     restart: unless-stopped

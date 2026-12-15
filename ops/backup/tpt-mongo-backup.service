@@ -1,0 +1,10 @@
+[Unit]
+Description=The Power Trainer - MongoDB backup (mongodump)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/var/www/thepowertrainer.cloud/tpt_prod/ops/backup/mongo-backup.sh
+Nice=10
+IOSchedulingClass=idle
