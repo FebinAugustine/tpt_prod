@@ -356,7 +356,7 @@ private fun AppNavHostContent(
             route = OrdersRoutes.ORDER_DETAIL,
             arguments = listOf(navArgument(OrdersRoutes.ORDER_ID_ARG) { type = NavType.StringType }),
         ) {
-            OrderDetailRoute()
+            OrderDetailRoute(onBack = { navController.popBackStack() })
         }
         composable(WishlistRoutes.WISHLIST) { WishlistRoute() }
         // WishlistRoute takes no navigation params today — items are moved

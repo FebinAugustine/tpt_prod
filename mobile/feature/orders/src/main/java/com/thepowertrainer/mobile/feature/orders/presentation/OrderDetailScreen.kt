@@ -12,16 +12,20 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.ShoppingBag
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -35,22 +39,40 @@ import com.thepowertrainer.mobile.core.designsystem.theme.Emerald
 import com.thepowertrainer.mobile.core.designsystem.theme.GreenDark
 import com.thepowertrainer.mobile.core.designsystem.theme.Sky
 import com.thepowertrainer.mobile.feature.orders.domain.Order
+import com.thepowertrainer.mobile.core.common.format.Dates
 import com.thepowertrainer.mobile.core.common.format.Money
 
+/**
+ * Reached from Orders and straight after checkout (cart/checkout already
+ * popped, so [onBack] lands on Home). The top bar is the only visible way
+ * out on this screen — it has no bottom nav.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OrderDetailRoute(
+    onBack: () -> Unit,
     viewModel: OrderDetailViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
-    when {
-        uiState.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(color = GreenDark)
+    Column(modifier = Modifier.fillMaxSize()) {
+        TopAppBar(
+            title = { Text("Order details") },
+            navigationIcon = {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                }
+            },
+        )
+        when {
+            uiState.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(color = GreenDark)
+            }
+            uiState.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(uiState.error!!, color = MaterialTheme.colorScheme.error)
+            }
+            uiState.order != null -> OrderDetailContent(uiState.order!!)
         }
-        uiState.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(uiState.error!!, color = MaterialTheme.colorScheme.error)
-        }
-        uiState.order != null -> OrderDetailContent(uiState.order!!)
     }
 }
 
@@ -60,8 +82,8 @@ private fun OrderDetailContent(order: Order) {
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
     ) {
         Text("Order #${order.shortId}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        order.createdAt?.let {
-            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Dates.formatIso(order.createdAt)?.let {
+            Text("Placed on $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
         DetailCard(icon = Icons.Filled.Payments, iconTint = Sky, modifier = Modifier.padding(top = 16.dp)) {
