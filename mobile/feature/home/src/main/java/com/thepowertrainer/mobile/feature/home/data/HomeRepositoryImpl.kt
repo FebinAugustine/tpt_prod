@@ -14,6 +14,7 @@ import com.thepowertrainer.mobile.feature.home.domain.OfferCard
 import retrofit2.HttpException
 import java.io.IOException
 import javax.inject.Inject
+import com.thepowertrainer.mobile.core.network.backendMessage
 
 class HomeRepositoryImpl @Inject constructor(
     private val api: HomeApi,
@@ -36,7 +37,7 @@ class HomeRepositoryImpl @Inject constructor(
 
         AppResult.Success(buildFeed(bannerDtos, categoryDtos, offerCardDtos, productDtos, isFromCache = false))
     } catch (e: HttpException) {
-        fromCacheOr(AppResult.Error(e.message() ?: "Server error", e))
+        fromCacheOr(AppResult.Error(e.backendMessage(), e))
     } catch (e: IOException) {
         fromCacheOr(AppResult.Error("No internet connection", e))
     } catch (e: Exception) {

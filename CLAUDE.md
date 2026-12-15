@@ -84,6 +84,12 @@ Prior update, 2026-07-23 (first round): Fixed 4 real bugs reported after running
 **Deployed 2026-12-15 (14:33 UTC), approved by Febin:** pushed `e531128` to tpt_prod; vps1 `git pull --ff-only` → `GIT_SHA=e531128 docker compose build backend frontend` → `docker compose up -d --no-deps --no-build backend frontend` (DB/Redis/Traefik untouched, ~1 min restart window). Verified externally: all public pages + API 200, set-default route now 401-unauth (was 404), refresh returns no tokens to web callers, security headers present, robots.txt + sitemap.xml (34 URLs) live. Rollback images kept: `tpt_prod-{backend,frontend}:rollback-25c9808` (`docker tag … :latest` + `up -d --no-deps --no-build backend frontend`). Backup timer active; first backup `tptappdb-20261215T142534Z.archive.gz`.
 **vps1 gotcha:** root's stored Docker Hub token is EXPIRED → builds fail with `401 … personal access token is expired`. Build with `DOCKER_CONFIG=$(mktemp -d) docker compose build …` (anonymous pulls) or have Febin re-login / `docker logout` on vps1.
 
+## Mobile Phase 3 — Play release track (2026-12-15)
+- **Publishing:** client brand (The Power Trainer), uploaded under **NexaVelos's Play developer account**. Plan + checklist + open decisions: `docs/mobile/PLAN.md` (keep it current).
+- **Slice 1 done:** app label "The Power Trainer" (was "mobile"); release R8 on + `app/proguard-rules.pro`; upload signing from `~/.gradle/gradle.properties` `TPT_UPLOAD_*` (separate from NexaVelos app key); `benchmark` build type (R8, prod API, debug-signed) for local smoke tests; `.debug` applicationId suffix; RC NDK pin removed; versionName 1.0.0; auth tokens + home cache excluded from backup/device-transfer; HTTP logging NONE in release, `Authorization` redacted.
+- **Error-message bug (fixed):** backend errors are `{success:false, error:"…", statusCode}` (global `HttpExceptionFilter`), NOT Nest's `{message}`. `backendMessage()` now reads `error` then `message`, else a status-based text (`statusMessage()`); all repositories use it. Over HTTP/2, Retrofit `HttpException.message()` is `""` — never use `e.message() ?: …`.
+- **Emulator smoke via adb:** `uiautomator dump` for real bounds; don't send BACK to hide the IME (it can exit the app) — tap the button where it sits above the keyboard.
+
 ## What this project is
 
 Ecommerce app — protein supplement store. Three parts:

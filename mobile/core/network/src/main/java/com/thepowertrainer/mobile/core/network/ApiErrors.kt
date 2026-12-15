@@ -25,20 +25,42 @@ import retrofit2.HttpException
  */
 fun HttpException.backendMessage(json: Json): String {
     val rawBody = response()?.errorBody()?.charStream()?.readText()
-    val fallback = message() ?: "Server error"
+    // Over HTTP/2 the reason phrase is EMPTY (""), not null, so `message() ?: x`
+    // never falls back — use a status-based message whenever it is blank.
+    val fallback = message().takeUnless { it.isNullOrBlank() } ?: statusMessage(code())
     if (rawBody.isNullOrBlank()) return fallback
 
     return runCatching {
         val root = json.parseToJsonElement(rawBody).jsonObject
-        val messageElement = root["message"] ?: return fallback
+        // This backend's global HttpExceptionFilter returns
+        // {success:false, error:"<first message>", statusCode, ...}; NestJS's
+        // default shape (and some routes) use `message`. Prefer `error`.
+        val messageElement = root["error"] ?: root["message"] ?: return fallback
         when {
             messageElement is JsonArray -> messageElement.jsonArray
                 .mapNotNull { (it as? JsonPrimitive)?.contentOrNull() }
                 .joinToString("; ")
                 .ifBlank { fallback }
-            else -> (messageElement as? JsonPrimitive)?.contentOrNull() ?: fallback
+            else -> (messageElement as? JsonPrimitive)?.contentOrNull()?.ifBlank { null } ?: fallback
         }
     }.getOrDefault(fallback)
 }
 
 private fun JsonPrimitive.contentOrNull(): String? = runCatching { jsonPrimitive.content }.getOrNull()
+
+/** Same as [backendMessage] for callers that don't hold an injected [Json]. */
+fun HttpException.backendMessage(): String = backendMessage(lenientErrorJson)
+
+private val lenientErrorJson = Json { ignoreUnknownKeys = true; isLenient = true }
+
+internal fun statusMessage(code: Int): String = when (code) {
+    400 -> "Invalid request. Please check the details and try again."
+    401 -> "Invalid credentials or session expired. Please log in again."
+    403 -> "You don't have permission to do that."
+    404 -> "Not found."
+    409 -> "That already exists."
+    413 -> "File is too large."
+    429 -> "Too many attempts. Please wait a moment and try again."
+    in 500..599 -> "Server error. Please try again shortly."
+    else -> "Something went wrong (HTTP $code)."
+}

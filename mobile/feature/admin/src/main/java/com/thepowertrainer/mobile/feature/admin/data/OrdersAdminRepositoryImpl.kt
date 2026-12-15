@@ -6,6 +6,7 @@ import com.thepowertrainer.mobile.feature.admin.domain.OrdersAdminRepository
 import retrofit2.HttpException
 import java.io.IOException
 import javax.inject.Inject
+import com.thepowertrainer.mobile.core.network.backendMessage
 
 class OrdersAdminRepositoryImpl @Inject constructor(
     private val api: OrdersAdminApi,
@@ -29,7 +30,7 @@ class OrdersAdminRepositoryImpl @Inject constructor(
     private inline fun <T> safeCall(block: () -> AppResult<T>): AppResult<T> = try {
         block()
     } catch (e: HttpException) {
-        AppResult.Error(e.message() ?: "Server error", e)
+        AppResult.Error(e.backendMessage(), e)
     } catch (e: IOException) {
         AppResult.Error("Network error — check your connection", e)
     } catch (e: Exception) {

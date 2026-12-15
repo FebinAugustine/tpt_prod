@@ -8,6 +8,7 @@ import com.thepowertrainer.mobile.feature.content.domain.PressType
 import retrofit2.HttpException
 import java.io.IOException
 import javax.inject.Inject
+import com.thepowertrainer.mobile.core.network.backendMessage
 
 class ContentRepositoryImpl @Inject constructor(
     private val api: ContentApi,
@@ -24,7 +25,7 @@ class ContentRepositoryImpl @Inject constructor(
     private inline fun <T> safeCall(block: () -> AppResult<T>): AppResult<T> = try {
         block()
     } catch (e: HttpException) {
-        AppResult.Error(e.message() ?: "Server error", e)
+        AppResult.Error(e.backendMessage(), e)
     } catch (e: IOException) {
         AppResult.Error("Network error — check your connection", e)
     } catch (e: Exception) {

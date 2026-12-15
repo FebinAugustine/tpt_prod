@@ -15,6 +15,7 @@ import retrofit2.HttpException
 import java.io.File
 import java.io.IOException
 import javax.inject.Inject
+import com.thepowertrainer.mobile.core.network.backendMessage
 
 /**
  * Downloads an export file from `GET /backup/export` and saves it under
@@ -63,7 +64,7 @@ class BackupRepositoryImpl @Inject constructor(
             val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
             AppResult.Success(ExportedFile(uri = uri, filename = filename, mimeType = format.mimeType))
         } catch (e: HttpException) {
-            AppResult.Error(e.message() ?: "Server error", e)
+            AppResult.Error(e.backendMessage(), e)
         } catch (e: IOException) {
             AppResult.Error("Network error — check your connection", e)
         } catch (e: Exception) {

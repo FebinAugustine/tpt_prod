@@ -47,10 +47,13 @@ object NetworkModule {
     @Singleton
     fun provideLoggingInterceptor(): HttpLoggingInterceptor =
         HttpLoggingInterceptor().apply {
-            // BuildConfig.DEBUG isn't visible from :core:network's own
-            // BuildConfig for release builds of consuming apps, so this
-            // stays BASIC by default; bump to BODY locally when debugging.
-            level = HttpLoggingInterceptor.Level.BASIC
+            // Library BuildConfig.DEBUG follows the consuming app's variant.
+            // Release/benchmark: no HTTP logging at all. Debug: request line +
+            // status only (BASIC never prints headers or bodies, so tokens stay
+            // out of Logcat); Authorization is redacted as a second guard.
+            level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BASIC
+                    else HttpLoggingInterceptor.Level.NONE
+            redactHeader("Authorization")
         }
 
     @Provides

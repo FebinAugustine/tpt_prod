@@ -3,29 +3,69 @@ plugins {
     id("thepowertrainer.android.hilt")
 }
 
+/*
+ * Release signing — NO KEY MATERIAL IN THE REPO. The TPT upload keystore lives
+ * outside it; path and passwords come from ~/.gradle/gradle.properties:
+ *   TPT_UPLOAD_STORE_FILE=C:/keys/tpt-upload.jks
+ *   TPT_UPLOAD_STORE_PASSWORD=...
+ *   TPT_UPLOAD_KEY_ALIAS=upload
+ *   TPT_UPLOAD_KEY_PASSWORD=...
+ * Play App Signing holds the real app-signing key; this is only the upload key
+ * (separate from the NexaVelos app's key). Without these, release is unsigned.
+ */
+val uploadStore = providers.gradleProperty("TPT_UPLOAD_STORE_FILE").orNull
+
 android {
     namespace = "com.thepowertrainer.mobile"
 
     defaultConfig {
         applicationId = "com.thepowertrainer.mobile"
+        // applicationId is PERMANENT once the first build is uploaded to Play.
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (uploadStore != null) {
+            create("upload") {
+                storeFile = file(uploadStore)
+                storePassword = providers.gradleProperty("TPT_UPLOAD_STORE_PASSWORD").orNull
+                keyAlias = providers.gradleProperty("TPT_UPLOAD_KEY_ALIAS").orNull
+                keyPassword = providers.gradleProperty("TPT_UPLOAD_KEY_PASSWORD").orNull
+            }
+        }
+    }
+
     buildTypes {
         release {
+            // R8 code + resource shrinking for release.
             optimization {
-                enable = false
+                enable = true
             }
+            proguardFiles("proguard-rules.pro")
+            if (uploadStore != null) signingConfig = signingConfigs.getByName("upload")
+        }
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
+        // Release-equivalent (R8, prod API, not debuggable) but debug-signed so it
+        // can be installed locally to smoke-test R8 output. Never uploaded.
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+            applicationIdSuffix = ".benchmark"
+            isDebuggable = false
+            isProfileable = true
         }
     }
     dependenciesInfo {
         includeInBundle = true
     }
     buildToolsVersion = "36.0.0"
-    ndkVersion = "30.0.15729638 rc2"
 
     // Needed so TptApplication can gate the debug-only Coil DebugLogger on
     // BuildConfig.DEBUG (added 2026-07-23) — the application convention
