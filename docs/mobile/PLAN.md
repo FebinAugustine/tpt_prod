@@ -70,13 +70,13 @@ Fix before upload (items 1–5 **done 2026-12-15**: launch-or-copy-to-clipboard 
 5. `Icons.Filled.Article` deprecated (AdminDashboardScreen.kt:124, PressAdminScreen.kt:148) → `Icons.AutoMirrored.Filled.Article`.
 6. Stale libs: core-ktx 1.10.1, lifecycle 2.6.1, Kotlin 2.2.10, coroutines 1.9.0, serialization 1.7.3, Coil 3.0.4, AGP 9.3.1 (Studio max 9.3.3), Gradle 9.5 → Slice 3.
 7. Tests: only `MoneyTest` + template `Example*Test` (delete those). Add ViewModel/repository tests for auth/session refresh, cart, checkout, then CI (Slice 4). No baseline profile yet.
-8. Not yet exercised on the R8 build against prod: checkout/UPI place-order (use a ₹1 test product or a cancelled test order), admin CRUD + Backup & Export (use a throwaway record only).
+8. ~~Not yet exercised on the R8 build against prod~~ — done 2026-12-16, see §Prod smoke test.
 9. Cosmetic: Inter font TODO (Type.kt); theme still named `Theme.Mobile`.
 Play Console inputs still open: upload keystore (Febin runs keytool), AAB, listing + customer-only screenshots, Data safety (name, email, phone, addresses, purchase history, UPI txn ref; encrypted in transit; deletion available), content rating, app access = review account, privacy URL `/privacy`, deletion URL `/delete-account`, signed brand authorization letter.
 
 ### Backlog (backend)
 - [ ] Nest cache is not actually Redis (cache-manager v6 + v5 store): per-replica product/category caches → stale reads after admin edits. Move to `@keyv/redis`.
-- [x] **Security (found 2026-12-16, step 4 prep): `POST /orders` trusted client prices/totals** (`...createOrderDto` saved as-is) → any user could create a ₹1 order for any product via the API. Fixed in code: `orders/order-pricing.ts` — each unit price must be one the product allows for that user (`price`, `offerPrice`, `trainerPrice` only if `isVerified`), unknown/inactive/out-of-stock products rejected, subtotal/total recomputed and the client's totals must match (UPI amount paid = recorded total), shipping forced 0, name/images from DB. 13 Jest tests. **Deploy pending Febin's yes.** Side effect: a cart holding a stale price now gets "price has changed" (re-add the item) instead of ordering at the old price.
+- [x] **Security (found 2026-12-16, step 4 prep): `POST /orders` trusted client prices/totals** (`...createOrderDto` saved as-is) → any user could create a ₹1 order for any product via the API. Fixed in code: `orders/order-pricing.ts` — each unit price must be one the product allows for that user (`price`, `offerPrice`, `trainerPrice` only if `isVerified`), unknown/inactive/out-of-stock products rejected, subtotal/total recomputed and the client's totals must match (UPI amount paid = recorded total), shipping forced 0, name/images from DB. 13 Jest tests. **Deployed 2026-12-16 ~03:03 IST** (backend only, image `2ffe4a77d545`, rollback `tpt_prod-backend:rollback-75bca71`); verified by a real app order on prod. Side effect: a cart holding a stale price now gets "price has changed" (re-add the item) instead of ordering at the old price.
 - [ ] Public `GET /products` returns inactive products (admin page lists through it). Web filters client-side; app now does too (2026-12-16). Proper fix: `?includeInactive=true` honoured for admins only.
 - [ ] Web cart: verified trainer lines charge `offerPrice || price`, so trainers pay the offer price, not `trainerPrice` (frontend `product/[id]` + `cartStore`). Confirm intended pricing with the client.
 
@@ -94,6 +94,20 @@ Play Console inputs still open: upload keystore (Febin runs keytool), AAB, listi
 - [ ] Compose UI smoke test (launch → home → product → cart) — needs a logged-in test path; revisit with a fake backend
 - [ ] Migrate Login/Register password fields to `OutlinedSecureTextField` (last 6 deprecation warnings)
 - [ ] Frontend has 1 placeholder Vitest test; backend 6 Jest tests — real web coverage is separate work
+
+### Prod smoke test — R8 build vs production (2026-12-16)
+Benchmark build (R8, prod API) on emulator API 37; Febin typed every password.
+- [x] Admin: dashboard, products list, **create** "TEST - not for sale" ₹1 (id `6b21b2dc…`), **edit** (weight), **delete**; orders list + **status change** (cancelled); **Backup & Export** orders → JSON → share sheet (FileProvider OK under R8); logout.
+- [x] Customer (review account): Home, Shop, search, product detail, Buy Now → checkout (saved address) → UPI QR → order **#5b529fe1 ₹1 placed** through the new server-side price check → order detail; Contact (no social row, email opens Gmail); logout.
+- [x] Cold start 1.98 s with baseline profile (2.6 s before). No crashes in logcat.
+- Cleanup done: test product deleted, order #5b529fe1 cancelled (kept in DB as a record).
+Issues found (fix before upload unless noted):
+1. Order detail (after placing an order, and from Orders) has **no back arrow / bottom nav** — only system Back leaves it.
+2. Order date shown as raw ISO (`2026-12-15T21:40:27.118Z`) → format in IST.
+3. **Live UPI settings show merchant name "TPT Tester"** on the customer QR — Febin to set the real UPI ID/name (Admin → UPI Settings, web or app).
+4. Admin product list shows MRP only (not offer price). Cosmetic.
+5. Backend: `GET /products/:id` for a deleted id answers `200` with empty body (should be 404); `@CacheKey('products-id')` is a fixed key on a per-id route — harmless today (cache not actually Redis, interceptor not keying by it) but wrong; fix with the cache backlog item.
+6. Review account has an older order #12d480b5 (₹4,000, payment verified, pending) — Febin to confirm it's a known test order.
 
 ### Slice 5 — Play release
 See checklist below.
