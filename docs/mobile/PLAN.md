@@ -57,6 +57,20 @@ Last updated: 2026-12-15. Detailed engineering log lives in `/CLAUDE.md`.
 - [x] First-run onboarding (`:feature:auth` `OnboardingRoute`): 4 pages (authentic products, UPI pay, delivery, offers/trainer pricing), Skip, animated dots, "Create account" / "I already have an account"; shown once per install (`OnboardingPreferences`, DataStore `tpt_onboarding`). Splash → onboarding only when logged out and not yet seen. Verified on R8 build.
 - [x] Admin view switch: `ExtendedFloatingActionButton` in the app Scaffold for `role == "admin"` ("Admin" on store screens → Admin Dashboard; "Store view" on the dashboard → Home; back stack reset so Back exits). Hidden on auth/onboarding, product detail, cart, checkout and admin sub-screens (they have their own "+" FAB). Customer account verified: no FAB. **Admin side not yet verified on device** (no admin test login) — Febin to check.
 
+### Slice 3d — pre-release audit findings (2026-12-15)
+Already production-correct: applicationId `com.thepowertrainer.app`; R8 + line-number mapping; upload signing from `~/.gradle/gradle.properties` (no keys in repo); release API `https://thepowertrainer.cloud/api/v1/`; cleartext only in the debug manifest; HTTP logging NONE in release; Keystore-encrypted tokens; backup rules exclude token/home-cache DataStores; scoped FileProvider; edge-to-edge; targetSdk/compileSdk 36, minSdk 24; only INTERNET + ACCESS_NETWORK_STATE; account deletion in app + `/delete-account` on web; no `Log.d`.
+Fix before upload:
+1. `ContactScreen.kt` — 3 `startActivity` calls (mailto, dial, social) have no `ActivityNotFoundException` handling → crash on devices without a mail/dialer app (tablets, Chromebooks, Play pre-launch report).
+2. `ContactScreen.kt` social links are placeholders (`https://facebook.com` …) — use the client's real pages or remove the row.
+3. Android 12+ double splash (system splash, then Compose `SplashScreen`) — adopt `androidx.core:core-splashscreen` (brand icon + green background) and keep the Compose screen only as the session gate, or drop it.
+4. `PttImage.kt` `Log.w` with full image URL runs in release — gate on `BuildConfig.DEBUG` (designsystem needs `buildConfig = true`) or drop the URL.
+5. `Icons.Filled.Article` deprecated (AdminDashboardScreen.kt:124, PressAdminScreen.kt:148) → `Icons.AutoMirrored.Filled.Article`.
+6. Stale libs: core-ktx 1.10.1, lifecycle 2.6.1, Kotlin 2.2.10, coroutines 1.9.0, serialization 1.7.3, Coil 3.0.4, AGP 9.3.1 (Studio max 9.3.3), Gradle 9.5 → Slice 3.
+7. Tests: only `MoneyTest` + template `Example*Test` (delete those). Add ViewModel/repository tests for auth/session refresh, cart, checkout, then CI (Slice 4). No baseline profile yet.
+8. Not yet exercised on the R8 build against prod: checkout/UPI place-order (use a ₹1 test product or a cancelled test order), admin CRUD + Backup & Export (use a throwaway record only).
+9. Cosmetic: Inter font TODO (Type.kt); theme still named `Theme.Mobile`.
+Play Console inputs still open: upload keystore (Febin runs keytool), AAB, listing + customer-only screenshots, Data safety (name, email, phone, addresses, purchase history, UPI txn ref; encrypted in transit; deletion available), content rating, app access = review account, privacy URL `/privacy`, deletion URL `/delete-account`, signed brand authorization letter.
+
 ### Backlog (backend)
 - [ ] Nest cache is not actually Redis (cache-manager v6 + v5 store): per-replica product/category caches → stale reads after admin edits. Move to `@keyv/redis`.
 
