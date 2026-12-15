@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         // Fallback if a build type doesn't override it below.
-        buildConfigField("String", "API_BASE_URL", "\"https://api.thepowertrainer.cloud/api/v1/\"")
+        buildConfigField("String", "API_BASE_URL", "\"https://thepowertrainer.cloud/api/v1/\"")
     }
 
     buildTypes {
@@ -21,7 +21,7 @@ android {
             buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:5000/api/v1/\"")
         }
         release {
-            buildConfigField("String", "API_BASE_URL", "\"https://api.thepowertrainer.cloud/api/v1/\"")
+            buildConfigField("String", "API_BASE_URL", "\"https://thepowertrainer.cloud/api/v1/\"")
         }
     }
 
