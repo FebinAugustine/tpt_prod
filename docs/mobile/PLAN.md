@@ -76,6 +76,9 @@ Play Console inputs still open: upload keystore (Febin runs keytool), AAB, listi
 
 ### Backlog (backend)
 - [ ] Nest cache is not actually Redis (cache-manager v6 + v5 store): per-replica product/category caches → stale reads after admin edits. Move to `@keyv/redis`.
+- [x] **Security (found 2026-12-16, step 4 prep): `POST /orders` trusted client prices/totals** (`...createOrderDto` saved as-is) → any user could create a ₹1 order for any product via the API. Fixed in code: `orders/order-pricing.ts` — each unit price must be one the product allows for that user (`price`, `offerPrice`, `trainerPrice` only if `isVerified`), unknown/inactive/out-of-stock products rejected, subtotal/total recomputed and the client's totals must match (UPI amount paid = recorded total), shipping forced 0, name/images from DB. 13 Jest tests. **Deploy pending Febin's yes.** Side effect: a cart holding a stale price now gets "price has changed" (re-add the item) instead of ordering at the old price.
+- [ ] Public `GET /products` returns inactive products (admin page lists through it). Web filters client-side; app now does too (2026-12-16). Proper fix: `?includeInactive=true` honoured for admins only.
+- [ ] Web cart: verified trainer lines charge `offerPrice || price`, so trainers pay the offer price, not `trainerPrice` (frontend `product/[id]` + `cartStore`). Confirm intended pricing with the client.
 
 ### Slice 4 — quality gates (2026-12-16)
 - [x] Template `ExampleUnitTest`/`ExampleInstrumentedTest` deleted. JVM test stack (JUnit4, coroutines-test, MockK, Turbine) added to every library module by `AndroidLibraryConventionPlugin` (`unitTests.isReturnDefaultValues = true`).

@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, ClientSession } from 'mongoose';
+import { Model, ClientSession, Types } from 'mongoose';
 import { InjectConnection } from '@nestjs/mongoose';
 import { Connection } from 'mongoose';
 import {
@@ -15,8 +15,10 @@ import {
   UpdatePaymentStatusDto,
 } from './dto/create-order.dto';
 import { User, UserDocument } from '../auth/schemas/user.schema';
+import { Product, ProductDocument } from '../products/schemas/product.schema';
 import { PaginatedResponseDto } from '../common/dto/pagination-response.dto';
 import { Logger } from 'nestjs-pino';
+import { PricedProduct, priceOrder } from './order-pricing';
 
 @Injectable()
 export class OrdersService {
@@ -24,10 +26,42 @@ export class OrdersService {
     private readonly logger: Logger,
     @InjectModel(Order.name) private orderModel: Model<OrderDocument>,
     @InjectModel(User.name) private userModel: Model<UserDocument>,
+    @InjectModel(Product.name) private productModel: Model<ProductDocument>,
     @InjectConnection() private connection: Connection,
   ) {}
 
-  async create(createOrderDto: CreateOrderDto, userId: string): Promise<Order> {
+  /**
+   * Replaces every client-supplied price/total with server-verified values
+   * (see order-pricing.ts). Never persist a CreateOrderDto without this.
+   */
+  private async withServerPricing(
+    dto: CreateOrderDto,
+    userId: string,
+  ): Promise<CreateOrderDto> {
+    const ids = [...new Set((dto.items ?? []).map((i) => i.product))].filter(
+      (id) => Types.ObjectId.isValid(id),
+    );
+    const [products, user] = await Promise.all([
+      this.productModel
+        .find({ _id: { $in: ids } })
+        .select('name price offerPrice trainerPrice inStock isActive images')
+        .lean<PricedProduct[]>()
+        .exec(),
+      this.userModel.findById(userId).select('isVerified').lean().exec(),
+    ]);
+    const byId = new Map(products.map((p) => [p._id.toString(), p]));
+
+    const priced = priceOrder(
+      dto.items,
+      byId,
+      { trainerPricing: Boolean((user as { isVerified?: boolean } | null)?.isVerified) },
+      { subtotal: dto.subtotal, total: dto.total, shippingCost: dto.shippingCost },
+    );
+    return { ...dto, ...priced };
+  }
+
+  async create(dto: CreateOrderDto, userId: string): Promise<Order> {
+    const createOrderDto = await this.withServerPricing(dto, userId);
     const supportsTransactions = await this.supportsTransactions();
 
     if (!supportsTransactions) {
@@ -70,10 +104,11 @@ export class OrdersService {
   }
 
   async createWithSession(
-    createOrderDto: CreateOrderDto,
+    dto: CreateOrderDto,
     userId: string,
     session: ClientSession,
   ): Promise<Order> {
+    const createOrderDto = await this.withServerPricing(dto, userId);
     const order = new this.orderModel({
       ...createOrderDto,
       user: userId,

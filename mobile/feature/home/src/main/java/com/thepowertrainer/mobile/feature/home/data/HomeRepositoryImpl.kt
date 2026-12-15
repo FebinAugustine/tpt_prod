@@ -63,7 +63,8 @@ class HomeRepositoryImpl @Inject constructor(
         productDtos: List<HomeProductDto>,
         isFromCache: Boolean,
     ): HomeFeed {
-        val products = productDtos.map { it.toDomain() }
+        // Public GET /products also returns inactive (admin-hidden) products.
+        val products = productDtos.filter { it.isActive != false }.map { it.toDomain() }
         return HomeFeed(
             banners = bannerDtos.filter { it.isActive != false }
                 .sortedBy { it.sortOrder ?: 0 }

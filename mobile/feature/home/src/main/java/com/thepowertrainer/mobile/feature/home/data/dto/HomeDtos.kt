@@ -61,5 +61,7 @@ data class HomeProductDto(
     val isTrending: Boolean? = null,
     val isPopular: Boolean? = null,
     val isRecommended: Boolean? = null,
+    /** Admin "hide from store" flag; null = active (older records). */
+    val isActive: Boolean? = null,
     val category: JsonElement? = null,
 )

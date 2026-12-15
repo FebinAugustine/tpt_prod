@@ -20,7 +20,9 @@ class CatalogRepositoryImpl @Inject constructor(
 ) : CatalogRepository {
 
     override suspend fun getProducts(): AppResult<List<Product>> = safeCall {
-        AppResult.Success(api.getProducts().map { it.toDomain() })
+        // Public GET /products also returns inactive (admin-hidden) products;
+        // the website filters them out, so does the app.
+        AppResult.Success(api.getProducts().filter { it.isActive != false }.map { it.toDomain() })
     }
 
     override suspend fun getProductById(id: String): AppResult<Product> = safeCall {
