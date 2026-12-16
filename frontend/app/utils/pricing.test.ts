@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getPricing, formatINR } from "./pricing";
+import { getPricing, formatINR, cartLinePrice } from "./pricing";
 
 describe("getPricing", () => {
   it("shows the offer price, struck MRP and discount to everyone", () => {
@@ -32,6 +32,19 @@ describe("getPricing", () => {
 
   it("rounds the discount", () => {
     expect(getPricing({ price: 3000, offerPrice: 1999 }).discountPercent).toBe(33);
+  });
+});
+
+describe("cartLinePrice", () => {
+  const p = { price: 8000, offerPrice: 4000, trainerPrice: 3500 };
+  it("charges the offer price to everyone else", () => {
+    expect(cartLinePrice(p)).toEqual({ price: 8000, offerPrice: 4000 });
+  });
+  it("charges approved trainers the trainer price", () => {
+    expect(cartLinePrice(p, true)).toEqual({ price: 3500 });
+  });
+  it("drops an offer that is not a discount", () => {
+    expect(cartLinePrice({ price: 8000, offerPrice: 9000 })).toEqual({ price: 8000 });
   });
 });
 

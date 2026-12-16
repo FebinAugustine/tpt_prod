@@ -198,7 +198,7 @@ function OrderDetailContent() {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center">
         <div className="text-gray-600 text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-600 mx-auto mb-4"></div>
           <p>Loading order details...</p>
         </div>
       </div>
@@ -215,7 +215,7 @@ function OrderDetailContent() {
             <p className="text-gray-500 mb-6">The order you're looking for doesn't exist.</p>
             <button
               onClick={() => router.push("/orders")}
-              className="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors"
+              className="px-6 py-3 bg-brand-700 hover:bg-brand-800 text-white font-medium rounded-lg transition-colors"
             >
               View All Orders
             </button>
@@ -316,7 +316,7 @@ function OrderDetailContent() {
                 <button
                   onClick={refreshOrder}
                   disabled={isRefreshing}
-                  className="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-700 disabled:opacity-50"
+                  className="flex items-center gap-1 text-sm text-brand-700 hover:text-brand-800 disabled:opacity-50"
                 >
                   <svg className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />

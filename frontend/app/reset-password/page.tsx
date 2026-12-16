@@ -101,24 +101,24 @@ function ResetPasswordContent() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 via-purple-900 to-black">
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="w-full max-w-md"
       >
-        <div className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl shadow-2xl p-8">
+        <div className="bg-white border border-gray-300 rounded-card shadow-card p-8">
           <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-white mb-2 tracking-tight">
+            <h1 className="text-h1 font-bold text-gray-900 mb-2 tracking-tight">
               Reset Password
             </h1>
-            <p className="text-gray-200">Enter your new password to reset your account</p>
+            <p className="text-gray-600">Enter your new password to reset your account</p>
           </div>
 
           {error && (
-            <div className="mb-6 p-4 bg-red-500/10 border border-red-500/50 rounded-xl">
-              <p className="text-sm text-red-400 flex items-center gap-2">
+            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl">
+              <p className="text-sm text-red-700 flex items-center gap-2">
                 <span className="text-lg">⚠️</span>
                 {error}
               </p>
@@ -131,7 +131,7 @@ function ResetPasswordContent() {
                 <span className="text-lg">✅</span>
                 {success}
               </p>
-              <p className="text-sm text-gray-300 mt-2">
+              <p className="text-sm text-gray-600 mt-2">
                 Redirecting to login page...
               </p>
             </div>
@@ -139,7 +139,7 @@ function ResetPasswordContent() {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label htmlFor="newPassword" className="block text-sm font-medium text-gray-300">
+              <label htmlFor="newPassword" className="block text-sm font-medium text-gray-600">
                 New Password
               </label>
               <div className="relative mt-1">
@@ -149,14 +149,14 @@ function ResetPasswordContent() {
                   value={newPassword}
                   onChange={handlePasswordChange}
                   disabled={isLoading || !!success}
-                  className={`w-full px-4 py-3 bg-white/20 border ${errors.length > 0 ? 'border-red-500' : 'border-white/30'} rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 pr-12`}
+                  className={`w-full px-4 py-3 bg-gray-50 border ${errors.length > 0 ? 'border-red-500' : 'border-gray-300'} rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-600 pr-12`}
                   placeholder="••••••••"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   disabled={isLoading || !!success}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-300 hover:text-white transition-colors"
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-gray-900 transition-colors"
                 >
                   {showPassword ? (
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -188,7 +188,7 @@ function ResetPasswordContent() {
             </div>
 
             <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-300">
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-600">
                 Confirm Password
               </label>
               <div className="relative mt-1">
@@ -198,14 +198,14 @@ function ResetPasswordContent() {
                   value={confirmPassword}
                   onChange={handleConfirmPasswordChange}
                   disabled={isLoading || !!success}
-                  className={`w-full px-4 py-3 bg-white/20 border ${errors.length > 0 ? 'border-red-500' : 'border-white/30'} rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 pr-12`}
+                  className={`w-full px-4 py-3 bg-gray-50 border ${errors.length > 0 ? 'border-red-500' : 'border-gray-300'} rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-600 pr-12`}
                   placeholder="••••••••"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   disabled={isLoading || !!success}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-300 hover:text-white transition-colors"
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-gray-900 transition-colors"
                 >
                   {showConfirmPassword ? (
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -239,7 +239,7 @@ function ResetPasswordContent() {
             {errors.length > 0 && (
               <div className="space-y-1">
                 {errors.map((err, index) => (
-                  <p key={index} className="text-sm text-red-400 flex items-center gap-1">
+                  <p key={index} className="text-sm text-red-700 flex items-center gap-1">
                     <span className="text-lg">⚠️</span>
                     {err}
                   </p>
@@ -250,11 +250,11 @@ function ResetPasswordContent() {
             <button
               type="submit"
               disabled={isLoading || !!success || !token}
-              className="w-full px-6 py-4 font-semibold text-white transition-all duration-300 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl hover:from-blue-700 hover:to-blue-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-black/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full px-6 py-4 font-semibold text-white transition-all duration-300 bg-gradient-to-r from-brand-700 to-brand-800 rounded-card hover:from-brand-800 hover:to-brand-900 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2 focus:ring-offset-white disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
-                  <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <svg className="animate-spin h-5 w-5 text-gray-900" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                   </svg>
@@ -273,7 +273,7 @@ function ResetPasswordContent() {
 
 export default function ResetPassword() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 via-purple-900 to-black">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-gray-100">Loading...</div>}>
       <ResetPasswordContent />
     </Suspense>
   );

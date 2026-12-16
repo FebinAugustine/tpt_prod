@@ -104,7 +104,7 @@ export default function NotVerified() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-100">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-400 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-500 mx-auto mb-4"></div>
           <p className="text-gray-700">Checking verification status...</p>
         </div>
       </div>
@@ -113,10 +113,10 @@ export default function NotVerified() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
-      <div className="bg-white p-8 rounded shadow-md text-center dark:bg-gray-800 dark:text-white">
-        <h1 className="text-2xl font-bold mb-4 dark:text-white">Account Not Verified</h1>
-        <p className="text-gray-700 mb-6 dark:text-white">Please wait for the admin to approve your account.</p>
-        <p className="text-gray-700 dark:text-white">If your account is not approved within a few days, please contact support.</p>
+      <div className="bg-white p-8 rounded shadow-md text-center dark:bg-gray-800">
+        <h1 className="text-2xl font-bold mb-4">Account Not Verified</h1>
+        <p className="text-gray-700 mb-6">Please wait for the admin to approve your account.</p>
+        <p className="text-gray-700">If your account is not approved within a few days, please contact support.</p>
       </div>
     </div>
   );

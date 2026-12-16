@@ -124,7 +124,7 @@ export default function Navbar() {
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                     className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white/10 transition-all duration-200 group"
                   >
-                    <div className="w-8 h-8 bg-linear-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-medium group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 bg-linear-to-br from-brand-500 to-brand-700 rounded-full flex items-center justify-center text-white font-medium group-hover:scale-105 transition-transform">
                       {user?.fullName?.charAt(0)?.toUpperCase() || 'U'}
                     </div>
                     <svg 
@@ -155,7 +155,7 @@ export default function Navbar() {
                         {/* User Info */}
                         <div className="p-4 border-b border-white/20">
                           <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 bg-linear-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-medium">
+                            <div className="w-12 h-12 bg-linear-to-br from-brand-500 to-brand-700 rounded-full flex items-center justify-center text-white font-medium">
                               {user?.fullName?.charAt(0)?.toUpperCase() || 'U'}
                             </div>
                             <div>

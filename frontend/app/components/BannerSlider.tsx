@@ -99,7 +99,7 @@ export default function BannerSlider({ className = "" }: BannerSliderProps) {
         className={`w-full h-40 md:h-56 lg:h-72 bg-gray-100 animate-pulse rounded-2xl ${className}`}
       >
         <div className="w-full h-full flex items-center justify-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-600"></div>
         </div>
       </div>
     );
@@ -115,7 +115,7 @@ export default function BannerSlider({ className = "" }: BannerSliderProps) {
           <p className="text-gray-400 mb-2">Unable to load banners</p>
           <button
             onClick={fetchBanners}
-            className="text-blue-400 hover:text-blue-300 text-sm underline"
+            className="text-brand-300 hover:text-brand-200 text-sm underline"
           >
             Try again
           </button>
@@ -189,7 +189,7 @@ export default function BannerSlider({ className = "" }: BannerSliderProps) {
               {banner.buttonText && banner.buttonLink && (
                 <a
                   href={banner.buttonLink}
-                  className="inline-block px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-lg transition-colors duration-200"
+                  className="inline-block px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold rounded-lg transition-colors duration-200"
                 >
                   {banner.buttonText}
                 </a>
@@ -243,7 +243,7 @@ export default function BannerSlider({ className = "" }: BannerSliderProps) {
                   banners[currentIndex].buttonLink && (
                     <a
                       href={banners[currentIndex].buttonLink}
-                      className="inline-block px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-lg transition-colors duration-200"
+                      className="inline-block px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold rounded-lg transition-colors duration-200"
                     >
                       {banners[currentIndex].buttonText}
                     </a>

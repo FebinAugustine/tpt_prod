@@ -184,23 +184,23 @@ export default function FAQPage() {
             ))}
           </div>
 
-          <div className="mt-12 p-6 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl text-white">
+          <div className="mt-12 p-6 bg-gradient-to-r from-brand-700 to-brand-700 rounded-xl text-white">
             <h3 className="text-lg font-semibold mb-2">
               Still have questions?
             </h3>
-            <p className="text-blue-100 mb-4">
+            <p className="text-brand-100 mb-4">
               Couldn&apos;t find the answer you&apos;re looking for? Our support team is here to help.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
                 href="mailto:supporttpt@gmail.com"
-                className="px-4 py-2 bg-white text-blue-600 rounded-lg font-medium hover:bg-blue-50 transition-colors"
+                className="px-4 py-2 bg-white text-brand-700 rounded-lg font-medium hover:bg-brand-50 transition-colors"
               >
                 Email Support
               </a>
               <a
                 href="tel:+919447540035"
-                className="px-4 py-2 bg-blue-700 text-white rounded-lg font-medium hover:bg-blue-800 transition-colors"
+                className="px-4 py-2 bg-brand-800 text-white rounded-lg font-medium hover:bg-brand-900 transition-colors"
               >
                 Call Us
               </a>

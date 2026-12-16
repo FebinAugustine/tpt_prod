@@ -97,7 +97,7 @@ function ResultCard({ product, isVerified }: { product: Product; isVerified: boo
               );
               toast.success(`${product.name} added to cart`);
             }}
-            className="px-3 py-2 rounded-lg text-sm font-semibold text-white bg-orange-500 hover:bg-orange-600 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
+            className="px-3 py-2 rounded-lg text-sm font-semibold text-white bg-brand-700 hover:bg-brand-800 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
           >
             Add to cart
           </button>
@@ -184,7 +184,7 @@ function SearchPageContent() {
   if (!isHydrated || !isAuthenticated) {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500" />
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-brand-600" />
       </div>
     );
   }
@@ -208,7 +208,7 @@ export default function SearchPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500" />
+          <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-brand-600" />
         </div>
       }
     >

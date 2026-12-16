@@ -43,6 +43,19 @@ export function getPricing(p: PriceSource, isVerified = false): Pricing {
   };
 }
 
+/**
+ * Price fields for a cart line. The cart charges `offerPrice || price`, so an
+ * approved trainer's line carries the trainer price as `price` and no offer.
+ */
+export function cartLinePrice(
+  p: PriceSource,
+  isVerified = false,
+): { price: number; offerPrice?: number } {
+  const pricing = getPricing(p, isVerified);
+  if (pricing.trainer !== null) return { price: pricing.trainer };
+  return pricing.mrp !== null ? { price: p.price, offerPrice: pricing.selling } : { price: p.price };
+}
+
 const inr = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",

@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -31,7 +30,6 @@ export default function Register() {
   const [passwordStrength, setPasswordStrength] = useState<PasswordStrength | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [imageError, setImageError] = useState(false);
 
   // Handle authenticated user redirect in useEffect to avoid render cycle issues
   useEffect(() => {
@@ -105,23 +103,7 @@ const handleSubmit = async (e: React.FormEvent) => {
   return (
     <>
       <Navbar />
-      <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        {!imageError ? (
-          <Image
-            src="/homebg.png"
-            alt="Protein App Hero"
-            fill
-            className="object-cover object-center"
-            priority
-            onError={() => setImageError(true)}
-          />
-        ) : (
-          <div className="w-full h-full bg-linear-to-br from-blue-900 via-purple-900 to-black" />
-        )}
-        <div className="absolute inset-0 bg-linear-to-br from-black/70 via-black/50 to-black/80" />
-      </div>
+      <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
 
       {/* Register Card */}
       <motion.div
@@ -130,7 +112,7 @@ const handleSubmit = async (e: React.FormEvent) => {
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="relative z-10 w-full max-w-md px-6 mt-10 mb-10"
       >
-        <div className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl shadow-2xl p-8">
+        <div className="bg-white border border-gray-300 rounded-card shadow-card p-8">
           {/* Header Section */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -138,10 +120,10 @@ const handleSubmit = async (e: React.FormEvent) => {
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
             className="text-center mb-8"
           >
-            <h1 className="text-4xl font-bold text-white mb-2 tracking-tight">
+            <h1 className="text-h1 font-bold text-gray-900 mb-2 tracking-tight">
               Create Account
             </h1>
-            <p className="text-gray-200">Join Protein App to start your fitness journey</p>
+            <p className="text-gray-600">Join The Power Trainer to start your fitness journey</p>
           </motion.div>
 
           {/* Registration Form */}
@@ -154,7 +136,7 @@ const handleSubmit = async (e: React.FormEvent) => {
           >
             {/* Full Name Input */}
             <div className="space-y-2">
-              <label htmlFor="fullName" className="block text-sm font-medium text-white">
+              <label htmlFor="fullName" className="block text-sm font-medium text-gray-900">
                 Full Name
               </label>
               <input
@@ -164,14 +146,14 @@ const handleSubmit = async (e: React.FormEvent) => {
                 value={formData.fullName}
                 onChange={handleInputChange}
                 placeholder="John Doe"
-                className={`w-full px-4 py-3 rounded-xl bg-white/10 border backdrop-blur-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                  getFieldError("fullName")
-                    ? "border-red-500 focus:border-red-500"
-                    : "border-white/20 focus:border-blue-500"
-                }`}
+                className={`w-full px-4 py-3 rounded-xl bg-white border transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-600 ${
+ getFieldError("fullName")
+ ? "border-red-500 focus:border-red-500"
+ : "border-gray-300 focus:border-brand-600"
+ }`}
               />
               {getFieldError("fullName") && (
-                <p className="text-sm text-red-400 flex items-center gap-1">
+                <p className="text-sm text-red-700 flex items-center gap-1">
                   <span className="text-lg">⚠️</span>
                   {getFieldError("fullName")}
                 </p>
@@ -180,7 +162,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             {/* Email Input */}
             <div className="space-y-2">
-              <label htmlFor="email" className="block text-sm font-medium text-white">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-900">
                 Email Address
               </label>
               <input
@@ -190,14 +172,14 @@ const handleSubmit = async (e: React.FormEvent) => {
                 value={formData.email}
                 onChange={handleInputChange}
                 placeholder="john@example.com"
-                className={`w-full px-4 py-3 rounded-xl bg-white/10 border backdrop-blur-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                  getFieldError("email")
-                    ? "border-red-500 focus:border-red-500"
-                    : "border-white/20 focus:border-blue-500"
-                }`}
+                className={`w-full px-4 py-3 rounded-xl bg-white border transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-600 ${
+ getFieldError("email")
+ ? "border-red-500 focus:border-red-500"
+ : "border-gray-300 focus:border-brand-600"
+ }`}
               />
               {getFieldError("email") && (
-                <p className="text-sm text-red-400 flex items-center gap-1">
+                <p className="text-sm text-red-700 flex items-center gap-1">
                   <span className="text-lg">⚠️</span>
                   {getFieldError("email")}
                 </p>
@@ -206,7 +188,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             {/* Password Input */}
             <div className="space-y-2">
-              <label htmlFor="password" className="block text-sm font-medium text-white">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-900">
                 Password
               </label>
               <div className="relative">
@@ -217,16 +199,16 @@ const handleSubmit = async (e: React.FormEvent) => {
                   value={formData.password}
                   onChange={handleInputChange}
                   placeholder="••••••••"
-                  className={`w-full px-4 py-3 rounded-xl bg-white/10 border backdrop-blur-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 pr-12 ${
-                    getFieldError("password")
-                      ? "border-red-500 focus:border-red-500"
-                      : "border-white/20 focus:border-blue-500"
-                  }`}
+                  className={`w-full px-4 py-3 rounded-xl bg-white border transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-600 pr-12 ${
+ getFieldError("password")
+ ? "border-red-500 focus:border-red-500"
+ : "border-gray-300 focus:border-brand-600"
+ }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-300 hover:text-white transition-colors"
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-gray-900 transition-colors"
                 >
                   {showPassword ? (
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -256,7 +238,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                 </button>
               </div>
               {getFieldError("password") && (
-                <p className="text-sm text-red-400 flex items-center gap-1">
+                <p className="text-sm text-red-700 flex items-center gap-1">
                   <span className="text-lg">⚠️</span>
                   {getFieldError("password")}
                 </p>
@@ -266,15 +248,15 @@ const handleSubmit = async (e: React.FormEvent) => {
               {passwordStrength && (
                 <div className="mt-3">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium text-white">Password Strength</span>
+                    <span className="text-sm font-medium text-gray-900">Password Strength</span>
                     <span className={`text-sm font-medium ${
-                      passwordStrength.score <= 2 ? 'text-red-400' :
-                      passwordStrength.score <= 4 ? 'text-yellow-400' : 'text-green-400'
-                    }`}>
+ passwordStrength.score <= 2 ? 'text-red-700' :
+ passwordStrength.score <= 4 ? 'text-yellow-400' : 'text-green-400'
+ }`}>
                       {passwordStrength.label}
                     </span>
                   </div>
-                  <div className="h-2 bg-white/20 rounded-full overflow-hidden">
+                  <div className="h-2 bg-gray-50 rounded-full overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${(passwordStrength.score / 5) * 100}%` }}
@@ -285,7 +267,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   {passwordStrength.suggestions.length > 0 && (
                     <div className="mt-2 space-y-1">
                       {passwordStrength.suggestions.map((suggestion, index) => (
-                        <p key={index} className="text-xs text-gray-300 flex items-center gap-1">
+                        <p key={index} className="text-xs text-gray-600 flex items-center gap-1">
                           <span className="text-yellow-400">•</span>
                           {suggestion}
                         </p>
@@ -298,7 +280,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             {/* Confirm Password Input */}
             <div className="space-y-2">
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-white">
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-900">
                 Confirm Password
               </label>
               <div className="relative">
@@ -309,16 +291,16 @@ const handleSubmit = async (e: React.FormEvent) => {
                   value={formData.confirmPassword}
                   onChange={handleInputChange}
                   placeholder="••••••••"
-                  className={`w-full px-4 py-3 rounded-xl bg-white/10 border backdrop-blur-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 pr-12 ${
-                    getFieldError("confirmPassword")
-                      ? "border-red-500 focus:border-red-500"
-                      : "border-white/20 focus:border-blue-500"
-                  }`}
+                  className={`w-full px-4 py-3 rounded-xl bg-white border transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-600 pr-12 ${
+ getFieldError("confirmPassword")
+ ? "border-red-500 focus:border-red-500"
+ : "border-gray-300 focus:border-brand-600"
+ }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-300 hover:text-white transition-colors"
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-gray-900 transition-colors"
                 >
                   {showConfirmPassword ? (
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -348,7 +330,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                 </button>
               </div>
 {getFieldError("confirmPassword") && (
-                 <p className="text-sm text-red-400 flex items-center gap-1">
+                 <p className="text-sm text-red-700 flex items-center gap-1">
                    <span className="text-lg">⚠️</span>
                    {getFieldError("confirmPassword")}
                  </p>
@@ -357,7 +339,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             {/* Phone Input */}
             <div className="space-y-2">
-              <label htmlFor="phone" className="block text-sm font-medium text-white">
+              <label htmlFor="phone" className="block text-sm font-medium text-gray-900">
                 Phone Number
               </label>
               <input
@@ -367,14 +349,14 @@ const handleSubmit = async (e: React.FormEvent) => {
                 value={formData.phone}
                 onChange={handleInputChange}
                 placeholder="+1234567890"
-                className={`w-full px-4 py-3 rounded-xl bg-white/10 border backdrop-blur-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                  getFieldError("phone")
-                    ? "border-red-500 focus:border-red-500"
-                    : "border-white/20 focus:border-blue-500"
-                }`}
+                className={`w-full px-4 py-3 rounded-xl bg-white border transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-600 ${
+ getFieldError("phone")
+ ? "border-red-500 focus:border-red-500"
+ : "border-gray-300 focus:border-brand-600"
+ }`}
               />
               {getFieldError("phone") && (
-                <p className="text-sm text-red-400 flex items-center gap-1">
+                <p className="text-sm text-red-700 flex items-center gap-1">
                   <span className="text-lg">⚠️</span>
                   {getFieldError("phone")}
                 </p>
@@ -383,8 +365,8 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             {/* Error Message */}
             {error && (
-              <div className="p-4 bg-red-500/10 border border-red-500/50 rounded-xl">
-                <p className="text-sm text-red-400 flex items-center gap-2">
+              <div className="p-4 bg-red-50 border border-red-200 rounded-xl">
+                <p className="text-sm text-red-700 flex items-center gap-2">
                   <span className="text-lg">⚠️</span>
                   {error}
                 </p>
@@ -397,11 +379,11 @@ const handleSubmit = async (e: React.FormEvent) => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               disabled={isLoading}
-              className="w-full px-6 py-4 font-semibold text-white transition-all duration-300 bg-linear-to-r from-blue-600 to-blue-700 rounded-2xl hover:from-blue-700 hover:to-blue-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-black/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full px-6 py-4 font-semibold text-white transition-all duration-300 bg-linear-to-r from-brand-700 to-brand-800 rounded-card hover:from-brand-800 hover:to-brand-900 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2 focus:ring-offset-white disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
-                  <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <svg className="animate-spin h-5 w-5 text-gray-900" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                   </svg>
@@ -420,11 +402,11 @@ const handleSubmit = async (e: React.FormEvent) => {
             transition={{ duration: 0.6, delay: 0.6 }}
             className="mt-6 text-center"
           >
-            <p className="text-gray-300">
+            <p className="text-gray-600">
               Already have an account?{" "}
               <Link
                 href="/login"
-                className="text-blue-400 hover:text-blue-300 font-medium transition-colors"
+                className="text-brand-700 hover:text-brand-800 font-medium transition-colors"
               >
                 Sign In
               </Link>
@@ -432,20 +414,6 @@ const handleSubmit = async (e: React.FormEvent) => {
           </motion.div>
         </div>
       </motion.div>
-
-      {/* Animated Background Elements */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.3 }}
-        transition={{ duration: 1, delay: 0.5 }}
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl"
-      />
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.2 }}
-        transition={{ duration: 1, delay: 0.7 }}
-        className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl"
-      />
       </div>
       <Footer />
     </>

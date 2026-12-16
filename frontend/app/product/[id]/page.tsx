@@ -138,7 +138,7 @@ export default function ProductDetailPage() {
         <Navbar />
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-600 mx-auto mb-4"></div>
             <p className="text-gray-600">Loading product...</p>
           </div>
         </div>
@@ -157,7 +157,7 @@ export default function ProductDetailPage() {
             <p className="text-gray-600 mb-4">{error || "Product not found"}</p>
             <button
               onClick={() => router.back()}
-              className="text-blue-600 hover:text-blue-700 underline"
+              className="text-brand-700 hover:text-brand-800 underline"
             >
               Go Back
             </button>
@@ -178,14 +178,14 @@ export default function ProductDetailPage() {
           <div className="mb-4 text-sm text-gray-500">
             <button 
               onClick={() => router.push("/")}
-              className="hover:text-blue-600"
+              className="hover:text-brand-700"
             >
               Home
             </button>
             <span className="mx-2">/</span>
             <button 
               onClick={() => router.push("/all-products")}
-              className="hover:text-blue-600"
+              className="hover:text-brand-700"
             >
               Products
             </button>
@@ -233,7 +233,7 @@ export default function ProductDetailPage() {
                         key={index}
                         onClick={() => setSelectedImage(index)}
                         className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 ${
-                          selectedImage === index ? "border-blue-600" : "border-gray-200"
+                          selectedImage === index ? "border-brand-600" : "border-gray-200"
                         }`}
                       >
                         <img
@@ -292,7 +292,7 @@ export default function ProductDetailPage() {
                   </div>
                   {product.isImported && (
                     <div className="flex items-center gap-1">
-                      <span className="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded">Imported</span>
+                      <span className="bg-brand-100 text-brand-800 text-xs px-2 py-0.5 rounded">Imported</span>
                     </div>
                   )}
                 </div>
@@ -369,7 +369,7 @@ export default function ProductDetailPage() {
                 {/* Delivery Info */}
                 <div className="border-t border-gray-200 pt-4 space-y-2 text-sm">
                   <div className="flex items-center gap-2 text-gray-700">
-                    <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
                     </svg>
                     <span>Free Delivery on orders above ₹500</span>
@@ -407,7 +407,7 @@ export default function ProductDetailPage() {
                     onClick={() => setActiveTab(tab.key as typeof activeTab)}
                     className={`px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap transition-colors ${
                       activeTab === tab.key
-                        ? "bg-blue-600 text-white"
+                        ? "bg-brand-700 text-white"
                         : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                     }`}
                   >
@@ -419,24 +419,24 @@ export default function ProductDetailPage() {
               {/* Tab Content */}
               <div className="bg-gray-50 rounded-lg p-4 md:p-6">
                 {activeTab === "description" && (
-                  <div className="prose max-w-none">
-                    <p className="text-gray-700 whitespace-pre-line">
+                  <div className="max-w-prose">
+                    <p className="text-gray-700 leading-relaxed whitespace-pre-line">
                       {product.description || "No description available."}
                     </p>
                   </div>
                 )}
                 
                 {activeTab === "howToUse" && (
-                  <div className="prose max-w-none">
-                    <p className="text-gray-700 whitespace-pre-line">
+                  <div className="max-w-prose">
+                    <p className="text-gray-700 leading-relaxed whitespace-pre-line">
                       {product.howToUse || "No usage instructions available."}
                     </p>
                   </div>
                 )}
                 
                 {activeTab === "whenToUse" && (
-                  <div className="prose max-w-none">
-                    <p className="text-gray-700 whitespace-pre-line">
+                  <div className="max-w-prose">
+                    <p className="text-gray-700 leading-relaxed whitespace-pre-line">
                       {product.whenToUse || "No timing information available."}
                     </p>
                   </div>

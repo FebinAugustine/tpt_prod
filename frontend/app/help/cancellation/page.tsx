@@ -33,8 +33,8 @@ export default function CancellationPage() {
               <h2 className="text-xl font-semibold text-gray-900 mb-3">
                 Cancellation Timeframe
               </h2>
-              <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl">
-                <p className="text-blue-800 font-medium">
+              <div className="p-4 bg-brand-50 border border-brand-200 rounded-xl">
+                <p className="text-brand-900 font-medium">
                   Orders can be cancelled within 1 hour of placing the order, before it enters the processing stage.
                 </p>
               </div>

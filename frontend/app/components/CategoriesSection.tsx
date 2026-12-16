@@ -141,7 +141,7 @@ export default function CategoriesSection({ className = "" }: CategoriesSectionP
           <p className="text-gray-500 mb-2 text-sm">Unable to load categories</p>
           <button
             onClick={fetchCategories}
-            className="text-blue-600 hover:text-blue-700 text-xs underline"
+            className="text-brand-700 hover:text-brand-800 text-xs underline"
           >
             Try again
           </button>

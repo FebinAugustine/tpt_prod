@@ -101,7 +101,7 @@ export default function ProductSearchBox({ initialQuery = "", onNavigate, classN
           aria-autocomplete="list"
           aria-controls={listId}
           aria-expanded={showPanel}
-          className="block w-full pl-4 pr-11 py-2.5 bg-white/10 border border-white/20 rounded-full text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 [&::-webkit-search-cancel-button]:hidden"
+          className="block w-full pl-4 pr-11 py-2.5 bg-white/10 border border-white/20 rounded-full text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition-all duration-200 [&::-webkit-search-cancel-button]:hidden"
         />
         <button
           type="submit"
@@ -166,7 +166,7 @@ export default function ProductSearchBox({ initialQuery = "", onNavigate, classN
               e.preventDefault();
               goToResults();
             }}
-            className="w-full px-4 py-2.5 text-sm font-medium text-blue-600 bg-gray-50 hover:bg-gray-100 border-t border-gray-200 text-left"
+            className="w-full px-4 py-2.5 text-sm font-medium text-brand-700 bg-gray-50 hover:bg-gray-100 border-t border-gray-200 text-left"
           >
             See all results for &ldquo;{trimmed}&rdquo;
           </button>

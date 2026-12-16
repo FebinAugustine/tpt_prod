@@ -36,7 +36,7 @@ export default function CartPage() {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center">
         <div className="text-gray-600 text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-600 mx-auto mb-4"></div>
           <p>Loading...</p>
         </div>
       </div>
@@ -84,7 +84,7 @@ export default function CartPage() {
               <p className="text-gray-500 mb-6">Add items to your cart to see them here</p>
               <button
                 onClick={() => router.push("/")}
-                className="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors"
+                className="px-6 py-3 bg-brand-700 hover:bg-brand-800 text-white font-medium rounded-lg transition-colors"
               >
                 Browse Products
               </button>
@@ -127,7 +127,7 @@ export default function CartPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between gap-2">
                         <h3 
-                          className="text-gray-900 font-semibold line-clamp-2 cursor-pointer hover:text-red-600 transition-colors"
+                          className="text-gray-900 font-semibold line-clamp-2 cursor-pointer hover:text-brand-700 transition-colors"
                           onClick={() => router.push(`/product/${item._id}`)}
                         >
                           {item.name}
@@ -238,7 +238,7 @@ export default function CartPage() {
 
                   <button
                     onClick={() => router.push("/checkout")}
-                    className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors"
+                    className="w-full py-3 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-colors"
                   >
                     Proceed to Checkout
                   </button>

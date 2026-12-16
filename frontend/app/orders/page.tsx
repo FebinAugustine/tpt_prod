@@ -100,7 +100,7 @@ export default function OrdersPage() {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center">
         <div className="text-gray-600 text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-600 mx-auto mb-4"></div>
           <p>Loading...</p>
         </div>
       </div>
@@ -143,7 +143,7 @@ export default function OrdersPage() {
               <p className="text-gray-500 mb-6">Start shopping to see your orders here</p>
               <button
                 onClick={() => router.push("/")}
-                className="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors"
+                className="px-6 py-3 bg-brand-700 hover:bg-brand-800 text-white font-medium rounded-lg transition-colors"
               >
                 Browse Products
               </button>

@@ -1,25 +1,30 @@
 'use client';
 
+import Link from "next/link";
+import { buttonClasses } from "./components/ui/Button";
+
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 via-purple-900 to-black">
-      <div className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-8 max-w-md w-full mx-4 text-center">
-        <div className="w-20 h-20 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
-          <svg className="w-10 h-10 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <main className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+      <div className="w-full max-w-md rounded-card border border-gray-200 bg-white p-8 text-center shadow-card">
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-50">
+          <svg className="h-8 w-8 text-red-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold text-white mb-2">Something went wrong</h1>
-        <p className="text-gray-300 mb-6">
+        <h1 className="text-h2 font-bold text-gray-900">Something went wrong</h1>
+        <p className="mt-3 text-gray-600">
           {error?.message || 'An unexpected error occurred while loading this page.'}
         </p>
-        <button
-          onClick={() => reset()}
-          className="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl transition-colors"
-        >
-          Try Again
-        </button>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <button type="button" onClick={() => reset()} className={buttonClasses({ variant: "primary" })}>
+            Try again
+          </button>
+          <Link href="/" className={buttonClasses({ variant: "secondary" })}>
+            Go to the store
+          </Link>
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

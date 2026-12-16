@@ -9,6 +9,7 @@ import { useHorizontalScroll } from "../hooks/useHorizontalScroll";
 import WishlistButton from "./WishlistButton";
 import CartButton from "./CartButton";
 import Price, { DiscountBadge } from "./Price";
+import { cartLinePrice } from "../utils/pricing";
 
 // Product interface matching the backend schema
 export interface Product {
@@ -116,7 +117,7 @@ export default function PopularProductsSection({ isVerified, className = "" }: P
           <p className="text-gray-500 mb-2">Unable to load products</p>
           <button
             onClick={fetchProducts}
-            className="text-blue-600 hover:text-blue-700 text-sm underline"
+            className="text-brand-700 hover:text-brand-800 text-sm underline"
           >
             Try again
           </button>
@@ -267,8 +268,7 @@ export default function PopularProductsSection({ isVerified, className = "" }: P
                     product={{
                       _id: product._id,
                       name: product.name,
-                      price: product.price,
-                      offerPrice: product.offerPrice,
+                      ...cartLinePrice(product, isVerified),
                       images: product.images,
                       inStock: product.inStock,
                       weight: product.weight,

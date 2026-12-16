@@ -92,7 +92,7 @@ export default function OfferCardsSection({ className = "" }: OfferCardsSectionP
           <p className="text-gray-500 mb-2">Unable to load offers</p>
           <button
             onClick={fetchOfferCards}
-            className="text-blue-600 hover:text-blue-700 text-sm underline"
+            className="text-brand-700 hover:text-brand-800 text-sm underline"
           >
             Try again
           </button>

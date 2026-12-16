@@ -193,7 +193,7 @@ export default function CheckoutPage() {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center">
         <div className="text-gray-600 text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-600 mx-auto mb-4"></div>
           <p>Loading...</p>
         </div>
       </div>
@@ -225,16 +225,16 @@ export default function CheckoutPage() {
           {/* Progress Steps */}
           <div className="flex items-center justify-center mb-8">
             <div className="flex items-center">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold ${step >= 1 ? 'bg-red-600 text-white' : 'bg-gray-200 text-gray-500'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold ${step >= 1 ? 'bg-brand-700 text-white' : 'bg-gray-200 text-gray-500'}`}>
                 1
               </div>
               <span className={`ml-2 ${step >= 1 ? 'text-gray-900' : 'text-gray-500'}`}>Shipping</span>
             </div>
             <div className="w-16 h-1 bg-gray-200 mx-4">
-              <div className={`h-full bg-red-600 transition-all ${step === 2 ? 'w-full' : 'w-0'}`}></div>
+              <div className={`h-full bg-brand-700 transition-all ${step === 2 ? 'w-full' : 'w-0'}`}></div>
             </div>
             <div className="flex items-center">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold ${step === 2 ? 'bg-red-600 text-white' : 'bg-gray-200 text-gray-500'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold ${step === 2 ? 'bg-brand-700 text-white' : 'bg-gray-200 text-gray-500'}`}>
                 2
               </div>
               <span className={`ml-2 ${step === 2 ? 'text-gray-900' : 'text-gray-500'}`}>Payment</span>
@@ -255,7 +255,7 @@ export default function CheckoutPage() {
                     setShowAddressForm(!showAddressForm);
                     setSelectedAddressId(null);
                   }}
-                  className="text-sm text-red-600 hover:text-red-700 font-medium"
+                  className="text-sm text-brand-700 hover:text-brand-800 font-medium"
                 >
                   {showAddressForm ? 'Select Saved Address' : 'Enter New Address'}
                 </button>
@@ -268,7 +268,7 @@ export default function CheckoutPage() {
                       key={addr._id}
                       className={`flex items-start p-4 border-2 rounded-lg cursor-pointer transition-all ${
                         selectedAddressId === addr._id
-                          ? 'border-red-600 bg-red-50'
+                          ? 'border-brand-600 bg-red-50'
                           : 'border-gray-200 hover:border-gray-300'
                       }`}
                     >
@@ -284,7 +284,7 @@ export default function CheckoutPage() {
                         <div className="flex items-center gap-2">
                           <span className="font-medium text-gray-900">{addr.label}</span>
                           {addr.isDefault && (
-                            <span className="px-2 py-0.5 bg-red-100 text-red-600 text-xs font-medium rounded">
+                            <span className="px-2 py-0.5 bg-brand-100 text-brand-800 text-xs font-medium rounded">
                               Default
                             </span>
                           )}
@@ -306,7 +306,7 @@ export default function CheckoutPage() {
                       required
                       value={shippingAddress.fullName}
                       onChange={(e) => setShippingAddress({ ...shippingAddress, fullName: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-gray-900"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                     />
                   </div>
                   <div>
@@ -316,7 +316,7 @@ export default function CheckoutPage() {
                       required
                       value={shippingAddress.phone}
                       onChange={(e) => setShippingAddress({ ...shippingAddress, phone: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-gray-900"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                     />
                   </div>
                   <div>
@@ -326,7 +326,7 @@ export default function CheckoutPage() {
                       rows={3}
                       value={shippingAddress.address}
                       onChange={(e) => setShippingAddress({ ...shippingAddress, address: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-gray-900"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
@@ -337,7 +337,7 @@ export default function CheckoutPage() {
                         required
                         value={shippingAddress.city}
                         onChange={(e) => setShippingAddress({ ...shippingAddress, city: e.target.value })}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-gray-900"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                       />
                     </div>
                     <div>
@@ -347,7 +347,7 @@ export default function CheckoutPage() {
                         required
                         value={shippingAddress.state}
                         onChange={(e) => setShippingAddress({ ...shippingAddress, state: e.target.value })}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-gray-900"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                       />
                     </div>
                   </div>
@@ -358,12 +358,12 @@ export default function CheckoutPage() {
                       required
                       value={shippingAddress.pincode}
                       onChange={(e) => setShippingAddress({ ...shippingAddress, pincode: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-gray-900"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+                    className="w-full py-3 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
                     disabled={!canProceedFromShipping}
                   >
                     Continue to Payment
@@ -375,7 +375,7 @@ export default function CheckoutPage() {
                 <button
                   onClick={handleAddressSubmit}
                   disabled={!selectedAddressId}
-                  className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+                  className="w-full py-3 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
                 >
                   Continue to Payment
                 </button>
@@ -386,7 +386,7 @@ export default function CheckoutPage() {
                   onClick={() => {
                     setShowAddressForm(true);
                   }}
-                  className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors"
+                  className="w-full py-3 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-colors"
                 >
                   Add Shipping Address
                 </button>
@@ -422,7 +422,7 @@ export default function CheckoutPage() {
               <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
                 <div className="flex justify-between items-center mb-4">
                   <h2 className="text-lg font-semibold text-gray-900">Shipping Address</h2>
-                  <button onClick={() => setStep(1)} className="text-red-600 text-sm hover:underline">Edit</button>
+                  <button onClick={() => setStep(1)} className="text-brand-700 text-sm hover:underline">Edit</button>
                 </div>
                 <p className="text-gray-600">{shippingAddress.fullName}</p>
                 <p className="text-gray-600">{shippingAddress.address}</p>
@@ -435,7 +435,7 @@ export default function CheckoutPage() {
                 <h2 className="text-lg font-semibold text-gray-900 mb-4">Payment Method</h2>
                 
                 <div className="space-y-3">
-                  <label className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all ${paymentMethod === 'upi' ? 'border-red-600 bg-red-50' : 'border-gray-200 hover:border-gray-300'}`}>
+                  <label className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all ${paymentMethod === 'upi' ? 'border-brand-600 bg-red-50' : 'border-gray-200 hover:border-gray-300'}`}>
                     <input
                       type="radio"
                       name="paymentMethod"
@@ -445,7 +445,7 @@ export default function CheckoutPage() {
                       className="sr-only"
                     />
                     <div className="flex items-center justify-center w-6 h-6 rounded-full border-2 mr-4">
-                      {paymentMethod === 'upi' && <div className="w-3 h-3 rounded-full bg-red-600"></div>}
+                      {paymentMethod === 'upi' && <div className="w-3 h-3 rounded-full bg-brand-700"></div>}
                     </div>
                     <div className="flex-1">
                       <p className="font-medium text-gray-900">UPI QR Code</p>
@@ -453,7 +453,7 @@ export default function CheckoutPage() {
                     </div>
                   </label>
 
-                  <label className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all ${paymentMethod === 'razorpay' ? 'border-red-600 bg-red-50' : 'border-gray-200 hover:border-gray-300'}`}>
+                  <label className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all ${paymentMethod === 'razorpay' ? 'border-brand-600 bg-red-50' : 'border-gray-200 hover:border-gray-300'}`}>
                     <input
                       type="radio"
                       name="paymentMethod"
@@ -463,7 +463,7 @@ export default function CheckoutPage() {
                       className="sr-only"
                     />
                     <div className="flex items-center justify-center w-6 h-6 rounded-full border-2 mr-4">
-                      {paymentMethod === 'razorpay' && <div className="w-3 h-3 rounded-full bg-red-600"></div>}
+                      {paymentMethod === 'razorpay' && <div className="w-3 h-3 rounded-full bg-brand-700"></div>}
                     </div>
                     <div className="flex-1">
                       <p className="font-medium text-gray-900">Razorpay</p>
@@ -509,7 +509,7 @@ export default function CheckoutPage() {
                                 value={upiDetails.transactionId}
                                 onChange={(e) => setUpiDetails({ ...upiDetails, transactionId: e.target.value })}
                                 placeholder="Enter transaction ID from your UPI app"
-                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-sm text-gray-900"
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-sm text-gray-900"
                               />
                             </div>
                             <div>
@@ -519,7 +519,7 @@ export default function CheckoutPage() {
                                 value={upiDetails.referenceNo}
                                 onChange={(e) => setUpiDetails({ ...upiDetails, referenceNo: e.target.value })}
                                 placeholder="Any reference note"
-                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-sm text-gray-900"
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-sm text-gray-900"
                               />
                             </div>
                           </div>
@@ -541,7 +541,7 @@ export default function CheckoutPage() {
                                 value={upiDetails.transactionId}
                                 onChange={(e) => setUpiDetails({ ...upiDetails, transactionId: e.target.value })}
                                 placeholder="Enter transaction ID from your UPI app"
-                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-sm text-gray-900"
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-sm text-gray-900"
                               />
                             </div>
                             <div>
@@ -551,7 +551,7 @@ export default function CheckoutPage() {
                                 value={upiDetails.referenceNo}
                                 onChange={(e) => setUpiDetails({ ...upiDetails, referenceNo: e.target.value })}
                                 placeholder="Any reference note"
-                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-sm text-gray-900"
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-sm text-gray-900"
                               />
                             </div>
                           </div>
@@ -566,7 +566,7 @@ export default function CheckoutPage() {
               <button
                 onClick={handlePlaceOrder}
                 disabled={isLoading || !canPlaceOrder}
-                className="w-full py-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+                className="w-full py-4 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
                   <span className="flex items-center justify-center gap-2">

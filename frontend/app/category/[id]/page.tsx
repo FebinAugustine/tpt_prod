@@ -172,7 +172,7 @@ export default function CategoryProductsPage() {
         <Navbar />
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-600 mx-auto mb-4"></div>
             <p className="text-gray-600">Loading products...</p>
           </div>
         </div>
@@ -191,7 +191,7 @@ export default function CategoryProductsPage() {
             <p className="text-gray-600 mb-4">{error}</p>
             <button
               onClick={() => router.back()}
-              className="text-blue-600 hover:text-blue-700 underline"
+              className="text-brand-700 hover:text-brand-800 underline"
             >
               Go Back
             </button>
@@ -212,14 +212,14 @@ export default function CategoryProductsPage() {
           <div className="mb-4 text-sm text-gray-500">
             <button 
               onClick={() => router.push("/")}
-              className="hover:text-blue-600"
+              className="hover:text-brand-700"
             >
               Home
             </button>
             <span className="mx-2">/</span>
             <button 
               onClick={() => router.push("/all-categories")}
-              className="hover:text-blue-600"
+              className="hover:text-brand-700"
             >
               Categories
             </button>
@@ -244,7 +244,7 @@ export default function CategoryProductsPage() {
           {sortedProducts.length > 0 && (
             <div className="mb-6 flex flex-wrap items-center gap-4">
               <span className="text-sm text-gray-600">Sort by:</span>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible">
                 {[
                   { key: "popular", label: "Popular" },
                   { key: "newest", label: "Newest" },
@@ -254,9 +254,10 @@ export default function CategoryProductsPage() {
                   <button
                     key={option.key}
                     onClick={() => setSortBy(option.key as SortOption)}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    aria-pressed={sortBy === option.key}
+                    className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                       sortBy === option.key
-                        ? "bg-blue-600 text-white"
+                        ? "bg-brand-700 text-white"
                         : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-50"
                     }`}
                   >
@@ -276,7 +277,7 @@ export default function CategoryProductsPage() {
               <p className="text-gray-600 text-lg">No products found in this category</p>
               <button
                 onClick={() => router.push("/all-categories")}
-                className="mt-4 text-blue-600 hover:text-blue-700 font-medium"
+                className="mt-4 text-brand-700 hover:text-brand-800 font-medium"
               >
                 Browse other categories
               </button>
@@ -325,7 +326,7 @@ export default function CategoryProductsPage() {
                   <div className="p-3">
                     {/* Product Name */}
                     <h3 
-                      className="text-gray-900 text-sm font-medium mb-1 line-clamp-2 cursor-pointer hover:text-blue-600 transition-colors"
+                      className="text-gray-900 text-sm font-medium mb-1 line-clamp-2 cursor-pointer hover:text-brand-700 transition-colors"
                       onClick={() => router.push(`/product/${product._id}`)}
                     >
                       {product.name}

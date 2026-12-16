@@ -84,7 +84,7 @@ export default async function CareersPage() {
                           <p className="text-sm text-gray-500">{job.department}</p>
                         </div>
                         <div className="flex flex-wrap gap-2">
-                          <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">
+                          <span className="px-2 py-1 bg-brand-100 text-brand-800 text-xs rounded-full">
                             {job.type}
                           </span>
                           <span className="px-2 py-1 bg-gray-200 text-gray-700 text-xs rounded-full">
@@ -100,7 +100,7 @@ export default async function CareersPage() {
                           </span>
                         ))}
                       </div>
-                      <button className="mt-4 px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                      <button className="mt-4 px-4 py-2 bg-brand-700 text-white text-sm rounded-lg hover:bg-brand-800 transition-colors">
                         Apply Now
                       </button>
                     </div>
@@ -117,13 +117,13 @@ export default async function CareersPage() {
               <h2 className="text-xl font-semibold text-gray-900 mb-4">
                 How to Apply
               </h2>
-              <div className="p-6 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl text-white">
+              <div className="p-6 bg-gradient-to-r from-brand-700 to-brand-700 rounded-xl text-white">
                 <p className="mb-4">
                   Interested in joining The Power Trainer? Send us your resume and we&apos;ll get in touch!
                 </p>
                 <a
                   href="mailto:supporttpt@gmail.com"
-                  className="inline-block px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition-colors"
+                  className="inline-block px-6 py-3 bg-white text-brand-700 font-semibold rounded-lg hover:bg-brand-50 transition-colors"
                 >
                   Send Your Resume
                 </a>

@@ -86,7 +86,7 @@ export default async function PressPage() {
               <div className="space-y-4">
                 {pressReleases.map((release) => (
                   <div key={release.title} className="p-5 bg-gray-50 rounded-xl border border-gray-200">
-                    <span className="text-xs text-blue-600 font-medium">{release.date}</span>
+                    <span className="text-xs text-brand-700 font-medium">{release.date}</span>
                     <h3 className="font-semibold text-gray-900 mt-1">{release.title}</h3>
                     <p className="text-sm text-gray-600 mt-2">{release.description}</p>
                   </div>
@@ -127,7 +127,7 @@ export default async function PressPage() {
                       <p className="font-medium text-gray-900 text-sm">{asset.name}</p>
                       <p className="text-xs text-gray-500">{asset.size}</p>
                     </div>
-                    <button className="px-3 py-1.5 bg-blue-600 text-white text-xs rounded-lg hover:bg-blue-700 transition-colors">
+                    <button className="px-3 py-1.5 bg-brand-700 text-white text-xs rounded-lg hover:bg-brand-800 transition-colors">
                       Download
                     </button>
                   </div>

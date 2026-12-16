@@ -47,7 +47,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="space-y-3">
               <button
                 onClick={this.handleRetry}
-                className="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors"
+                className="w-full px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-colors"
               >
                 Try Again
               </button>

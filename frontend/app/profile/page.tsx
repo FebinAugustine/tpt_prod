@@ -160,7 +160,7 @@ const UserProfile = () => {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center">
         <div className="text-gray-600 text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-600 mx-auto mb-4"></div>
           <p>Loading...</p>
         </div>
       </div>
@@ -457,7 +457,7 @@ const UserProfile = () => {
             {/* Profile Card */}
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 text-center mb-6">
               {/* Avatar */}
-              <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold">
+              <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white text-3xl font-bold">
                 {user.fullName?.charAt(0)?.toUpperCase() || 'U'}
               </div>
               
@@ -512,7 +512,7 @@ const UserProfile = () => {
                     onClick={() => setActiveTab(tab.id)}
                     className={`flex-1 min-w-fit px-6 py-4 text-sm font-medium transition-all duration-200 border-b-2 whitespace-nowrap ${
                       activeTab === tab.id
-                        ? 'border-blue-600 text-blue-600 bg-blue-50/50'
+                        ? 'border-brand-600 text-brand-700 bg-brand-50/50'
                         : 'border-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-50'
                     }`}
                   >
@@ -540,7 +540,7 @@ const UserProfile = () => {
                            });
                            setIsEditing(true);
                          }}
-                         className="px-4 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors"
+                         className="px-4 py-2 text-sm font-medium text-brand-700 hover:text-brand-800 border border-brand-600 rounded-lg hover:bg-brand-50 transition-colors"
                        >
                          Edit Profile
                        </button>
@@ -557,7 +557,7 @@ const UserProfile = () => {
                               name="fullName"
                               value={formData.fullName}
                               onChange={handleInputChange}
-                              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-black"
+                              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent text-black"
                             />
                           </div>
                           <div>
@@ -567,7 +567,7 @@ const UserProfile = () => {
                               name="email"
                               value={formData.email}
                               onChange={handleInputChange}
-                              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-black"
+                              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent text-black"
                             />
                           </div>
                           <div>
@@ -577,14 +577,14 @@ const UserProfile = () => {
                               name="phone"
                               value={formData.phone}
                               onChange={handleInputChange}
-                              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-black"
+                              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent text-black"
                             />
                           </div>
                        </div>
 <div className="flex gap-3">
                           <button
                             onClick={handleSaveProfile}
-                            className="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+                            className="px-6 py-2 bg-brand-700 text-white font-medium rounded-lg hover:bg-brand-800 transition-colors"
                           >
                             Save Changes
                           </button>
@@ -657,7 +657,7 @@ const UserProfile = () => {
                       <p className="text-gray-500 mb-4">Please try again</p>
                       <button
                         onClick={fetchOrders}
-                        className="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+                        className="px-6 py-2 bg-brand-700 text-white font-medium rounded-lg hover:bg-brand-800 transition-colors"
                       >
                         Retry
                       </button>
@@ -673,7 +673,7 @@ const UserProfile = () => {
                       <p className="text-gray-500 mb-4">Start shopping to see your orders here</p>
                       <button
                         onClick={() => router.push('/')}
-                        className="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+                        className="px-6 py-2 bg-brand-700 text-white font-medium rounded-lg hover:bg-brand-800 transition-colors"
                       >
                         Browse Products
                       </button>
@@ -743,7 +743,7 @@ const UserProfile = () => {
                             </div>
                             <button
                               onClick={() => router.push(`/orders/${order._id}`)}
-                              className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+                              className="text-sm text-brand-700 hover:text-brand-800 font-medium"
                             >
                               View Details
                             </button>
@@ -785,7 +785,7 @@ const UserProfile = () => {
                       <p className="text-gray-500 mb-4">Save items you love to your wishlist</p>
                       <button
                         onClick={() => router.push('/')}
-                        className="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+                        className="px-6 py-2 bg-brand-700 text-white font-medium rounded-lg hover:bg-brand-800 transition-colors"
                       >
                         Explore Products
                       </button>
@@ -820,7 +820,7 @@ const UserProfile = () => {
                             {/* Product Info */}
                             <div className="flex-1 min-w-0">
                               <h4 
-                                className="text-sm font-semibold text-gray-900 line-clamp-2 cursor-pointer hover:text-blue-600 transition-colors mb-1"
+                                className="text-sm font-semibold text-gray-900 line-clamp-2 cursor-pointer hover:text-brand-700 transition-colors mb-1"
                                 onClick={() => router.push(`/product/${item._id}`)}
                               >
                                 {item.name}
@@ -869,7 +869,7 @@ const UserProfile = () => {
                     <h3 className="text-lg font-bold text-gray-900">Saved Addresses</h3>
                   <button
                     onClick={() => handleOpenModal()}
-                    className="px-4 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors flex items-center gap-1"
+                    className="px-4 py-2 text-sm font-medium text-brand-700 hover:text-brand-800 border border-brand-600 rounded-lg hover:bg-brand-50 transition-colors flex items-center gap-1"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -901,7 +901,7 @@ const UserProfile = () => {
                       <p className="text-gray-500 mb-4">Please try again</p>
                       <button
                         onClick={fetchAddresses}
-                        className="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+                        className="px-6 py-2 bg-brand-700 text-white font-medium rounded-lg hover:bg-brand-800 transition-colors"
                       >
                         Retry
                       </button>
@@ -918,7 +918,7 @@ const UserProfile = () => {
                       <p className="text-gray-500 mb-4">Add a delivery address to speed up checkout</p>
                       <button
                         onClick={() => handleOpenModal()}
-                        className="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+                        className="px-6 py-2 bg-brand-700 text-white font-medium rounded-lg hover:bg-brand-800 transition-colors"
                       >
                         Add Your First Address
                       </button>
@@ -932,13 +932,13 @@ const UserProfile = () => {
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: index * 0.05 }}
                           className={`bg-white border rounded-xl p-6 transition-all hover:shadow-md ${
-                            address.isDefault ? 'border-blue-500 ring-1 ring-blue-500' : 'border-gray-200'
+                            address.isDefault ? 'border-brand-600 ring-1 ring-brand-600' : 'border-gray-200'
                           }`}
                         >
                           {/* Default Badge */}
                           {address.isDefault && (
                             <div className="flex items-center justify-end mb-2">
-                              <span className="px-2 py-1 text-xs font-semibold bg-blue-100 text-blue-700 rounded-full">
+                              <span className="px-2 py-1 text-xs font-semibold bg-brand-100 text-brand-800 rounded-full">
                                 Default
                               </span>
                             </div>
@@ -958,7 +958,7 @@ const UserProfile = () => {
                           <div className="flex items-center gap-3 mt-4 pt-4 border-t border-gray-100">
                               <button
                                 onClick={() => handleOpenModal(address)}
-                                className="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1"
+                                className="text-sm text-brand-700 hover:text-brand-800 font-medium flex items-center gap-1"
                               >
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -1022,7 +1022,7 @@ const UserProfile = () => {
                              onChange={(e) => handlePasswordInputChange('currentPassword', e.target.value)}
                              placeholder="••••••••"
                              required
-                             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent text-gray-900"
                            />
                          </div>
                          <div></div>
@@ -1037,7 +1037,7 @@ const UserProfile = () => {
                              onChange={(e) => handlePasswordInputChange('newPassword', e.target.value)}
                              placeholder="••••••••"
                              required
-                             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent text-gray-900"
                            />
                            {/* Password Strength Indicator */}
                            {passwordStrength && passwordData.newPassword && (
@@ -1083,7 +1083,7 @@ const UserProfile = () => {
                              onChange={(e) => handlePasswordInputChange('confirmPassword', e.target.value)}
                              placeholder="••••••••"
                              required
-                             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent text-gray-900"
                            />
                            {passwordData.confirmPassword && passwordData.newPassword !== passwordData.confirmPassword && (
                              <p className="mt-1 text-xs text-red-500">Passwords do not match</p>
@@ -1095,7 +1095,7 @@ const UserProfile = () => {
                          <button
                            onClick={handlePasswordChange}
                            disabled={isChangingPassword}
-                           className="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 flex items-center gap-2"
+                           className="px-6 py-2 bg-brand-700 text-white font-medium rounded-lg hover:bg-brand-800 transition-colors disabled:opacity-50 flex items-center gap-2"
                          >
                            {isChangingPassword ? (
                              <>
@@ -1118,15 +1118,15 @@ const UserProfile = () => {
                         <div className="space-y-4">
                           <label className="flex items-center justify-between">
                             <span className="text-gray-700">Email notifications</span>
-                            <input type="checkbox" defaultChecked className="w-5 h-5 text-blue-600 rounded" />
+                            <input type="checkbox" defaultChecked className="w-5 h-5 text-brand-700 rounded" />
                           </label>
                           <label className="flex items-center justify-between">
                             <span className="text-gray-700">Order updates</span>
-                            <input type="checkbox" defaultChecked className="w-5 h-5 text-blue-600 rounded" />
+                            <input type="checkbox" defaultChecked className="w-5 h-5 text-brand-700 rounded" />
                           </label>
                           <label className="flex items-center justify-between">
                             <span className="text-gray-700">Promotions & offers</span>
-                            <input type="checkbox" className="w-5 h-5 text-blue-600 rounded" />
+                            <input type="checkbox" className="w-5 h-5 text-brand-700 rounded" />
                           </label>
                         </div>
                       </div> */}
@@ -1269,7 +1269,7 @@ const UserProfile = () => {
                   value={addressFormData.label}
                   onChange={(e) => setAddressFormData({ ...addressFormData, label: e.target.value })}
                   placeholder="Home, Office, etc."
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                 />
               </div>
 
@@ -1283,7 +1283,7 @@ const UserProfile = () => {
                   value={addressFormData.fullName}
                   onChange={(e) => setAddressFormData({ ...addressFormData, fullName: e.target.value })}
                   placeholder="John Doe"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                 />
               </div>
 
@@ -1297,7 +1297,7 @@ const UserProfile = () => {
                   value={addressFormData.phone}
                   onChange={(e) => setAddressFormData({ ...addressFormData, phone: e.target.value })}
                   placeholder="1234567890"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                 />
               </div>
 
@@ -1311,7 +1311,7 @@ const UserProfile = () => {
                   value={addressFormData.address}
                   onChange={(e) => setAddressFormData({ ...addressFormData, address: e.target.value })}
                   placeholder="Street address, apartment, etc."
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                 />
               </div>
 
@@ -1326,7 +1326,7 @@ const UserProfile = () => {
                     value={addressFormData.city}
                     onChange={(e) => setAddressFormData({ ...addressFormData, city: e.target.value })}
                     placeholder="City"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                   />
                 </div>
                 <div>
@@ -1339,7 +1339,7 @@ const UserProfile = () => {
                     value={addressFormData.state}
                     onChange={(e) => setAddressFormData({ ...addressFormData, state: e.target.value })}
                     placeholder="State"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                   />
                 </div>
               </div>
@@ -1354,7 +1354,7 @@ const UserProfile = () => {
                   value={addressFormData.pincode}
                   onChange={(e) => setAddressFormData({ ...addressFormData, pincode: e.target.value })}
                   placeholder="123456"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-gray-900"
                 />
               </div>
 
@@ -1364,7 +1364,7 @@ const UserProfile = () => {
                   id="isDefault"
                   checked={addressFormData.isDefault}
                   onChange={(e) => setAddressFormData({ ...addressFormData, isDefault: e.target.checked })}
-                  className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  className="h-4 w-4 text-brand-700 focus:ring-brand-600 border-gray-300 rounded"
                 />
                 <label htmlFor="isDefault" className="text-sm text-gray-900">
                   Set as default address
@@ -1382,7 +1382,7 @@ const UserProfile = () => {
                 <button
                   type="submit"
                   disabled={isSavingAddress}
-                  className="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors disabled:opacity-50"
+                  className="flex-1 px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white font-medium rounded-lg transition-colors disabled:opacity-50"
                 >
                   {isSavingAddress ? "Saving..." : editingAddress ? "Update Address" : "Save Address"}
                 </button>
