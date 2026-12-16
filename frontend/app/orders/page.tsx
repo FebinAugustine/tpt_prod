@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import CloudImage from "../components/ui/CloudImage";
 import { useAuthStore } from "../store/authStore";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -187,7 +188,7 @@ export default function OrdersPage() {
                         {order.items?.slice(0, 3).map((item, idx) => (
                           <div key={idx} className="flex items-center gap-2 bg-gray-50 rounded-lg p-2">
                             {item.images && item.images[0] && (
-                              <img src={item.images[0]} alt={item.name} className="w-12 h-12 object-cover rounded" />
+                              <CloudImage src={item.images[0]} alt={item.name} sizes="48px" maxWidth={160} className="w-12 h-12 object-contain bg-white rounded" />
                             )}
                             <div>
                               <p className="text-sm font-medium text-gray-900 line-clamp-1 max-w-[150px]">{item.name}</p>

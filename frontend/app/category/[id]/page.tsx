@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import CloudImage from "../../components/ui/CloudImage";
 import { buttonClasses } from "../../components/ui/Button";
 import { useRouter, useParams } from "next/navigation";
 import { motion } from "framer-motion";
@@ -296,15 +297,11 @@ export default function CategoryProductsPage() {
                 >
                   {/* Product Image */}
                   <div 
-                    className="relative aspect-square bg-gray-100 cursor-pointer"
+                    className="relative aspect-square bg-white border-b border-gray-100 cursor-pointer"
                     onClick={() => router.push(`/product/${product._id}`)}
                   >
                     {product.images && product.images.length > 0 ? (
-                      <img
-                        src={product.images[0]}
-                        alt={product.name}
-                        className="w-full h-full object-cover"
-                      />
+                      <CloudImage src={product.images[0]} alt={product.name} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" maxWidth={800} className="w-full h-full object-contain p-2" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

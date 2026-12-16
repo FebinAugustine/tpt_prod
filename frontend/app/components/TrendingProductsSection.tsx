@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import CloudImage from "./ui/CloudImage";
 import { motion } from "framer-motion";
 import SectionHeader from "./ui/SectionHeader";
 import { authApi } from "../services/authApi";
@@ -200,7 +201,7 @@ export default function TrendingProductsSection({ isVerified, className = "" }: 
               >
                 {/* Product Image */}
                 <div 
-                  className="relative h-40 bg-gray-100 cursor-pointer overflow-hidden"
+                  className="relative h-40 bg-white cursor-pointer overflow-hidden border-b border-gray-100"
                   onClick={() => router.push(`/product/${product._id}`)}
                 >
                   {/* Trending Badge */}
@@ -214,11 +215,7 @@ export default function TrendingProductsSection({ isVerified, className = "" }: 
                   </div>
                   
                   {product.images && product.images.length > 0 ? (
-                    <img
-                      src={product.images[0]}
-                      alt={product.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
+                    <CloudImage src={product.images[0]} alt={product.name} sizes="(min-width: 1536px) 280px, (min-width: 1280px) 260px, (min-width: 1024px) 230px, (min-width: 768px) 200px, 170px" maxWidth={640} className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
                       <svg className="w-10 h-10 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">

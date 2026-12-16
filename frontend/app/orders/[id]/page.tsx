@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import CloudImage from "../../components/ui/CloudImage";
 import { useAuthStore } from "../../store/authStore";
 import { useRouter, useParams, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
@@ -345,7 +346,7 @@ function OrderDetailContent() {
               {order?.items?.map((item, idx) => (
                 <div key={idx} className="flex items-center gap-4 pb-4 border-b border-gray-100 last:border-0 last:pb-0">
                   {item.images && item.images[0] && (
-                    <img src={item.images[0]} alt={item.name} className="w-20 h-20 object-cover rounded-lg" />
+                    <CloudImage src={item.images[0]} alt={item.name} sizes="80px" maxWidth={240} className="w-20 h-20 object-contain bg-white rounded-lg" />
                   )}
                   <div className="flex-1">
                     <h3 className="text-base font-medium text-gray-900">{item.name}</h3>

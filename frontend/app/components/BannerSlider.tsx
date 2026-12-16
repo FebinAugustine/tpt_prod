@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import CloudImage from "./ui/CloudImage";
 import { motion, AnimatePresence } from "framer-motion";
 import { authApi } from "../services/authApi";
 
@@ -161,11 +162,7 @@ export default function BannerSlider({ className = "" }: BannerSliderProps) {
     return (
       <div className={`w-full ${className}`}>
         <div className="relative w-full h-40 md:h-56 lg:h-72 rounded-2xl overflow-hidden">
-          <img
-            src={banner.image + '?v=' + bannerVersion}
-            alt={banner.title}
-            className="w-full h-full object-cover"
-          />
+          <CloudImage src={banner.image + '?v=' + bannerVersion} alt={banner.title} sizes="(min-width: 1280px) 1200px, 100vw" className="w-full h-full object-cover" />
           {/* Gradient overlay */}
           <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
           {/* Darker overlay for mobile readability */}
@@ -214,11 +211,7 @@ export default function BannerSlider({ className = "" }: BannerSliderProps) {
             transition={{ duration: 0.5 }}
             className="absolute inset-0"
           >
-            <img
-              src={banners[currentIndex].image + '?v=' + bannerVersion}
-              alt={banners[currentIndex].title}
-              className="w-full h-full object-cover"
-            />
+            <CloudImage src={banners[currentIndex].image + '?v=' + bannerVersion} alt={banners[currentIndex].title} sizes="(min-width: 1280px) 1200px, 100vw" priority className="w-full h-full object-cover" />
             {/* Gradient overlay */}
             <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
             {/* Darker overlay for mobile readability */}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import CloudImage from "../components/ui/CloudImage";
 import { useAuthStore } from "../store/authStore";
 import { useWishlistStore } from "../store/wishlistStore";
 import { useRouter } from "next/navigation";
@@ -94,11 +95,7 @@ export default function WishlistPage() {
                     onClick={() => router.push(`/product/${product._id}`)}
                   >
                     {product.images && product.images.length > 0 ? (
-                      <img
-                        src={product.images[0]}
-                        alt={product.name}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                      />
+                      <CloudImage src={product.images[0]} alt={product.name} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" maxWidth={800} className="w-full h-full object-contain bg-white p-2 hover:scale-105 transition-transform duration-300" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -3,6 +3,7 @@
 export const dynamic = "force-dynamic";
 
 import { Suspense } from "react";
+import CloudImage from "../components/ui/CloudImage";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -33,12 +34,11 @@ function ResultCard({ product, isVerified }: { product: Product; isVerified: boo
       <button
         type="button"
         onClick={() => router.push(`/product/${product._id}`)}
-        className="relative aspect-square bg-gray-100 overflow-hidden"
+        className="relative aspect-square bg-white overflow-hidden border-b border-gray-100"
         aria-label={`View ${product.name}`}
       >
         {product.images?.[0] ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
+          <CloudImage src={product.images[0]} alt={product.name} sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" maxWidth={800} className="w-full h-full object-contain p-2" />
         ) : (
           <span className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm">No image</span>
         )}

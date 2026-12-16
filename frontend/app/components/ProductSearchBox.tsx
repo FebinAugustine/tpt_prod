@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import CloudImage from "./ui/CloudImage";
 import { useRouter } from "next/navigation";
 import { useProductSearch } from "../hooks/useProductSearch";
 
@@ -143,8 +144,7 @@ export default function ProductSearchBox({ initialQuery = "", onNavigate, classN
                     >
                       <div className="w-10 h-10 rounded-md bg-gray-100 overflow-hidden flex-shrink-0">
                         {p.images?.[0] && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={p.images[0]} alt="" className="w-full h-full object-cover" />
+                          <CloudImage src={p.images[0]} alt="" sizes="40px" maxWidth={160} className="w-full h-full object-contain bg-white" />
                         )}
                       </div>
                       <div className="min-w-0 flex-1">

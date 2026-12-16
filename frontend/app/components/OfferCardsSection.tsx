@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import CloudImage from "./ui/CloudImage";
 import { motion } from "framer-motion";
 import SectionHeader from "./ui/SectionHeader";
 import { authApi } from "../services/authApi";
@@ -133,11 +134,7 @@ export default function OfferCardsSection({ className = "" }: OfferCardsSectionP
             <div className="flex h-full">
               {/* Image - 70% */}
               <div className="w-[70%] h-full relative overflow-hidden">
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+                <CloudImage src={card.image} alt={card.title} sizes="(min-width: 768px) 35vw, 70vw" maxWidth={1080} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               </div>
               
               {/* Content - 30% */}

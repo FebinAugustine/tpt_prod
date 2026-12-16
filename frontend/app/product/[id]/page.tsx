@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import CloudImage from "../../components/ui/CloudImage";
 import { buttonClasses } from "../../components/ui/Button";
 import { useRouter, useParams } from "next/navigation";
 import { motion } from "framer-motion";
@@ -201,13 +202,9 @@ export default function ProductDetailPage() {
               {/* Left Column - Images */}
               <div className="space-y-4">
                 {/* Main Image */}
-                <div className="relative bg-gray-100 rounded-lg overflow-hidden aspect-square">
+                <div className="relative bg-white border border-gray-200 rounded-lg overflow-hidden aspect-square">
                   {product.images && product.images.length > 0 ? (
-                    <img
-                      src={product.images[selectedImage]}
-                      alt={product.name}
-                      className="w-full h-full object-contain"
-                    />
+                    <CloudImage src={product.images[selectedImage]} alt={product.name} sizes="(min-width: 1024px) 560px, 100vw" maxWidth={1280} priority className="w-full h-full object-contain p-4" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
                       <svg className="w-24 h-24 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -238,11 +235,7 @@ export default function ProductDetailPage() {
                           selectedImage === index ? "border-brand-600" : "border-gray-200"
                         }`}
                       >
-                        <img
-                          src={image}
-                          alt={`${product.name} - ${index + 1}`}
-                          className="w-full h-full object-cover"
-                        />
+                        <CloudImage src={image} alt={`${product.name} - ${index + 1}`} sizes="80px" maxWidth={240} className="w-full h-full object-contain bg-white p-1" />
                       </button>
                     ))}
                   </div>

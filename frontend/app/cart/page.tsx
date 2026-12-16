@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import CloudImage from "../components/ui/CloudImage";
 import { useAuthStore } from "../store/authStore";
 import { useCartStore } from "../store/cartStore";
 import { useRouter } from "next/navigation";
@@ -109,11 +110,7 @@ export default function CartPage() {
                       onClick={() => router.push(`/product/${item._id}`)}
                     >
                       {item.images && item.images.length > 0 ? (
-                        <img
-                          src={item.images[0]}
-                          alt={item.name}
-                          className="w-full h-full object-cover"
-                        />
+                        <CloudImage src={item.images[0]} alt={item.name} sizes="96px" maxWidth={240} className="w-full h-full object-contain bg-white p-1" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
                           <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
