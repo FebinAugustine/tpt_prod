@@ -50,7 +50,7 @@ export default function Navbar() {
           {/* Company Name */}
           <div 
             className="flex items-center cursor-pointer group"
-            onClick={() => router.push(isAuthenticated ? "/user-dashboard" : "/")}
+            onClick={() => router.push("/")}
           >
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 bg-linear-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform">

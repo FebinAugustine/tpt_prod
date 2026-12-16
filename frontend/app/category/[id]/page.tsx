@@ -7,6 +7,9 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import { authApi } from "../../services/authApi";
 import { useAuthStore } from "../../store/authStore";
+import { useCartStore } from "../../store/cartStore";
+import Price, { DiscountBadge } from "../../components/Price";
+import { getPricing } from "../../utils/pricing";
 
 interface Category {
   _id: string;
@@ -49,6 +52,7 @@ export default function CategoryProductsPage() {
   const router = useRouter();
   const params = useParams();
   const { user, isAuthenticated, isHydrated } = useAuthStore();
+  const { addToCart } = useCartStore();
   
   const [category, setCategory] = useState<Category | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
@@ -144,27 +148,20 @@ export default function CategoryProductsPage() {
     }
   });
 
-  // Format price
-  const formatPrice = (price: number): string => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
-
-  // Calculate discount
-  const getDiscount = (price: number, offerPrice: number): number => {
-    return Math.round(((price - offerPrice) / price) * 100);
-  };
-
-  // Handle add to cart
-  const handleAddToCart = async (product: Product) => {
+  // Add to cart at the price the shopper sees (trainer price for approved accounts).
+  const handleAddToCart = (product: Product) => {
+    const pricing = getPricing(product, !!user?.isVerified);
     setAddingToCart(product._id);
-    setTimeout(() => {
-      setAddingToCart(null);
-    }, 1000);
+    addToCart({
+      _id: product._id,
+      name: product.name,
+      price: pricing.trainer ?? pricing.selling,
+      images: product.images,
+      inStock: product.inStock,
+      weight: product.weight,
+      flavour: product.flavour,
+    });
+    setTimeout(() => setAddingToCart(null), 600);
   };
 
   // Loading state
@@ -213,7 +210,7 @@ export default function CategoryProductsPage() {
           {/* Breadcrumb */}
           <div className="mb-4 text-sm text-gray-500">
             <button 
-              onClick={() => router.push("/user-dashboard")}
+              onClick={() => router.push("/")}
               className="hover:text-blue-600"
             >
               Home
@@ -320,11 +317,7 @@ export default function CategoryProductsPage() {
                     )}
 
                     {/* Discount Badge */}
-                    {product.offerPrice && product.price > product.offerPrice && user?.isVerified && (
-                      <div className="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
-                        {getDiscount(product.price, product.offerPrice)}% OFF
-                      </div>
-                    )}
+                    <DiscountBadge product={product} className="absolute top-2 left-2" />
                   </div>
 
                   {/* Product Info */}
@@ -338,30 +331,7 @@ export default function CategoryProductsPage() {
                     </h3>
 
                     {/* Price */}
-                    <div className="mb-2">
-                      {user?.isVerified ? (
-                        <div className="flex items-center gap-2 flex-wrap">
-                          {product.offerPrice ? (
-                            <>
-                              <span className="text-gray-900 font-bold">
-                                {formatPrice(product.offerPrice)}
-                              </span>
-                              <span className="text-gray-500 line-through text-sm">
-                                {formatPrice(product.price)}
-                              </span>
-                            </>
-                          ) : (
-                            <span className="text-gray-900 font-bold">
-                              {formatPrice(product.price)}
-                            </span>
-                          )}
-                        </div>
-                      ) : (
-                        <span className="text-gray-900 font-bold">
-                          {formatPrice(product.price)}
-                        </span>
-                      )}
-                    </div>
+                    <Price product={product} isVerified={!!user?.isVerified} size="sm" className="mb-2" />
 
                     {/* Add to Cart Button */}
                     <button

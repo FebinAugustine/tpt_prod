@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useHorizontalScroll } from "../hooks/useHorizontalScroll";
 import WishlistButton from "./WishlistButton";
 import CartButton from "./CartButton";
+import Price, { DiscountBadge } from "./Price";
 
 // Product interface matching the backend schema
 export interface Product {
@@ -78,20 +79,7 @@ export default function TrendingProductsSection({ isVerified, className = "" }: 
   }, [fetchProducts]);
 
 
-  // Format price
-  const formatPrice = (price: number): string => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
 
-  // Calculate discount percentage
-  const getDiscount = (price: number, offerPrice: number): number => {
-    return Math.round(((price - offerPrice) / price) * 100);
-  };
 
   // Loading skeleton
   if (isLoading) {
@@ -246,11 +234,7 @@ export default function TrendingProductsSection({ isVerified, className = "" }: 
                   )}
                   
                   {/* Discount Badge */}
-                  {product.offerPrice && product.price > product.offerPrice && isVerified && (
-                    <div className="absolute top-2 right-2 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-                      {getDiscount(product.price, product.offerPrice)}% OFF
-                    </div>
-                  )}
+                  <DiscountBadge product={product} className="absolute top-2 right-2" />
 
                   {/* Wishlist Button - positioned below discount badge */}
                   <div className="absolute bottom-2 right-2 z-10">
@@ -279,45 +263,7 @@ export default function TrendingProductsSection({ isVerified, className = "" }: 
                   </h3>
 
                   {/* Price Section */}
-                   <div className="mb-2">
-                     {isVerified ? (
-                       <div className="space-y-0.5">
-                         {/* Regular Price */}
-                         <div className="flex items-center gap-1.5 flex-wrap">
-                           {product.offerPrice ? (
-                             <>
-                               <span className="text-gray-900 font-bold text-[11px] md:text-xs">
-                                 {formatPrice(product.offerPrice)}
-                               </span>
-                               <span className="text-gray-400 line-through text-[10px]">
-                                 {formatPrice(product.price)}
-                               </span>
-                             </>
-                           ) : (
-                             <span className="text-gray-900 font-bold text-[11px] md:text-xs">
-                               {formatPrice(product.price)}
-                             </span>
-                           )}
-                         </div>
-                         {/* Trainer Price */}
-                         {product.trainerPrice && product.trainerPrice > 0 && (
-                           <div className="flex items-center gap-1">
-                             <span className="text-emerald-600 text-[9px] font-medium">Trainer:</span>
-                             <span className="text-emerald-600 font-semibold text-[10px]">
-                               {formatPrice(product.trainerPrice)}
-                             </span>
-                           </div>
-                         )}
-                       </div>
-                     ) : (
-                       <div className="flex items-center gap-1.5">
-                         <span className="text-gray-500 text-[10px]">Not Verified</span>
-                        <svg className="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                        </svg>
-                      </div>
-                    )}
-                  </div>
+                  <Price product={product} isVerified={isVerified} size="sm" showPercent={false} className="mb-2" />
 
                   {/* Add to Cart Button */}
                   <CartButton 

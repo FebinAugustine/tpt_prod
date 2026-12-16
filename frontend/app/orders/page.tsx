@@ -142,7 +142,7 @@ export default function OrdersPage() {
               <h3 className="text-lg font-semibold text-gray-900 mb-2">No orders yet</h3>
               <p className="text-gray-500 mb-6">Start shopping to see your orders here</p>
               <button
-                onClick={() => router.push("/user-dashboard")}
+                onClick={() => router.push("/")}
                 className="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors"
               >
                 Browse Products

@@ -672,7 +672,7 @@ const UserProfile = () => {
                       <h3 className="text-lg font-semibold text-gray-900 mb-2">No Orders Yet</h3>
                       <p className="text-gray-500 mb-4">Start shopping to see your orders here</p>
                       <button
-                        onClick={() => router.push('/user-dashboard')}
+                        onClick={() => router.push('/')}
                         className="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
                       >
                         Browse Products
@@ -784,7 +784,7 @@ const UserProfile = () => {
                       <h3 className="text-lg font-semibold text-gray-900 mb-2">Wishlist Empty</h3>
                       <p className="text-gray-500 mb-4">Save items you love to your wishlist</p>
                       <button
-                        onClick={() => router.push('/user-dashboard')}
+                        onClick={() => router.push('/')}
                         className="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
                       >
                         Explore Products

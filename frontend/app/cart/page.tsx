@@ -83,7 +83,7 @@ export default function CartPage() {
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Your cart is empty</h3>
               <p className="text-gray-500 mb-6">Add items to your cart to see them here</p>
               <button
-                onClick={() => router.push("/user-dashboard")}
+                onClick={() => router.push("/")}
                 className="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors"
               >
                 Browse Products
@@ -244,7 +244,7 @@ export default function CartPage() {
                   </button>
 
                   <button
-                    onClick={() => router.push("/user-dashboard")}
+                    onClick={() => router.push("/")}
                     className="w-full py-3 mt-3 text-gray-600 hover:text-gray-900 font-medium transition-colors"
                   >
                     Continue Shopping

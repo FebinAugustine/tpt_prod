@@ -100,15 +100,9 @@ export default function OfferCardsSection({ className = "" }: OfferCardsSectionP
     );
   }
 
-  // No offer cards
+  // No offers configured: show nothing (an empty "No offers" box looks unfinished on the storefront).
   if (offerCards.length === 0) {
-    return (
-      <div className={`w-full ${className}`}>
-        <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 text-center">
-          <p className="text-gray-500">No offers available</p>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   return (

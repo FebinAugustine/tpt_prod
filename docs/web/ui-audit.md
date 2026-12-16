@@ -8,7 +8,7 @@ Checked the live site at 1440×900 and 375×812, in light and dark color schemes
 
 ### P0 — content and trust (fix first)
 1. **The homepage is a leftover template.** Logged-out visitors (and Google) see "PROTEIN APP — protein tracking, nutrition analysis", purple gradient, emoji cards. Not a store. `app/page.tsx`.
-2. **Fake rating.** "★ 4.3 (125 reviews)" is hardcoded. The product has no rating data, and the literal `4.3` appears 15 times in code. Showing reviews that don't exist is a consumer-protection risk.
+2. **Fake rating.** "★ 4.3 (125 reviews)" is hardcoded on the product page. The product has no rating data. Showing reviews that don't exist is a consumer-protection risk. (An earlier count of "15 places" was wrong: the other matches were SVG path data.)
 3. **Discount without the price.** Logged out, the product shows "50% OFF" but only ₹8,000 (the MRP). The ₹4,000 offer price is hidden. Badge and price must agree: show the MRP struck through + offer price, or no badge.
 
 ### P1 — typography
@@ -16,6 +16,7 @@ Checked the live site at 1440×900 and 375×812, in light and dark color schemes
 5. **No responsive type scale.** `h1` is a fixed 36px, so on phones product names wrap to 2–3 lines ("Anabolic GH / Whey", "Frequently / Asked / Questions"). Card titles are 24px in a 2-column mobile grid.
 6. **Text too small.** `text-[8px]`–`text-[11px]` are used 32 times. Footer links and product specs are 12px. Body/link minimum should be 14px, 12px only for captions/badges.
 7. **Line length.** Product description runs 1088px wide ≈ 150 characters per line; standard is 60–75 (`max-w-prose`, 65ch).
+8a. **Global heading CSS overrides Tailwind.** `globals.css` sets `h1/h2/h3 { font-size }` outside a CSS layer; in Tailwind v4 unlayered CSS beats utilities, so `text-[11px]`/`text-sm` on `<h3>` is ignored. This is why product card titles render at 24px. Phase B: move base styles into `@layer base`.
 8. **Footer hierarchy.** Column headings are 24px, links 12px (2× jump). Standard is 14px/600 headings, 14px links.
 
 ### P1 — colour and components
@@ -31,6 +32,10 @@ Checked the live site at 1440×900 and 375×812, in light and dark color schemes
 ### P2 — accessibility
 15. `maximum-scale=1, user-scalable=no` blocks pinch-zoom (WCAG 1.4.4). Remove it.
 16. Static pages wrap text in a card with 20px outer + 40px inner padding on phones → ~290px text column. Use 16px/24px.
+
+## Status
+- **Phase A done locally 2026-12-16** (not deployed). Price rule decided by Febin: everyone sees and pays the offer price (MRP struck + % badge); approved accounts also see the trainer price — same as the backend and the Android app. Homepage open to everyone; login → approval flow unchanged. Also fixed: category "Add to Cart" never added anything; home rows showed "Not Verified" instead of prices; empty "No offers available" box hidden.
+- Known, not changed: `CartButton` (home rows) adds at the offer price even for approved trainers (product/category pages use the trainer price). Fold into Phase C.
 
 ## Fix plan (each phase = 1 commit, deployed separately on Febin's yes)
 

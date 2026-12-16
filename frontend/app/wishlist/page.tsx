@@ -8,20 +8,12 @@ import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import WishlistButton from "../components/WishlistButton";
+import Price from "../components/Price";
 
 export default function WishlistPage() {
   const { user, isAuthenticated, isHydrated } = useAuthStore();
   const { items: wishlistItems, removeFromWishlist } = useWishlistStore();
   const router = useRouter();
-
-  const formatPrice = (price: number): string => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
 
   useEffect(() => {
     if (isHydrated && (!isAuthenticated || !user)) {
@@ -79,7 +71,7 @@ export default function WishlistPage() {
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Your wishlist is empty</h3>
               <p className="text-gray-500 mb-6">Save items you love by clicking the heart icon on any product</p>
               <button
-                onClick={() => router.push("/user-dashboard")}
+                onClick={() => router.push("/")}
                 className="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors"
               >
                 Browse Products
@@ -137,22 +129,7 @@ export default function WishlistPage() {
                       {product.name}
                     </h3>
 
-                    <div className="flex items-center gap-2">
-                      {product.offerPrice ? (
-                        <>
-                          <span className="text-gray-900 font-bold text-lg">
-                            {formatPrice(product.offerPrice)}
-                          </span>
-                          <span className="text-gray-500 line-through text-sm">
-                            {formatPrice(product.price)}
-                          </span>
-                        </>
-                      ) : (
-                        <span className="text-gray-900 font-bold text-lg">
-                          {formatPrice(product.price)}
-                        </span>
-                      )}
-                    </div>
+                    <Price product={product} size="md" />
 
                     <button
                       onClick={() => router.push(`/product/${product._id}`)}

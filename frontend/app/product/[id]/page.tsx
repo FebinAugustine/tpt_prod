@@ -8,6 +8,8 @@ import Footer from "../../components/Footer";
 import { authApi } from "../../services/authApi";
 import { useAuthStore } from "../../store/authStore";
 import { useCartStore } from "../../store/cartStore";
+import Price, { DiscountBadge } from "../../components/Price";
+import { getPricing } from "../../utils/pricing";
 
 interface Product {
   _id: string;
@@ -77,19 +79,10 @@ export default function ProductDetailPage() {
     fetchProduct();
   }, [fetchProduct]);
 
-  // Format price
-  const formatPrice = (price: number): string => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
-
-  // Calculate discount
-  const getDiscount = (price: number, offerPrice: number): number => {
-    return Math.round(((price - offerPrice) / price) * 100);
+  // Unit price the cart charges: trainer price for approved accounts, else the offer price.
+  const cartUnitPrice = (p: Product): number => {
+    const pricing = getPricing(p, !!user?.isVerified);
+    return pricing.trainer ?? pricing.selling;
   };
 
   // Handle add to cart
@@ -103,7 +96,7 @@ export default function ProductDetailPage() {
     addToCart({
       _id: product._id,
       name: product.name,
-      price: user?.isVerified && product.trainerPrice ? product.trainerPrice : (product.offerPrice || product.price),
+      price: cartUnitPrice(product),
       images: product.images,
       inStock: product.inStock,
       weight: product.weight,
@@ -125,7 +118,7 @@ export default function ProductDetailPage() {
       const productData = {
         _id: product._id,
         name: product.name,
-        price: user?.isVerified && product.trainerPrice ? product.trainerPrice : (product.offerPrice || product.price),
+        price: cartUnitPrice(product),
         images: product.images,
         inStock: product.inStock,
         weight: product.weight,
@@ -183,7 +176,7 @@ export default function ProductDetailPage() {
           {/* Breadcrumb */}
           <div className="mb-4 text-sm text-gray-500">
             <button 
-              onClick={() => router.push("/user-dashboard")}
+              onClick={() => router.push("/")}
               className="hover:text-blue-600"
             >
               Home
@@ -228,11 +221,7 @@ export default function ProductDetailPage() {
                   )}
 
                   {/* Discount Badge */}
-                  {product.offerPrice && product.price > product.offerPrice && (
-                    <div className="absolute top-4 right-4 bg-red-600 text-white text-sm font-bold px-3 py-1 rounded">
-                      {getDiscount(product.price, product.offerPrice)}% OFF
-                    </div>
-                  )}
+                  <DiscountBadge product={product} size="md" className="absolute top-4 right-4" />
                 </div>
 
                 {/* Thumbnail Images */}
@@ -267,60 +256,9 @@ export default function ProductDetailPage() {
                   )}
                 </div>
 
-                {/* Rating */}
-                <div className="flex items-center gap-2">
-                  <div className="flex items-center">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <svg
-                        key={star}
-                        className={`w-5 h-5 ${star <= 4 ? "text-yellow-400" : "text-gray-300"}`}
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                      >
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <span className="text-sm text-gray-500">4.3 (125 reviews)</span>
-                </div>
-
                 {/* Price Section */}
                 <div className="border-t border-b border-gray-200 py-4">
-                  <div className="flex items-baseline gap-3 flex-wrap">
-                    {user?.isVerified ? (
-                      <>
-                        {product.offerPrice ? (
-                          <>
-                            <span className="text-2xl md:text-3xl font-bold text-gray-900">
-                              {formatPrice(product.offerPrice)}
-                            </span>
-                            <span className="text-lg text-gray-500 line-through">
-                              {formatPrice(product.price)}
-                            </span>
-                          </>
-                        ) : (
-                          <span className="text-2xl md:text-3xl font-bold text-gray-900">
-                            {formatPrice(product.price)}
-                          </span>
-                        )}
-                      </>
-                    ) : (
-                      <span className="text-2xl md:text-3xl font-bold text-gray-900">
-                        {formatPrice(product.price)}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Trainer Price */}
-                  {user?.isVerified && product.trainerPrice && product.trainerPrice > 0 && (
-                    <div className="mt-2 flex items-center gap-2">
-                      <span className="text-emerald-600 font-semibold">Trainer Price:</span>
-                      <span className="text-xl font-bold text-emerald-600">
-                        {formatPrice(product.trainerPrice)}
-                      </span>
-                    </div>
-                  )}
-
+                  <Price product={product} isVerified={!!user?.isVerified} size="lg" />
                   {/* Tax Info */}
                   <p className="text-xs text-gray-500 mt-2">Inclusive of all taxes</p>
                 </div>

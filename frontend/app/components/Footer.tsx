@@ -248,7 +248,7 @@ export default function Footer() {
       <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50">
         <div className="flex items-center justify-around py-2">
           <button
-            onClick={() => router.push("/user-dashboard")}
+            onClick={() => router.push("/")}
             className="flex flex-col items-center p-2 text-gray-600 hover:text-red-600"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
