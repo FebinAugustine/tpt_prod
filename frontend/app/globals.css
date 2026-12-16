@@ -87,6 +87,11 @@
 
   p { text-wrap: pretty; }
 
+  /* Native radios/checkboxes/range in the brand colour (they defaulted to blue). */
+  input[type="radio"], input[type="checkbox"], input[type="range"], progress {
+    accent-color: var(--color-brand-700);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-brand-600);
     outline-offset: 2px;

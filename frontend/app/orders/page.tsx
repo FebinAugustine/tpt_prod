@@ -119,7 +119,7 @@ export default function OrdersPage() {
             transition={{ duration: 0.5 }}
             className="mb-8"
           >
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">My Orders</h1>
+            <h1 className="text-h1 font-bold text-gray-900">My Orders</h1>
             <p className="text-gray-500 mt-1">
               {orders.length === 0 
                 ? "No orders yet" 
@@ -166,17 +166,17 @@ export default function OrdersPage() {
                             Order #{order._id.slice(-8).toUpperCase()}
                           </h3>
                           <span className={`px-2 py-1 rounded-full text-xs font-semibold border ${statusColors[order.orderStatus] || 'bg-gray-500/20 text-gray-700 border-gray-500/30'}`}>
-                            {order.orderStatus}
+                            <span className="font-medium">Order:</span> <span className="capitalize">{order.orderStatus}</span>
                           </span>
                           <span className={`px-2 py-1 rounded-full text-xs font-semibold border ${paymentStatusColors[order.paymentStatus] || 'bg-gray-500/20 text-gray-700 border-gray-500/30'}`}>
-                            {order.paymentStatus}
+                            <span className="font-medium">Payment:</span> <span className="capitalize">{order.paymentStatus}</span>
                           </span>
                         </div>
                         <p className="text-gray-500 text-sm mt-1">Placed on {formatDate(order.createdAt)}</p>
                       </div>
                       <div className="text-right">
                         <p className="text-xl font-bold text-gray-900">{formatPrice(order.total)}</p>
-                        <p className="text-gray-500 text-sm capitalize">{order.paymentMethod}</p>
+                        <p className="text-gray-500 text-sm">{order.paymentMethod === "upi" ? "UPI" : order.paymentMethod === "razorpay" ? "Razorpay" : order.paymentMethod}</p>
                       </div>
                     </div>
 

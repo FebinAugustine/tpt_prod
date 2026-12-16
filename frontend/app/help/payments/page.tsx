@@ -12,9 +12,9 @@ export default function PaymentsPage() {
     <div className="min-h-screen bg-gray-50">
       <Navbar />
       
-      <main className="container mx-auto px-4 xl:px-12 2xl:px-16 py-12 max-w-4xl">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 md:p-12">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+      <main className="mx-auto w-full max-w-3xl px-4 md:px-6 py-8 md:py-12">
+        <div className="bg-white rounded-card shadow-card border border-gray-200 p-5 sm:p-8 md:p-10">
+          <h1 className="text-h1 font-bold text-gray-900 mb-4">
             Payment Methods
           </h1>
           <p className="text-gray-500 mb-8">Last updated: April 2026</p>

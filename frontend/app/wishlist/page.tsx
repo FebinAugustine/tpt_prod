@@ -48,7 +48,7 @@ export default function WishlistPage() {
             transition={{ duration: 0.5 }}
             className="mb-8"
           >
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">My Wishlist</h1>
+            <h1 className="text-h1 font-bold text-gray-900">My Wishlist</h1>
             <p className="text-gray-500 mt-1">
               {wishlistItems.length === 0 
                 ? "Your wishlist is empty" 

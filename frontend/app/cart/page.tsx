@@ -60,7 +60,7 @@ export default function CartPage() {
             transition={{ duration: 0.5 }}
             className="mb-8"
           >
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Shopping Cart</h1>
+            <h1 className="text-h1 font-bold text-gray-900">Shopping Cart</h1>
             <p className="text-gray-500 mt-1">
               {items.length === 0 
                 ? "Your cart is empty" 
@@ -183,7 +183,7 @@ export default function CartPage() {
                               <span className="text-gray-900 font-bold">
                                 {formatPrice(item.offerPrice * item.quantity)}
                               </span>
-                              <span className="text-gray-500 line-through text-sm ml-2">
+                              <span className="block sm:inline text-gray-500 line-through text-sm sm:ml-2">
                                 {formatPrice(item.price * item.quantity)}
                               </span>
                             </div>

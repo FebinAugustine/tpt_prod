@@ -442,7 +442,7 @@ const UserProfile = () => {
           transition={{ duration: 0.5 }}
           className="mb-8"
         >
-          <h1 className="text-3xl font-bold text-gray-900">My Profile</h1>
+          <h1 className="text-h1 font-bold text-gray-900">My Profile</h1>
           <p className="text-gray-600 mt-1">Manage your account information and preferences</p>
         </motion.div>
 

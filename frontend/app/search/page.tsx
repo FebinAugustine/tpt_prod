@@ -127,7 +127,7 @@ function SearchResults({ query }: { query: string }) {
   return (
     <>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Results for &ldquo;{query}&rdquo;</h1>
+        <h1 className="text-h1 font-bold text-gray-900">Results for &ldquo;{query}&rdquo;</h1>
         {!isLoading && !error && (
           <p className="text-gray-500 mt-1">
             {products.length} {products.length === 1 ? "product" : "products"} found

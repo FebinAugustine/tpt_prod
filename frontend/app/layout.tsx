@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import ClientLayout from "./ClientLayout";
 import RegisterSW from "./pwa-registration";
 
-// Self-hosted by next/font (no request to Google at runtime, no layout shift).
-const inter = Inter({
+// Inter (variable, Latin subset) committed in app/fonts (OFL-1.1, see
+// Inter-OFL-LICENSE.txt; from @fontsource-variable/inter 5.3.2). Local file =
+// no Google request at build or run time (a Google Fonts hiccup once failed a
+// production build). Characters outside Latin (e.g. ₹) use the system fallback.
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
   variable: "--font-inter-next",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
   display: "swap",
 });
 

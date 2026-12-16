@@ -218,7 +218,7 @@ export default function CheckoutPage() {
             transition={{ duration: 0.5 }}
             className="mb-8"
           >
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Checkout</h1>
+            <h1 className="text-h1 font-bold text-gray-900">Checkout</h1>
             <p className="text-gray-500 mt-1">Complete your order</p>
           </motion.div>
 
@@ -268,7 +268,7 @@ export default function CheckoutPage() {
                       key={addr._id}
                       className={`flex items-start p-4 border-2 rounded-lg cursor-pointer transition-all ${
                         selectedAddressId === addr._id
-                          ? 'border-brand-600 bg-red-50'
+                          ? 'border-brand-600 bg-brand-50'
                           : 'border-gray-200 hover:border-gray-300'
                       }`}
                     >
@@ -292,7 +292,7 @@ export default function CheckoutPage() {
                         <p className="text-sm text-gray-600">{addr.fullName}</p>
                         <p className="text-sm text-gray-600">{addr.address}</p>
                         <p className="text-sm text-gray-600">{addr.city}, {addr.state} - {addr.pincode}</p>
-                        <p className="text-xs text-gray-500 mt-1">📞 {addr.phone}</p>
+                        <p className="text-sm text-gray-500 mt-1">Phone: {addr.phone}</p>
                       </div>
                     </label>
                   ))}
@@ -435,7 +435,7 @@ export default function CheckoutPage() {
                 <h2 className="text-lg font-semibold text-gray-900 mb-4">Payment Method</h2>
                 
                 <div className="space-y-3">
-                  <label className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all ${paymentMethod === 'upi' ? 'border-brand-600 bg-red-50' : 'border-gray-200 hover:border-gray-300'}`}>
+                  <label className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all ${paymentMethod === 'upi' ? 'border-brand-600 bg-brand-50' : 'border-gray-200 hover:border-gray-300'}`}>
                     <input
                       type="radio"
                       name="paymentMethod"
@@ -453,7 +453,7 @@ export default function CheckoutPage() {
                     </div>
                   </label>
 
-                  <label className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all ${paymentMethod === 'razorpay' ? 'border-brand-600 bg-red-50' : 'border-gray-200 hover:border-gray-300'}`}>
+                  <label className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all ${paymentMethod === 'razorpay' ? 'border-brand-600 bg-brand-50' : 'border-gray-200 hover:border-gray-300'}`}>
                     <input
                       type="radio"
                       name="paymentMethod"

@@ -229,7 +229,7 @@ export default function CategoryProductsPage() {
 
           {/* Category Header */}
           <div className="mb-6">
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
+            <h1 className="text-h1 font-bold text-gray-900">
               {category?.name || "All Products"}
             </h1>
             {category?.description && (

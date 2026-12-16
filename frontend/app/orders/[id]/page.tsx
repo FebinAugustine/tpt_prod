@@ -245,7 +245,7 @@ function OrderDetailContent() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-green-800">Order Placed Successfully!</h3>
+                  <h3 className="text-base font-semibold text-green-800">Order Placed Successfully!</h3>
                   <p className="text-sm text-green-700">Order #{order?._id?.slice(-8).toUpperCase() || 'PENDING'}</p>
                 </div>
               </div>
@@ -267,7 +267,7 @@ function OrderDetailContent() {
               </svg>
               Back to Orders
             </button>
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Order Details</h1>
+            <h1 className="text-h1 font-bold text-gray-900">Order Details</h1>
             <p className="text-gray-500 mt-1">Order #{order?._id?.slice(-8).toUpperCase() || 'PENDING'} - {order?.createdAt ? formatDate(order.createdAt) : ''}</p>
           </motion.div>
 
@@ -348,7 +348,7 @@ function OrderDetailContent() {
                     <img src={item.images[0]} alt={item.name} className="w-20 h-20 object-cover rounded-lg" />
                   )}
                   <div className="flex-1">
-                    <h3 className="font-medium text-gray-900">{item.name}</h3>
+                    <h3 className="text-base font-medium text-gray-900">{item.name}</h3>
                     <p className="text-sm text-gray-500">Quantity: {item.quantity}</p>
                   </div>
                   <div className="text-right">
