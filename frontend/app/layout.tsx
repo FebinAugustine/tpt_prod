@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import ClientLayout from "./ClientLayout";
 import RegisterSW from "./pwa-registration";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Self-hosted by next/font (no request to Google at runtime, no layout shift).
+const inter = Inter({
+  variable: "--font-inter-next",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export default function RootLayout({
@@ -20,10 +18,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en" className={inter.variable}>
+      <body className="antialiased">
         <ClientLayout>{children}</ClientLayout>
         <RegisterSW />
       </body>
@@ -32,11 +28,9 @@ export default function RootLayout({
 }
 
 export const viewport = {
-  themeColor: "#dc2626",
+  themeColor: "#111827", // matches the navbar
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export const metadata: Metadata = {

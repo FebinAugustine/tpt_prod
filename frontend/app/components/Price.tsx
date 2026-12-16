@@ -44,13 +44,13 @@ export default function Price({
           </span>
         )}
         {showPercent && p.discountPercent !== null && (
-          <span className={`font-semibold text-emerald-700 ${SECONDARY[size]}`}>
+          <span className={`font-semibold text-brand-700 ${SECONDARY[size]}`}>
             {p.discountPercent}% off
           </span>
         )}
       </div>
       {p.trainer !== null && (
-        <p className={`mt-0.5 font-semibold text-emerald-700 ${SECONDARY[size]}`}>
+        <p className={`mt-0.5 font-semibold text-brand-700 ${SECONDARY[size]}`}>
           Trainer price: <span className="tabular-nums">{formatINR(p.trainer)}</span>
         </p>
       )}
@@ -74,7 +74,7 @@ export function DiscountBadge({
   const sizing = size === "md" ? "px-3 py-1 text-sm" : "px-1.5 py-0.5 text-xs";
   return (
     <span
-      className={`z-10 inline-block rounded-md bg-red-600 font-bold text-white ${sizing} ${className}`}
+      className={`z-10 inline-block rounded-badge bg-sale font-bold text-white ${sizing} ${className}`}
     >
       {discountPercent}% OFF
     </span>

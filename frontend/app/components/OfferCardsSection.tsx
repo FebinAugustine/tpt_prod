@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
+import SectionHeader from "./ui/SectionHeader";
 import { authApi } from "../services/authApi";
 import { useRouter } from "next/navigation";
 
@@ -114,8 +115,7 @@ export default function OfferCardsSection({ className = "" }: OfferCardsSectionP
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
         >
-         <h2 className="text-sm font-bold text-black">Special Offers</h2>
-         <p className="text-gray-600 text-xs">Grab the best deals</p>
+         <SectionHeader title="Special Offers" subtitle="Grab the best deals" />
         </motion.div>
       </div>
 
@@ -142,11 +142,11 @@ export default function OfferCardsSection({ className = "" }: OfferCardsSectionP
               
               {/* Content - 30% */}
               <div className="w-[30%] p-2 md:p-3 flex flex-col justify-center">
-               <h3 className="text-gray-900 font-semibold text-[11px] md:text-[12px] line-clamp-2 group-hover:text-red-600 transition-colors">
+               <h3 className="text-gray-900 font-semibold text-sm md:text-base line-clamp-2 group-hover:text-red-600 transition-colors">
                {card.title}
                </h3>
                {card.subtitle && (
-                 <p className="text-gray-500 text-[10px] md:text-[10px] mt-1 line-clamp-1">
+                 <p className="text-gray-500 text-xs mt-1 line-clamp-1">
                    {card.subtitle}
                  </p>
                )}

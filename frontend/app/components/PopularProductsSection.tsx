@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
+import SectionHeader from "./ui/SectionHeader";
 import { authApi } from "../services/authApi";
 import { useRouter } from "next/navigation";
 import { useHorizontalScroll } from "../hooks/useHorizontalScroll";
@@ -144,8 +145,7 @@ export default function PopularProductsSection({ isVerified, className = "" }: P
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
         >
-          <h2 className="text-sm font-bold text-black">Popular Products</h2>
-          <p className="text-gray-600 text-xs">Top picks for you</p>
+          <SectionHeader title="Popular Products" subtitle="Top picks for you" />
         </motion.div>
 
         {/* Navigation Arrows */}
@@ -246,7 +246,7 @@ export default function PopularProductsSection({ isVerified, className = "" }: P
                  <div className="p-2 md:p-2.5">
                   {/* Product Name */}
               <h3 
-                 className="text-gray-900 text-[11px] md:text-[12px] font-semibold mb-0.5 line-clamp-1 cursor-pointer hover:text-red-600 transition-colors"
+                 className="text-gray-900 text-sm md:text-base font-semibold mb-1 line-clamp-1 cursor-pointer hover:text-red-600 transition-colors"
                  onClick={() => router.push(`/product/${product._id}`)}
                >
                 {product.name}
@@ -254,7 +254,7 @@ export default function PopularProductsSection({ isVerified, className = "" }: P
 
               {/* Description */}
               {product.description && (
-                  <p className="text-gray-500 text-[10px] md:text-[10px] line-clamp-1 mb-1.5">
+                  <p className="text-gray-500 text-xs line-clamp-1 mb-1.5">
                   {product.description}
                 </p>
               )}
@@ -285,7 +285,7 @@ export default function PopularProductsSection({ isVerified, className = "" }: P
       {/* Scroll hint for mobile */}
       {products.length > 3 && (
         <div className="flex justify-center mt-2 md:hidden">
-          <p className="text-gray-500 text-[10px]">Swipe to see more →</p>
+          <p className="text-gray-500 text-xs">Swipe to see more →</p>
         </div>
       )}
     </div>

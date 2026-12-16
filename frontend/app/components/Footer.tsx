@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Logo from "./ui/Logo";
 import { useAuthStore } from "../store/authStore";
 
 export default function Footer() {
@@ -214,12 +215,7 @@ export default function Footer() {
         <div className="container mx-auto px-4 xl:px-12 2xl:px-16 py-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             {/* Brand */}
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-linear-to-r from-red-500 to-orange-500 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">P</span>
-              </div>
-              <span className="text-white font-semibold text-lg">The Power Trainer</span>
-            </div>
+            <Logo textClassName="text-lg font-semibold text-white" />
 
             {/* Links */}
             <div className="flex flex-wrap items-center justify-center gap-4 text-xs">

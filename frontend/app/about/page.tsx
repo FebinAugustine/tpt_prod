@@ -123,7 +123,7 @@ export default function AboutPage() {
               <p>
                 Follow us on social media for fitness tips, product updates, and exclusive offers. Stay motivated and connected with fellow fitness enthusiasts.
               </p>
-              <div className="flex gap-3 mt-4">
+              <div className="flex flex-wrap gap-3 mt-4">
                 <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm">
                   Facebook
                 </a>

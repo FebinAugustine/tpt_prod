@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
+import SectionHeader from "./ui/SectionHeader";
 import { authApi } from "../services/authApi";
 import { useRouter } from "next/navigation";
 import { useHorizontalScroll } from "../hooks/useHorizontalScroll";
@@ -169,8 +170,7 @@ export default function CategoriesSection({ className = "" }: CategoriesSectionP
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
         >
-          <h2 className="text-xs md:text-sm font-bold text-[#111]">Shop by Category</h2>
-          <p className="text-gray-500 text-[11px] md:text-xs mt-0.5">Browse our selection</p>
+          <SectionHeader title="Shop by Category" subtitle="Browse our selection" />
         </motion.div>
 
         {/* Navigation Arrows */}
@@ -282,12 +282,7 @@ export default function CategoriesSection({ className = "" }: CategoriesSectionP
                  {category.name}
                </h4>
 
-              {/* Description  — only shown when present */}
-               {category.description && (
-                 <p className="text-gray-400 text-[7px] md:text-[8px] leading-tight line-clamp-2 w-full">
-                   {category.description}
-                 </p>
-               )}
+              {/* Name only: a description at a readable size does not fit a tile this small. */}
             </div>
             {/* ---------- End tile ---------- */}
           </motion.button>
@@ -297,7 +292,7 @@ export default function CategoriesSection({ className = "" }: CategoriesSectionP
       {/* Scroll hint for mobile */}
       {categories.length > 4 && (
         <div className="flex justify-center mt-1.5 md:hidden">
-          <p className="text-gray-400 text-[10px]">Swipe to see more →</p>
+          <p className="text-gray-500 text-xs">Swipe to see more →</p>
         </div>
       )}
     </div>

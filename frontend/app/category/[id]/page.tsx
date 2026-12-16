@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import { buttonClasses } from "../../components/ui/Button";
 import { useRouter, useParams } from "next/navigation";
 import { motion } from "framer-motion";
 import Navbar from "../../components/Navbar";
@@ -337,11 +338,7 @@ export default function CategoryProductsPage() {
                     <button
                       onClick={() => handleAddToCart(product)}
                       disabled={addingToCart === product._id || !product.inStock}
-                      className={`w-full py-2 rounded-lg font-medium text-sm transition-all duration-200 ${
-                        product.inStock
-                          ? "bg-orange-500 hover:bg-orange-600 text-white"
-                          : "bg-gray-300 text-gray-500 cursor-not-allowed"
-                      }`}
+                      className={buttonClasses({ variant: "primary", size: "sm", fullWidth: true })}
                     >
                       {addingToCart === product._id ? (
                         <span className="flex items-center justify-center gap-1">

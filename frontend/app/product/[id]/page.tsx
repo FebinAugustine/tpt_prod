@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import { buttonClasses } from "../../components/ui/Button";
 import { useRouter, useParams } from "next/navigation";
 import { motion } from "framer-motion";
 import Navbar from "../../components/Navbar";
@@ -334,11 +335,7 @@ export default function ProductDetailPage() {
                     <button
                       onClick={handleAddToCart}
                       disabled={addingToCart || !product.inStock}
-                      className={`flex-1 md:flex-none py-3 px-8 rounded-lg font-semibold transition-all duration-200 ${
-                        product.inStock
-                          ? "bg-orange-500 hover:bg-orange-600 text-white"
-                          : "bg-gray-300 text-gray-500 cursor-not-allowed"
-                      }`}
+                      className={buttonClasses({ variant: "secondary", size: "lg", className: "flex-1 md:flex-none md:min-w-44" })}
                     >
                       {addingToCart ? (
                         <span className="flex items-center justify-center gap-2">
@@ -356,19 +353,15 @@ export default function ProductDetailPage() {
                           Added ({productInCart?.quantity})
                         </span>
                       ) : (
-                        "ADD TO CART"
+                        "Add to cart"
                       )}
                     </button>
                     <button
                       onClick={handleBuyNow}
                       disabled={!product.inStock}
-                      className={`flex-1 md:flex-none py-3 px-8 rounded-lg font-semibold transition-all duration-200 ${
-                        product.inStock
-                          ? "bg-blue-600 hover:bg-blue-700 text-white"
-                          : "bg-gray-300 text-gray-500 cursor-not-allowed"
-                      }`}
+                      className={buttonClasses({ variant: "primary", size: "lg", className: "flex-1 md:flex-none md:min-w-44" })}
                     >
-                      BUY NOW
+                      Buy now
                     </button>
                   </div>
                 </div>

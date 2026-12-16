@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { buttonClasses } from "./ui/Button";
+import Logo from "./ui/Logo";
 import { useAuthStore } from "../store/authStore";
 import { useCartStore } from "../store/cartStore";
 import { useWishlistStore } from "../store/wishlistStore";
@@ -49,17 +51,10 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Company Name */}
           <div 
-            className="flex items-center cursor-pointer group"
+            className="flex items-center cursor-pointer" role="link" aria-label="The Power Trainer home"
             onClick={() => router.push("/")}
           >
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-linear-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform">
-                <span className="text-white font-bold">T</span>
-              </div>
-              <span className="text-xl font-bold text-white tracking-tight group-hover:text-blue-300 transition-colors">
-                The Power Trainer
-              </span>
-            </div>
+            <Logo />
           </div>
 
           {/* Desktop Search - Only show when authenticated */}
@@ -256,14 +251,14 @@ export default function Navbar() {
                 {/* Login Button */}
                 <Link
                   href="/login"
-                  className="px-4 py-2 text-sm font-medium text-white bg-white/10 hover:bg-white/20 rounded-xl transition-all duration-200 backdrop-blur-sm"
+                  className="inline-flex h-9 items-center rounded-control px-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
                 >
                   Login
                 </Link>
                 {/* Register Button */}
                 <Link
                   href="/register"
-                  className="px-4 py-2 text-sm font-medium text-white bg-linear-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-xl transition-all duration-200 shadow-lg"
+                  className={buttonClasses({ variant: "primary", size: "sm" })}
                 >
                   Register
                 </Link>
@@ -487,7 +482,7 @@ export default function Navbar() {
                        </Link>
                        <Link
                          href="/register"
-                         className="flex items-center gap-3 px-3 py-3 text-blue-400 hover:text-blue-300 hover:bg-white/10 transition-all duration-200 w-full font-medium"
+                         className="flex items-center gap-3 px-3 py-3 text-brand-300 hover:text-brand-200 hover:bg-white/10 transition-all duration-200 w-full font-medium"
                          onClick={() => setIsMobileMenuOpen(false)}
                        >
                          <svg 
