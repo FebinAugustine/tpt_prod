@@ -115,7 +115,7 @@ export default function UpiSettingsPage() {
 
   if (!isHydrated || isLoading) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black flex items-center justify-center">
+      <div className="min-h-screen admin-layer flex items-center justify-center">
         <div className="text-white text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-400 mx-auto mb-4"></div>
           <p>Loading...</p>
@@ -125,7 +125,7 @@ export default function UpiSettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black">
+    <div className="min-h-screen admin-layer">
       <AdminNavbar />
       <div className="container mx-auto px-4 xl:px-12 2xl:px-16 py-8">
         <div className="max-w-2xl mx-auto">
@@ -243,7 +243,7 @@ export default function UpiSettingsPage() {
               <button
                 onClick={handleSave}
                 disabled={isSaving || !upiId}
-                className="w-full mt-6 px-4 py-3 bg-red-600 hover:bg-red-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-colors"
+                className="w-full mt-6 px-4 py-3 bg-brand-700 hover:bg-brand-800 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-colors"
               >
                 {isSaving ? "Saving..." : existingSettings ? "Update UPI Settings" : "Save UPI Settings"}
               </button>

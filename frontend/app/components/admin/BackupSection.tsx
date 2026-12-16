@@ -90,21 +90,21 @@ export default function BackupSection({ title, exportType, icon = '💾' }: Back
         <button
           onClick={() => handleExport('json')}
           disabled={isExporting}
-          className="flex-1 min-w-0 px-2 py-2 bg-sky-600/80 hover:bg-sky-500 text-white font-semibold rounded-lg transition-colors disabled:opacity-50 text-[11px] leading-tight"
+          className="flex-1 min-w-0 px-2 py-2 bg-sky-600/80 hover:bg-sky-500 text-white font-semibold rounded-lg transition-colors disabled:opacity-50 text-xs leading-tight"
         >
           JSON
         </button>
         <button
           onClick={() => handleExport('excel')}
           disabled={isExporting}
-          className="flex-1 min-w-0 px-2 py-2 bg-emerald-600/80 hover:bg-emerald-500 text-white font-semibold rounded-lg transition-colors disabled:opacity-50 text-[11px] leading-tight"
+          className="flex-1 min-w-0 px-2 py-2 bg-emerald-600/80 hover:bg-emerald-500 text-white font-semibold rounded-lg transition-colors disabled:opacity-50 text-xs leading-tight"
         >
           Excel
         </button>
         <button
           onClick={() => handleExport('pdf')}
           disabled={isExporting}
-          className="flex-1 min-w-0 px-2 py-2 bg-rose-600/80 hover:bg-rose-500 text-white font-semibold rounded-lg transition-colors disabled:opacity-50 text-[11px] leading-tight"
+          className="flex-1 min-w-0 px-2 py-2 bg-rose-600/80 hover:bg-rose-500 text-white font-semibold rounded-lg transition-colors disabled:opacity-50 text-xs leading-tight"
         >
           PDF
         </button>

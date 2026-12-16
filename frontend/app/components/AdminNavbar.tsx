@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { LogoMark } from "./ui/Logo";
 import { useAuthStore } from "../store/authStore";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -41,10 +42,8 @@ export default function AdminNavbar() {
             onClick={() => router.push("/admin-dashboard")}
           >
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-linear-to-br from-orange-500 to-amber-500 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-orange-500/20">
-                <span className="text-white font-bold text-sm">A</span>
-              </div>
-              <span className="text-lg font-bold text-white tracking-tight group-hover:text-amber-400 transition-colors">
+              <LogoMark />
+              <span className="text-lg font-bold text-white tracking-tight group-hover:text-brand-300 transition-colors">
                 Admin Panel
               </span>
             </div>
@@ -60,7 +59,7 @@ export default function AdminNavbar() {
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                 className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-700/50 transition-all duration-200 group"
               >
-                <div className="w-8 h-8 bg-linear-to-br from-orange-500 to-amber-500 rounded-full flex items-center justify-center text-white font-medium group-hover:scale-105 transition-transform shadow-md shadow-orange-500/25">
+                <div className="w-8 h-8 bg-linear-to-br from-brand-500 to-brand-700 rounded-full flex items-center justify-center text-white font-medium group-hover:scale-105 transition-transform shadow-md shadow-brand-700/25">
                   {user?.fullName?.charAt(0)?.toUpperCase() || 'A'}
                 </div>
                 <svg 
@@ -91,7 +90,7 @@ export default function AdminNavbar() {
                     {/* User Info */}
                     <div className="p-4 border-b border-slate-700/40">
                       <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 bg-linear-to-br from-orange-500 to-amber-500 rounded-full flex items-center justify-center text-white font-semibold shadow-md shadow-orange-500/25">
+                        <div className="w-11 h-11 bg-linear-to-br from-brand-500 to-brand-700 rounded-full flex items-center justify-center text-white font-semibold shadow-md shadow-brand-700/25">
                           {user?.fullName?.charAt(0)?.toUpperCase() || 'A'}
                         </div>
                         <div>

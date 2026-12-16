@@ -63,7 +63,7 @@ function AllOrdersPageContent() {
 
   if (!isHydrated || !isClient) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black flex items-center justify-center">
+      <div className="min-h-screen admin-layer flex items-center justify-center">
         <div className="text-white text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-400 mx-auto mb-4"></div>
           <p>Loading orders...</p>
@@ -74,7 +74,7 @@ function AllOrdersPageContent() {
 
   if (!isAuthenticated || !user || user.role !== 'admin') {
     return (
-      <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black flex items-center justify-center">
+      <div className="min-h-screen admin-layer flex items-center justify-center">
         <div className="text-white text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-400 mx-auto mb-4"></div>
           <p>Redirecting...</p>
@@ -177,7 +177,7 @@ function OrdersContent() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black flex items-center justify-center">
+      <div className="min-h-screen admin-layer flex items-center justify-center">
         <div className="text-white text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-400 mx-auto mb-4"></div>
           <p>Loading orders...</p>
@@ -187,7 +187,7 @@ function OrdersContent() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black">
+    <div className="min-h-screen admin-layer">
       <AdminNavbar />
       <div className="container mx-auto px-4 xl:px-12 2xl:px-16 py-8">
         <h1 className="text-3xl font-bold text-white mb-8">All Orders</h1>
@@ -258,7 +258,7 @@ function OrdersContent() {
                   setSearch('');
                   setStatusFilter('');
                 }}
-                className="mt-4 px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors"
+                className="mt-4 px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white font-medium rounded-lg transition-colors"
               >
                 Clear Filters
               </button>
@@ -277,12 +277,12 @@ function OrdersContent() {
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-lg font-semibold text-white">Order #{order._id.slice(-8)}</h3>
+                      <h3 className="text-lg font-semibold text-white">Order #{order._id.slice(-8).toUpperCase()}</h3>
                       <span className={`px-2 py-1 rounded-full text-xs font-semibold border ${statusColors[order.orderStatus] || 'bg-gray-500/20 text-gray-400 border-gray-500/30'}`}>
-                        {order.orderStatus}
+                        <span className="font-medium">Order:</span> <span className="capitalize">{order.orderStatus}</span>
                       </span>
                       <span className={`px-2 py-1 rounded-full text-xs font-semibold border ${paymentStatusColors[order.paymentStatus] || 'bg-gray-500/20 text-gray-400 border-gray-500/30'}`}>
-                        {order.paymentStatus}
+                        <span className="font-medium">Payment:</span> <span className="capitalize">{order.paymentStatus}</span>
                       </span>
                     </div>
                     {order.paymentMethod === 'upi' && order.upiPaymentDetails?.transactionId && (
@@ -293,7 +293,7 @@ function OrdersContent() {
                   </div>
                   <div className="text-right">
                     <p className="text-2xl font-bold text-white">{formatPrice(order.total)}</p>
-                    <p className="text-gray-400 text-sm capitalize">{order.paymentMethod}</p>
+                    <p className="text-gray-400 text-sm">{order.paymentMethod === "upi" ? "UPI" : order.paymentMethod === "razorpay" ? "Razorpay" : order.paymentMethod}</p>
                   </div>
                 </div>
 
@@ -311,7 +311,7 @@ function OrdersContent() {
                     </div>
                     <button
                       onClick={() => setSelectedOrder(order)}
-                      className="px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border border-blue-500/30 rounded-lg text-sm font-semibold transition-colors"
+                      className="px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white rounded-lg text-sm font-semibold transition-colors"
                     >
                       Manage Order
                     </button>
@@ -351,7 +351,7 @@ function OrdersContent() {
                     onClick={() => setPage(pageNum)}
                     className={`w-10 py-2 rounded-lg font-medium transition-colors ${
                       page === pageNum
-                        ? 'bg-red-600 text-white'
+                        ? 'bg-brand-700 text-white'
                         : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'
                     }`}
                   >

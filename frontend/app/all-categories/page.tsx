@@ -35,7 +35,7 @@ function AllCategoriesPageWrapper() {
   // Show a loading state while the store is being hydrated
   if (!isHydrated || !isClient) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black flex items-center justify-center">
+      <div className="min-h-screen admin-layer flex items-center justify-center">
         <div className="text-white text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-400 mx-auto mb-4"></div>
           <p>Loading categories...</p>
@@ -53,6 +53,7 @@ function AllCategoriesPageWrapper() {
 }
 
 function CategoriesContent() {
+  const router = useRouter();
   // Fetch all categories with TanStack Query
   const { data: categoriesResponse, isLoading, error, refetch } = useQuery({
     queryKey: ['categories'],
@@ -157,7 +158,7 @@ function CategoriesContent() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black">
+    <div className="min-h-screen admin-layer">
       <AdminNavbar />
       
       <div className="container mx-auto px-4 xl:px-12 2xl:px-16 py-8">
@@ -257,8 +258,8 @@ function CategoriesContent() {
               <h3 className="text-xl font-semibold text-white mb-2">No Categories Found</h3>
               <p className="text-gray-400 mb-6">There are no categories in the system yet.</p>
               <button
-                onClick={() => console.log('Add category')}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors"
+                onClick={() => router.push("/admin-dashboard")}
+                className="px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white font-medium rounded-lg transition-colors"
               >
                 Add First Category
               </button>

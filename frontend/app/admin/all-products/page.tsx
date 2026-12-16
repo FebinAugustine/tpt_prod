@@ -34,7 +34,7 @@ function AllProductsPageWrapper() {
 
   if (!isHydrated || !isClient) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black flex items-center justify-center">
+      <div className="min-h-screen admin-layer flex items-center justify-center">
         <div className="text-white text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-400 mx-auto mb-4"></div>
           <p>Loading...</p>
@@ -45,7 +45,7 @@ function AllProductsPageWrapper() {
 
   if (!isAuthenticated || !user || user.role !== 'admin') {
     return (
-      <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black flex items-center justify-center">
+      <div className="min-h-screen admin-layer flex items-center justify-center">
         <div className="text-white text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-400 mx-auto mb-4"></div>
           <p>Redirecting...</p>
@@ -361,7 +361,7 @@ function ProductsContent() {
   const hasActiveFilters = searchQuery || selectedCategory || stockFilter;
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black">
+    <div className="min-h-screen admin-layer">
       <AdminNavbar />
       
       <div className="container mx-auto px-4 xl:px-12 2xl:px-16 py-8">

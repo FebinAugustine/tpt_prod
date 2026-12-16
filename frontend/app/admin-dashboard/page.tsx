@@ -489,7 +489,6 @@ export default function AdminDashboard() {
                 <span className="text-lg">👥</span>
               </div>
             </div>
-            <p className="text-accent-success text-xs mt-2 font-medium">↑ 12% from last month</p>
           </motion.div>
 
           <motion.div
@@ -509,7 +508,6 @@ export default function AdminDashboard() {
                 <span className="text-lg">✅</span>
               </div>
             </div>
-            <p className="text-accent-success text-xs mt-2 font-medium">↑ 8% from last month</p>
           </motion.div>
 
           <motion.div
@@ -529,7 +527,6 @@ export default function AdminDashboard() {
                 <span className="text-lg">⏰</span>
               </div>
             </div>
-            <p className="text-accent-danger text-xs mt-2 font-medium">↑ 3% from last month</p>
           </motion.div>
 
           <motion.div
@@ -549,7 +546,6 @@ export default function AdminDashboard() {
                 <span className="text-lg">💰</span>
               </div>
             </div>
-            <p className="text-accent-success text-xs mt-2 font-medium">↑ 15% from last month</p>
           </motion.div>
         </div>
 
@@ -572,7 +568,7 @@ export default function AdminDashboard() {
                 <span className="text-lg">📂</span>
               </div>
             </div>
-            <p className="text-accent-success text-xs mt-2 font-medium">Categories</p>
+            <p className="text-slate-400 text-xs mt-2 font-medium">Categories</p>
           </motion.div>
 
           <motion.div
@@ -592,7 +588,7 @@ export default function AdminDashboard() {
                 <span className="text-lg">📦</span>
               </div>
             </div>
-            <p className="text-accent-success text-xs mt-2 font-medium">Products available</p>
+            <p className="text-slate-400 text-xs mt-2 font-medium">Products available</p>
           </motion.div>
 
           <motion.div
@@ -612,7 +608,7 @@ export default function AdminDashboard() {
                 <span className="text-lg">🛒</span>
               </div>
             </div>
-            <p className="text-accent-success text-xs mt-2 font-medium">Orders placed</p>
+            <p className="text-slate-400 text-xs mt-2 font-medium">Orders placed</p>
           </motion.div>
         </div>
 
@@ -627,7 +623,7 @@ export default function AdminDashboard() {
            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
              <button 
                onClick={() => setIsAddUserModalOpen(true)}
-               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-orange-600/90 hover:bg-orange-500 text-white font-semibold rounded-lg transition-all text-sm"
+               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-all text-sm"
              >
                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
@@ -637,7 +633,7 @@ export default function AdminDashboard() {
 
              <button 
                onClick={() => setIsAddProductModalOpen(true)}
-               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold rounded-lg transition-all text-sm"
+               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-all text-sm"
              >
                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -647,7 +643,7 @@ export default function AdminDashboard() {
 
              <button 
                onClick={() => setIsAddBannerModalOpen(true)}
-               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-sky-600/90 hover:bg-sky-500 text-white font-semibold rounded-lg transition-all text-sm"
+               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-all text-sm"
              >
                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -657,7 +653,7 @@ export default function AdminDashboard() {
 
              <button 
                onClick={() => setIsAddOfferCardModalOpen(true)}
-               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-amber-600/90 hover:bg-amber-500 text-white font-semibold rounded-lg transition-all text-sm"
+               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-all text-sm"
              >
                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
@@ -667,7 +663,7 @@ export default function AdminDashboard() {
 
               <button 
                 onClick={() => router.push("/admin/upi-settings")}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-teal-600/90 hover:bg-teal-500 text-white font-semibold rounded-lg transition-all text-sm"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-all text-sm"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h2M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
@@ -677,7 +673,7 @@ export default function AdminDashboard() {
 
               <button 
                 onClick={() => setIsAddCategoryModalOpen(true)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-violet-600/90 hover:bg-violet-500 text-white font-semibold rounded-lg transition-all text-sm"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-all text-sm"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
@@ -698,7 +694,7 @@ export default function AdminDashboard() {
            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
              <button 
                onClick={() => router.push("/all-users")}
-               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-violet-600/90 hover:bg-violet-500 text-white font-semibold rounded-lg transition-all text-sm"
+               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/15 ring-1 ring-inset ring-white/15 text-white font-semibold rounded-lg transition-all text-sm"
              >
                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -708,7 +704,7 @@ export default function AdminDashboard() {
 
 <button 
                 onClick={() => router.push("/admin/all-products")}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-sky-600/90 hover:bg-sky-500 text-white font-semibold rounded-lg transition-all text-sm"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/15 ring-1 ring-inset ring-white/15 text-white font-semibold rounded-lg transition-all text-sm"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
@@ -718,7 +714,7 @@ export default function AdminDashboard() {
 
              <button 
                onClick={() => router.push("/all-categories")}
-               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-violet-600/90 hover:bg-violet-500 text-white font-semibold rounded-lg transition-all text-sm"
+               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/15 ring-1 ring-inset ring-white/15 text-white font-semibold rounded-lg transition-all text-sm"
              >
                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
@@ -728,7 +724,7 @@ export default function AdminDashboard() {
 
 <button 
                 onClick={() => router.push("/admin/all-orders")}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-teal-600/90 hover:bg-teal-500 text-white font-semibold rounded-lg transition-all text-sm"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/15 ring-1 ring-inset ring-white/15 text-white font-semibold rounded-lg transition-all text-sm"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
@@ -738,7 +734,7 @@ export default function AdminDashboard() {
 
               <button 
                 onClick={() => router.push("/admin/all-banners")}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-pink-600/90 hover:bg-pink-500 text-white font-semibold rounded-lg transition-all text-sm"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/15 ring-1 ring-inset ring-white/15 text-white font-semibold rounded-lg transition-all text-sm"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -748,7 +744,7 @@ export default function AdminDashboard() {
 
               <button 
                 onClick={() => router.push("/admin/all-offer-cards")}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-amber-600/90 hover:bg-amber-500 text-white font-semibold rounded-lg transition-all text-sm"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/15 ring-1 ring-inset ring-white/15 text-white font-semibold rounded-lg transition-all text-sm"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />

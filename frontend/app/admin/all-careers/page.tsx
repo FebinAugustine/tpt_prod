@@ -144,7 +144,7 @@ export default function AllCareersPage() {
 
   if (!isHydrated || isLoading) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black flex items-center justify-center">
+      <div className="min-h-screen admin-layer flex items-center justify-center">
         <div className="text-white text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-400 mx-auto mb-4"></div>
           <p>Loading...</p>
@@ -154,7 +154,7 @@ export default function AllCareersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-blue-900 via-purple-900 to-black">
+    <div className="min-h-screen admin-layer">
       <AdminNavbar />
       <div className="container mx-auto px-4 xl:px-12 2xl:px-16 py-8">
         <div className="flex items-center justify-between mb-6">
@@ -164,7 +164,7 @@ export default function AllCareersPage() {
           </div>
           <button
             onClick={() => router.push("/admin/create-career")}
-            className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors"
+            className="px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-lg transition-colors"
           >
             Add New Career
           </button>
@@ -391,7 +391,7 @@ export default function AllCareersPage() {
                 <button
                   onClick={handleUpdateCareer}
                   disabled={isSaving}
-                  className="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 disabled:bg-gray-600 text-white rounded-lg"
+                  className="flex-1 px-4 py-2 bg-brand-700 hover:bg-brand-800 disabled:bg-gray-600 text-white rounded-lg"
                 >
                   {isSaving ? "Saving..." : "Save Changes"}
                 </button>
