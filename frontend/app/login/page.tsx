@@ -6,9 +6,15 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { validateEmail, validatePassword, ValidationError } from "../utils/validation";
 import { useAuthStore } from "../store/authStore";
+import { safeNextPath } from "../utils/redirect";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
+// "?next=/product/â€¦" from "Login to buy"; only same-site paths are honoured.
+function nextPath(): string | null {
+  if (typeof window === "undefined") return null;
+  return safeNextPath(new URLSearchParams(window.location.search).get("next"));
+}
 export default function Login() {
   const router = useRouter();
   const { login, isLoading, error, clearError, isAuthenticated, isHydrated, user } = useAuthStore();
@@ -29,7 +35,7 @@ export default function Login() {
       if (user.role === 'admin') {
         router.push("/admin-dashboard");
       } else if (user.isVerified) {
-        router.push("/user-dashboard");
+        router.push(nextPath() ?? "/user-dashboard");
       } else {
         router.push("/not-verified");
       }
@@ -85,7 +91,7 @@ export default function Login() {
       if (loggedInUser?.role === 'admin') {
         router.push("/admin-dashboard");
       } else if (loggedInUser?.isVerified) {
-        router.push("/user-dashboard");
+        router.push(nextPath() ?? "/user-dashboard");
       } else {
         router.push("/not-verified");
       }

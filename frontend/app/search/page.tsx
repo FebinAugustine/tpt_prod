@@ -2,7 +2,7 @@
 
 export const dynamic = "force-dynamic";
 
-import { Suspense, useEffect } from "react";
+import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -13,9 +13,10 @@ import { useAuthStore } from "../store/authStore";
 import { useCartStore } from "../store/cartStore";
 import { productApi } from "../services/productApi";
 import { Product } from "../services/types";
-
-const formatPrice = (price: number) =>
-  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(price);
+import Price, { DiscountBadge } from "../components/Price";
+import LoginToBuy, { useLoggedOut } from "../components/LoginToBuy";
+import { buttonClasses } from "../components/ui/Button";
+import { cartLinePrice } from "../utils/pricing";
 
 const categoryName = (category: Product["category"]) =>
   typeof category === "object" && category ? category.name : undefined;
@@ -24,11 +25,7 @@ function ResultCard({ product, isVerified }: { product: Product; isVerified: boo
   const router = useRouter();
   const addToCart = useCartStore((s) => s.addToCart);
 
-  const hasOffer = !!product.offerPrice && product.offerPrice > 0 && product.offerPrice < product.price;
-  const sellingPrice = hasOffer ? (product.offerPrice as number) : product.price;
-  const showTrainer = isVerified && !!product.trainerPrice && product.trainerPrice > 0;
-  const cartPrice = showTrainer ? (product.trainerPrice as number) : sellingPrice;
-  const discount = hasOffer ? Math.round(((product.price - sellingPrice) / product.price) * 100) : 0;
+  const loggedOut = useLoggedOut();
   const outOfStock = product.inStock === false;
 
   return (
@@ -45,11 +42,8 @@ function ResultCard({ product, isVerified }: { product: Product; isVerified: boo
         ) : (
           <span className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm">No image</span>
         )}
-        {discount > 0 && (
-          <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-md">
-            {discount}% OFF
-          </span>
-        )}
+        <DiscountBadge product={product} className="absolute top-2 left-2" />
+
         {outOfStock && (
           <span className="absolute inset-x-0 bottom-0 bg-gray-900/75 text-white text-xs font-semibold py-1.5 text-center">
             Out of stock
@@ -63,44 +57,44 @@ function ResultCard({ product, isVerified }: { product: Product; isVerified: boo
         </p>
         <h2 className="mt-1 text-sm font-semibold text-gray-900 line-clamp-2 min-h-10">{product.name}</h2>
 
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-lg font-bold text-gray-900">{formatPrice(sellingPrice)}</span>
-          {hasOffer && <span className="text-sm text-gray-400 line-through">{formatPrice(product.price)}</span>}
-        </div>
-        {showTrainer && (
-          <p className="text-xs font-semibold text-emerald-600">Trainer price: {formatPrice(product.trainerPrice as number)}</p>
-        )}
+        <Price product={product} isVerified={isVerified} size="sm" className="mt-2" />
 
-        <div className="mt-auto pt-4 grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => router.push(`/product/${product._id}`)}
-            className="px-3 py-2 rounded-lg text-sm font-medium text-gray-800 border border-gray-300 hover:bg-gray-50"
-          >
-            View
-          </button>
-          <button
-            type="button"
-            disabled={outOfStock}
-            onClick={() => {
-              addToCart(
-                {
-                  _id: product._id,
-                  name: product.name,
-                  price: cartPrice,
-                  images: product.images,
-                  inStock: product.inStock,
-                  weight: product.weight,
-                  flavour: product.flavour,
-                },
-                1,
-              );
-              toast.success(`${product.name} added to cart`);
-            }}
-            className="px-3 py-2 rounded-lg text-sm font-semibold text-white bg-brand-700 hover:bg-brand-800 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
-          >
-            Add to cart
-          </button>
+        <div className="mt-auto pt-4">
+          {loggedOut ? (
+            <LoginToBuy size="sm" fullWidth />
+          ) : (
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => router.push(`/product/${product._id}`)}
+                className={buttonClasses({ variant: "secondary", size: "sm" })}
+              >
+                View
+              </button>
+              <button
+                type="button"
+                disabled={outOfStock}
+                onClick={() => {
+                  addToCart(
+                    {
+                      _id: product._id,
+                      name: product.name,
+                      ...cartLinePrice(product, isVerified),
+                      images: product.images,
+                      inStock: product.inStock,
+                      weight: product.weight,
+                      flavour: product.flavour,
+                    },
+                    1,
+                  );
+                  toast.success(`${product.name} added to cart`);
+                }}
+                className={buttonClasses({ variant: "primary", size: "sm" })}
+              >
+                Add to cart
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </article>
@@ -169,26 +163,10 @@ function SearchResults({ query }: { query: string }) {
 }
 
 function SearchPageContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const { isAuthenticated, isHydrated } = useAuthStore();
   const query = (searchParams?.get("query") || "").trim();
 
-  // Redirect only once the persisted auth state has loaded.
-  useEffect(() => {
-    if (isHydrated && !isAuthenticated) {
-      router.replace(`/login`);
-    }
-  }, [isHydrated, isAuthenticated, router]);
-
-  if (!isHydrated || !isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-brand-600" />
-      </div>
-    );
-  }
-
+  // Public, like the product and category pages; visitors see "Login to buy".
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col">
       <Navbar />

@@ -11,6 +11,7 @@ import { useAuthStore } from "../../store/authStore";
 import { useCartStore } from "../../store/cartStore";
 import Price, { DiscountBadge } from "../../components/Price";
 import { getPricing } from "../../utils/pricing";
+import LoginToBuy, { useLoggedOut } from "../../components/LoginToBuy";
 
 interface Product {
   _id: string;
@@ -52,6 +53,7 @@ export default function ProductDetailPage() {
   const [activeTab, setActiveTab] = useState<"description" | "howToUse" | "whenToUse" | "additional">("description");
   const [addingToCart, setAddingToCart] = useState(false);
   const [quantity, setQuantity] = useState(1);
+  const loggedOut = useLoggedOut();
 
   const productId = params.id as string;
 
@@ -331,6 +333,9 @@ export default function ProductDetailPage() {
                   </div>
 
                   {/* Action Buttons */}
+                  {loggedOut ? (
+                    <LoginToBuy size="lg" className="w-full md:w-auto md:min-w-64" />
+                  ) : (
                   <div className="flex gap-3">
                     <button
                       onClick={handleAddToCart}
@@ -364,6 +369,7 @@ export default function ProductDetailPage() {
                       Buy now
                     </button>
                   </div>
+                  )}
                 </div>
 
                 {/* Delivery Info */}

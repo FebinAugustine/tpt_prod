@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useCartStore, CartItem } from "../store/cartStore";
 import { buttonClasses, type ButtonSize } from "./ui/Button";
+import LoginToBuy, { useLoggedOut } from "./LoginToBuy";
 
 interface CartButtonProps {
   product: Omit<CartItem, 'quantity'>;
@@ -25,8 +26,14 @@ export default function CartButton({
   const { addToCart, items } = useCartStore();
   const [isAdding, setIsAdding] = useState(false);
 
+  const loggedOut = useLoggedOut();
+
   const existingItem = items.find(item => item._id === product._id);
   const isInCart = !!existingItem;
+
+  if (loggedOut) {
+    return <LoginToBuy size={size} fullWidth={fullWidth} className={className} />;
+  }
 
   const handleAddToCart = () => {
     setIsAdding(true);

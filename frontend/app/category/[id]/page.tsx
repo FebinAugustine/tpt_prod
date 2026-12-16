@@ -11,6 +11,7 @@ import { useAuthStore } from "../../store/authStore";
 import { useCartStore } from "../../store/cartStore";
 import Price, { DiscountBadge } from "../../components/Price";
 import { getPricing } from "../../utils/pricing";
+import LoginToBuy, { useLoggedOut } from "../../components/LoginToBuy";
 
 interface Category {
   _id: string;
@@ -54,6 +55,7 @@ export default function CategoryProductsPage() {
   const params = useParams();
   const { user, isAuthenticated, isHydrated } = useAuthStore();
   const { addToCart } = useCartStore();
+  const loggedOut = useLoggedOut();
   
   const [category, setCategory] = useState<Category | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
@@ -335,7 +337,10 @@ export default function CategoryProductsPage() {
                     {/* Price */}
                     <Price product={product} isVerified={!!user?.isVerified} size="sm" className="mb-2" />
 
-                    {/* Add to Cart Button */}
+                    {/* Add to Cart Button (visitors: Login to buy) */}
+                    {loggedOut ? (
+                      <LoginToBuy size="sm" fullWidth />
+                    ) : (
                     <button
                       onClick={() => handleAddToCart(product)}
                       disabled={addingToCart === product._id || !product.inStock}
@@ -355,6 +360,7 @@ export default function CategoryProductsPage() {
                         'Out of Stock'
                       )}
                     </button>
+                    )}
                   </div>
                 </motion.div>
               ))}
